@@ -99,7 +99,6 @@ jest.mock("@/db", () => ({
   offeredFirstStep: async () => null,
   missingStepQuests: async () => [],
   previewQuest: () => ({ seconds: 960, xp: 0, movements: [] }),
-  previewSlots: () => [],
   startAdventureRun: (...a: unknown[]) => mockStartRun(...a),
   leaveAdventureRun: (...a: unknown[]) => mockLeaveRun(...a),
   activeRunProgress: () => mockProgress(),

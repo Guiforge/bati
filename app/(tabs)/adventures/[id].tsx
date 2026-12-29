@@ -43,6 +43,7 @@ import {
 import { levelLabel } from "@/components/quests/levelLabel";
 import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
+import { goalThemeOf } from "@/constants/goals";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
 import type { ActiveAdventureRun, AdventureDetails, AdventureStepTemplate } from "@/db";
 import {
@@ -830,6 +831,8 @@ export default function AdventureDetailsScreen() {
     );
   }
 
+  const goalTheme = run && details ? goalThemeOf(details.adventure.enTitle) : undefined;
+
   return (
     <YStack flex={1} bg="background">
       {/* A second button in the bar below (48 and its gap) must not cover the end of the page. */}
@@ -1142,6 +1145,21 @@ export default function AdventureDetailsScreen() {
 
           {/* Who waits at the end, how far through it you are, and what it is weak to. */}
           {bossFight && !finished ? <BossPanel fight={bossFight} language={language} /> : null}
+
+          {goalTheme && !finished ? (
+            <AppButton
+              testID="adventure-change-start"
+              variant="outline"
+              fullWidth
+              minH={48}
+              // Replaced: the answer may lead to another programme, which takes this page's place.
+              onPress={() =>
+                router.replace(`/adventures/series?theme=${goalTheme}&change=1` as never)
+              }
+            >
+              {t("adventures.goal_change")}
+            </AppButton>
+          ) : null}
 
           {/* A rare way out: at the end of the road, not under the thumb that continues. */}
           {run && adventureId != null && !isStarting ? (

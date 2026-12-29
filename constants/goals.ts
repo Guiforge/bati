@@ -85,3 +85,7 @@ export const GOAL_SESSIONS: Readonly<Record<string, GoalSession>> = {
   "Behind the Clock Face": "one_hand",
   "The Handler's Vigil": "light",
 };
+
+/** The goal with milestones a programme belongs to. */
+export const goalThemeOf = (programme: string): string | undefined =>
+  Object.entries(GOAL_STEPS).find(([, steps]) => steps.some((s) => s.programme === programme))?.[0];

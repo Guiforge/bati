@@ -35,11 +35,11 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
   1. **"Tap what you can already do"**, once, and never when the journal already answers.
   2. **The offer**: the programme, where the hero is and the next goal (`goalAim`), and the turn its
      sessions take, by what each is for (`GOAL_SESSIONS`), never by movement. "I accept" starts the run
-     (`useStartAdventure().accept`) and opens nothing: the run is what says it was accepted.
-  3. **The session of the day**: its movements and doses, one button, the two sessions after it, then the
-     road, with the milestone to work lit and the boss after the last one of each programme, dark until
-     beaten. A programme accepted but never walked does not hold the hero: a new starting point may
-     pick another. The poster of such a goal counts steps, not chapters.
+     (`useStartAdventure().accept`) and opens the programme's own page, the road of its sessions. The
+     run is what says it was accepted: from then on the poster opens that page too, which carries
+     "Change my starting point". A screen in between, with the session of the day, was tried the same
+     day and lost the hero. A programme accepted but never walked does not hold them: a new starting
+     point may pick another. The poster of such a goal counts steps, not chapters.
   Two rows, then numbered steps in the list, were tried first: heroes did not see how chapters worked.
 - **Every other adventure is a row**, once: painting, goal, kit, the number of sessions. Other runs come before
   the posters; the short ones, the hero's own and the finished ones after. The rules are pure,

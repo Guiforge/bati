@@ -19,7 +19,7 @@ import { useSettingsStore } from "@/stores/settings";
 
 /** One goal: its road when it has milestones, else its chapters in order. None is locked. */
 export default function SeriesScreen() {
-  const { theme } = useLocalSearchParams<{ theme: string }>();
+  const { theme, change } = useLocalSearchParams<{ theme: string; change?: string }>();
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -51,7 +51,7 @@ export default function SeriesScreen() {
         </Text>
       </XStack>
       {steps.length > 0 && theme in GOAL_STEPS ? (
-        <GoalView theme={theme} adventures={steps} />
+        <GoalView theme={theme} adventures={steps} change={change === "1"} />
       ) : (
         <ScrollView
           contentContainerStyle={{

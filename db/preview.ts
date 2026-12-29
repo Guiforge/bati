@@ -106,16 +106,6 @@ function resolveTemplateExercises(input: PreviewInput): QuestExercise[] {
   return applyConfigToSlots(slots, input.config ?? null, input.exercisesById, input.journal);
 }
 
-/** The slots of one session as this hero will run them: movement and dose. */
-export function previewSlots(
-  template: QuestTemplate,
-  exercisesById: Record<number, Exercise>,
-  journal: SlotJournal,
-  level: DifficultyCode,
-): QuestExercise[] {
-  return resolveTemplateExercises({ template, exercisesById, userLevel: level, journal });
-}
-
 /**
  * What a card advertises: the duration chip, the XP chip and the movements this hero will run
  * (their own rung, their swaps), in order and once each.

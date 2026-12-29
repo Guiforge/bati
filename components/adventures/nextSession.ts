@@ -6,12 +6,11 @@ import {
   missingStepQuests,
   offeredFirstStep,
   previewQuest,
-  previewSlots,
 } from "@/db";
 import { stepDoneToday } from "@/db/dates";
 import { canDo, kitOf } from "@/db/equipment";
 import type { Exercise } from "@/db/exercises";
-import { loadSlotJournal, type QuestExercise } from "@/db/quests";
+import { loadSlotJournal } from "@/db/quests";
 import type { EquipmentCode } from "@/db/schema";
 
 export type NextSession = {
@@ -27,9 +26,6 @@ export type NextSession = {
   /** A step lost its quest and no run is under way: nothing to start. */
   unplayable: boolean;
   missingKit: EquipmentCode[];
-  /** The movements of that session as this hero will run them, and how many rounds of them. */
-  slots: QuestExercise[];
-  rounds: number;
   /** Every session of the programme, in order. */
   quests: AdventureDetails["steps"][number]["quest"][];
 };
@@ -77,8 +73,6 @@ export async function loadNextSession(
     doneToday: run !== null && stepDoneToday(run.steps),
     unplayable: missing.length > 0 && !run,
     missingKit: kit.filter((code) => !canDo(code, have)),
-    slots: previewSlots(step.quest, exercisesById, journal, level),
-    rounds: step.quest.rounds,
     quests: details.steps.map((s) => s.quest),
   };
 }

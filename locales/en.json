@@ -122,7 +122,7 @@
     "sworn_toast": "Oath sworn",
     "error_target_unreachable": "A single set cannot be logged above {{max}}. Swear a lower one, or swear it on total reps instead.",
     "yours": "Your oath",
-    "line_hint": "How many a week",
+    "line_hint": "For example, {{weekly}} sessions a week",
     "ask_weekly": "How many sessions a week?",
     "flame_ask": "Your flame will ask for {{weekly}} sessions a week to stay lit. One slow week is forgiven.",
     "for_weeks_one": "For {{count}} week. Every session counts.",

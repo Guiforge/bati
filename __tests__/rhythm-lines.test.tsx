@@ -176,6 +176,8 @@ test.each([
 ])("days %j offer an oath of %i a week", async (days, weekly, weeks) => {
   mockDays = Object.fromEntries(days.map((d) => [d, "18:00"]));
   await mount();
+  // The line gives the very number the sheet opens on.
+  expect(screen.getByText(`For example, ${weekly} sessions a week`)).toBeTruthy();
   await fireEvent.press(screen.getByTestId("adventure-rhythm-oath"));
   await fireEvent.press(screen.getByTestId("rhythm-oath-swear"));
   await waitFor(() =>

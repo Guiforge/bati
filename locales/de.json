@@ -122,7 +122,7 @@
     "sworn_toast": "Schwur geleistet",
     "error_target_unreachable": "Ein einzelner Satz kann nicht über {{max}} liegen. Wähle ein niedrigeres Ziel oder schwöre auf die Gesamtzahl der Wiederholungen.",
     "yours": "Dein Schwur",
-    "line_hint": "Wie oft pro Woche",
+    "line_hint": "Zum Beispiel {{weekly}} Einheiten pro Woche",
     "ask_weekly": "Wie viele Einheiten pro Woche?",
     "flame_ask": "Deine Flamme verlangt dann {{weekly}} Einheiten pro Woche, um zu brennen. Eine schwache Woche wird verziehen.",
     "for_weeks_one": "{{count}} Woche lang. Jede Einheit zählt.",

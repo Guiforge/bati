@@ -117,7 +117,7 @@
     "error_target_unreachable": "单组最多只能记录 {{max}} 次。立一个低一点的，或者按总次数来立。",
     "flame_recount_other": "你的火焰将按每周 {{count}} 次训练重新计算。",
     "yours": "你的誓言",
-    "line_hint": "每周几次",
+    "line_hint": "例如，每周训练 {{weekly}} 次",
     "ask_weekly": "每周训练几次？",
     "flame_ask": "你的火焰每周需要 {{weekly}} 次训练才能不灭。偶尔一周练得少，也没关系。",
     "for_weeks_other": "持续 {{count}} 周。每次训练都算数。"

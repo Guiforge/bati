@@ -469,7 +469,7 @@
     "sworn_toast": "Serment prêté",
     "error_target_unreachable": "Une seule série ne peut pas dépasser {{max}}. Jure moins haut, ou jure sur les reps totales.",
     "yours": "Ton serment",
-    "line_hint": "Combien par semaine",
+    "line_hint": "Par exemple, {{weekly}} séances par semaine",
     "ask_weekly": "Combien de séances par semaine ?",
     "flame_ask": "Ta flamme te demandera {{weekly}} séances par semaine pour rester allumée. Une semaine creuse est pardonnée.",
     "for_weeks_one": "Pendant {{count}} semaine. Toute séance compte.",

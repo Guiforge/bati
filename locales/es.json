@@ -127,7 +127,7 @@
     "sworn_toast": "Juramento hecho",
     "error_target_unreachable": "Una sola serie no puede superar {{max}}. Jura algo menor, o júralo sobre las repeticiones totales.",
     "yours": "Tu juramento",
-    "line_hint": "Cuántas por semana",
+    "line_hint": "Por ejemplo, {{weekly}} sesiones por semana",
     "ask_weekly": "¿Cuántas sesiones por semana?",
     "flame_ask": "Tu llama te pedirá {{weekly}} sesiones por semana para seguir encendida. Una semana floja se perdona.",
     "for_weeks_one": "Durante {{count}} semana. Toda sesión cuenta.",

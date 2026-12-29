@@ -76,6 +76,7 @@ export function RhythmLines({ left }: { left: number }) {
   const { reminder } = read;
   const oath = read.oath && !read.oath.isFulfilled ? read.oath : null;
   const days = reminder ? orderedWeekdays(language).filter((d) => reminder.days[d]) : [];
+  const offered = weeklyFor(days.length);
   const short = getDateTimeFormat(language, { weekday: "short" });
   // 4 January 2026 is a Sunday. French and Spanish end some of these with a full stop.
   const long = getDateTimeFormat(language, { weekday: "long" });
@@ -122,7 +123,7 @@ export function RhythmLines({ left }: { left: number }) {
         testID="adventure-rhythm-oath"
         icon={<Award size={22} color="primaryText" />}
         label={oath ? oathText(oath, i18n) : t("oath.screen_title")}
-        hint={t(oath ? "oath.yours" : "oath.line_hint")}
+        hint={oath ? t("oath.yours") : t("oath.line_hint", { weekly: offered })}
         opens
         onPress={() => (oath ? router.push("/oath" as never) : setOpen("oath"))}
       />
@@ -139,7 +140,7 @@ export function RhythmLines({ left }: { left: number }) {
       ) : null}
       <OathSheet
         open={open === "oath"}
-        offered={weeklyFor(days.length)}
+        offered={offered}
         left={left}
         onClose={() => setOpen(null)}
         onSwear={(weekly) =>

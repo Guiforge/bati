@@ -648,8 +648,8 @@
     "path_rung": "{{path}} · Étape {{position}}/{{total}}",
     "path_working_up": "En route vers {{name}} · étape {{position}} sur {{total}}",
     "path_climbed": "{{path}} · sommet atteint",
-    "path_you_are_on": "Tu en es à {{name}}.",
-    "path_you_are_here": "Tu y es.",
+    "path_you_are_on": "Ton étape en cours : {{name}}.",
+    "path_you_are_here": "C'est ton étape en cours.",
     "muscles": "Muscles"
   },
   "home": {
@@ -3421,7 +3421,7 @@
     "left_other": "Encore {{count}} séances à l'objectif pour l'acquérir.",
     "left_many": "Encore {{count}} séances à l'objectif pour l'acquérir.",
     "acquired_text": "Étape acquise.",
-    "ahead_text": "À venir, après {{name}}. Rien ne t'empêche de l'essayer ce soir.",
+    "ahead_text": "À venir, après {{name}}.",
     "aside": "Écarté",
     "aside_text": "Tu l'as écarté : aucune quête ne le sert.",
     "lightened_text": "Semaine allégée : les étapes ne bougent pas avant la fin.",

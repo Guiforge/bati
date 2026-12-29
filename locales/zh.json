@@ -734,8 +734,8 @@
     "path_rung": "{{path}} · 第 {{position}}/{{total}} 阶",
     "path_working_up": "正在迈向 {{name}} · 第 {{position}}/{{total}} 阶",
     "path_climbed": "{{path}} · 已通关",
-    "path_you_are_on": "你在 {{name}} 这一阶。",
-    "path_you_are_here": "你在这里。",
+    "path_you_are_on": "你当前的阶段：{{name}}。",
+    "path_you_are_here": "这是你当前的阶段。",
     "muscles": "肌肉"
   },
   "session": {
@@ -3083,7 +3083,7 @@
     "state_ahead": "接下来",
     "left_other": "再有 {{count}} 次训练达标即可掌握。",
     "acquired_text": "这一级已掌握。",
-    "ahead_text": "排在{{name}}之后。今晚想试试也完全可以。",
+    "ahead_text": "排在{{name}}之后。",
     "aside": "已搁置",
     "aside_text": "你把它搁置了：没有任务会安排它。",
     "lightened_text": "轻松周：在它结束前，各级保持不变。",

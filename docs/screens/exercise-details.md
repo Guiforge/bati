@@ -81,7 +81,7 @@ A path is declared **climbed** when every rung of it, this page's included, is b
 ever, or once a rung above it was owned ever or has one on-target session in the window
 ([paths.md](../gameplay/paths.md) § Owning a rung). Reading the top rung's `isEarned` instead made
 "climbed" blink out eight weeks after the hero stopped repeating a summit they own, and the old
-contiguous count made a hero holding a clean plank read "You are on Dead Bug" right above "Side
+contiguous count made a hero holding a clean plank read "Your current rung: Dead Bug" right above "Side
 Plank: You have earned it".
 
 ## Visual rules

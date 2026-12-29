@@ -149,14 +149,14 @@ describe("the path on the exercise screen", () => {
     await mountSummit(1, [false, false, false]);
 
     // A beginner opening Dragon Flag is pointed at Dead Bug — the honest answer to "this is too hard".
-    expect(screen.getByText(/You are on Dead Bug/i)).toBeTruthy();
+    expect(screen.getByText(/Your current rung: Dead Bug/i)).toBeTruthy();
   });
 
   it("opens that rung when tapped, so the path can be walked back down", async () => {
     await mountSummit(1, [false, false, false]);
 
     await act(async () => {
-      await fireEvent.press(screen.getByText(/You are on Dead Bug/i));
+      await fireEvent.press(screen.getByText(/Your current rung: Dead Bug/i));
     });
 
     await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/exercises/10"));
@@ -179,7 +179,7 @@ describe("the path on the exercise screen", () => {
 
     expect(screen.getByText(/PATH OF THE DRAGON · CLIMBED/i)).toBeTruthy();
     // Nothing left to point at: a climbed path is not a to-do list.
-    expect(screen.queryByText(/You are on/i)).toBeNull();
+    expect(screen.queryByText(/Your current rung/i)).toBeNull();
   });
 
   it("stays climbed after the summit's last clean sessions leave the window", async () => {

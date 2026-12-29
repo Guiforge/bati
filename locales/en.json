@@ -766,8 +766,8 @@
     "path_rung": "{{path}} · Rung {{position}}/{{total}}",
     "path_working_up": "Working up to {{name}} · rung {{position}} of {{total}}",
     "path_climbed": "{{path}} · Climbed",
-    "path_you_are_on": "You are on {{name}}.",
-    "path_you_are_here": "You are here.",
+    "path_you_are_on": "Your current rung: {{name}}.",
+    "path_you_are_here": "This is your current rung.",
     "muscles": "Muscles"
   },
   "session": {
@@ -3300,7 +3300,7 @@
     "left_one": "Hit your target in {{count}} more session to acquire it.",
     "left_other": "Hit your target in {{count}} more sessions to acquire it.",
     "acquired_text": "Rung acquired.",
-    "ahead_text": "Comes after {{name}}. Nothing stops you from trying it tonight.",
+    "ahead_text": "Comes after {{name}}.",
     "aside": "Set aside",
     "aside_text": "You set it aside: no quest serves it.",
     "lightened_text": "Light week: the rungs stand still until it ends.",

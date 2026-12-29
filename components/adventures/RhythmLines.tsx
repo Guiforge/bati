@@ -78,14 +78,17 @@ export function RhythmLines({ left }: { left: number }) {
   const days = reminder ? orderedWeekdays(language).filter((d) => reminder.days[d]) : [];
   const short = getDateTimeFormat(language, { weekday: "short" });
   // 4 January 2026 is a Sunday. French and Spanish end some of these with a full stop.
+  const long = getDateTimeFormat(language, { weekday: "long" });
+  const fullName = (d: Weekday) => long.format(new Date(2026, 0, 4 + WEEKDAYS.indexOf(d)));
   const dayName = (d: Weekday) =>
     short.format(new Date(2026, 0, 4 + WEEKDAYS.indexOf(d))).replace(/\.$/, "");
 
   /** What the reminder will do, never what was asked of it: paused and off do not ring. */
   const reminderState = (view: ReminderView): string => {
     if (!view.enabled) return t("reminders.off");
-    const until = view.pausedUntil ?? view.resumeDate;
-    if (until !== null && dayOf(until) > new Date()) {
+    // The later of the two pauses, as the plan counts (`planReminders`).
+    const until = [view.pausedUntil ?? "", view.resumeDate ?? ""].sort().at(-1);
+    if (until && dayOf(until) > new Date()) {
       return t("reminders.paused", { date: shortDate(language, dayOf(until)) });
     }
     return t("reminders.line_at", { time: hourLabel(hourOf(view.days, view.sessions), language) });
@@ -96,6 +99,12 @@ export function RhythmLines({ left }: { left: number }) {
       {reminder ? (
         <SettingRow
           testID="adventure-rhythm-days"
+          // "Mon" is read as it is written: the full names, for whoever listens.
+          {...(reminder && days.length > 0
+            ? {
+                "aria-label": `${formatList(days.map(fullName), language)}. ${reminderState(reminder)}`,
+              }
+            : {})}
           icon={<Bell size={22} color="primaryText" />}
           label={
             days.length > 0
@@ -120,6 +129,8 @@ export function RhythmLines({ left }: { left: number }) {
 
       {reminder ? (
         <DaysSheet
+          // The days it suggests come from the oath: sworn first, they are suggested again.
+          key={reminder.weeklyOath}
           open={open === "days"}
           view={reminder}
           onClose={() => setOpen(null)}
@@ -204,7 +215,10 @@ function DaysSheet({
     <FormSheet
       open={open}
       title={t("reminders.days")}
-      onClose={onClose}
+      onClose={() => {
+        setNote(null);
+        onClose();
+      }}
       footer={
         <AppButton testID="rhythm-days-set" onPress={turnOn} disabled={busy}>
           {t("reminders.win_yes")}

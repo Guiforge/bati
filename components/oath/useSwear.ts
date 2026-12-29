@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/components/common/Toast";
 import { swearOath } from "@/db/oaths";
@@ -42,10 +43,12 @@ export function useSwear(onSworn: () => void): (input: Parameters<typeof swearOa
  */
 export function useFlameRecount(): (weekly: number | undefined) => number | null {
   const [flame, setFlame] = useState<{ quota: number; held: boolean } | null>(null);
-  useEffect(() => {
+  // On focus: an oath given up on its own screen lowers the bar while this page waits under it.
+  const read = useCallback(() => {
     getStreakInfo()
       .then((info) => setFlame({ quota: info.quota, held: info.current > 0 || info.dormant > 0 }))
       .catch((e) => reportError("oath.flame", e));
   }, []);
+  useFocusEffect(read);
   return (weekly) => (flame?.held && weekly !== undefined && weekly > flame.quota ? weekly : null);
 }

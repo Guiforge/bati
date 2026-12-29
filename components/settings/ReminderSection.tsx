@@ -74,7 +74,10 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
     readReminderView()
       .then(({ view: next, withdrawn }) => {
         setView(next);
-        if (withdrawn) setNote("withdrawn");
+        if (withdrawn) {
+          Reminders.setEnabled(false);
+          setNote("withdrawn");
+        }
       })
       .catch((error: unknown) => reportError("reminders.settingsRead", error));
   }, []);

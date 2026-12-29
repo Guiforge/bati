@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { addDays, format } from "date-fns";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
@@ -9,9 +9,17 @@ import { TamaguiProvider } from "tamagui";
  * another kind already in force.
  */
 const mockPush = jest.fn();
+/** Every focus effect mounted, to come back to the page as a hero does from another screen. */
+const mockFocus = new Set<() => void>();
+const comeBack = () =>
+  act(async () => {
+    for (const cb of mockFocus) cb();
+    await Promise.resolve();
+  });
 jest.mock("expo-router", () => ({
   useFocusEffect: (cb: () => void) => {
     const { useEffect } = require("react");
+    mockFocus.add(cb);
     useEffect(() => cb(), [cb]);
   },
   useRouter: () => ({ push: mockPush }),
@@ -24,11 +32,16 @@ jest.mock("@/stores/settings", () => ({
     selector({ language: "en" }),
 }));
 
-const mockNative = { enabled: false, resumeDate: null as string | null, available: true };
+const mockNative = {
+  enabled: false,
+  resumeDate: null as string | null,
+  available: true,
+  allowed: true,
+};
 jest.mock("@/modules/bati-reminders", () => ({
   isAvailable: () => mockNative.available,
   getState: () => ({ ...mockNative, plannedOn: null, log: [] }),
-  areEnabled: () => true,
+  areEnabled: () => mockNative.allowed,
   setEnabled: (on: boolean) => {
     mockNative.enabled = on;
   },
@@ -50,11 +63,12 @@ jest.mock("@/db/reminders", () => ({
   },
   reminderPrefs: { streakFrom: async () => null, setStreakFrom: async () => undefined },
 }));
+let mockWeekly: Record<string, unknown> | null = null;
 let mockOath: Record<string, unknown> | null = null;
 const mockSwear = jest.fn();
 jest.mock("@/db/oaths", () => ({
   DEFAULT_WEEKLY_TARGET: 3,
-  getOath: async () => null,
+  getOath: async () => mockWeekly,
   getOathProgress: async () => mockOath,
   swearOath: (input: unknown) => mockSwear(input),
 }));
@@ -62,11 +76,13 @@ jest.mock("@/db/oaths", () => ({
 jest.mock("@/db/homeOffer", () => ({ decideHomeOffer: async () => null }));
 jest.mock("@/db/handEntries", () => ({ firstMeasuredAt: async () => null }));
 jest.mock("@/db/preferences", () => ({ preferences: { getLanguage: async () => "en" } }));
-jest.mock("@/db/pause", () => ({ getActivePause: async () => null }));
+let mockPause: { until: string } | null = null;
+jest.mock("@/db/pause", () => ({ getActivePause: async () => mockPause }));
 let mockHeld = 0;
+let mockQuota = 2;
 jest.mock("@/db/streaks", () => ({
   getWeeklyQuota: async () => 2,
-  getStreakInfo: async () => ({ quota: 2, current: mockHeld, dormant: 0 }),
+  getStreakInfo: async () => ({ quota: mockQuota, current: mockHeld, dormant: 0 }),
 }));
 jest.mock("@/src/deviceSync", () => ({ syncAccount: async () => null }));
 jest.mock("@/src/widget", () => ({ requestWidgetsUpdate: async () => undefined }));
@@ -102,8 +118,12 @@ const oath = (over: Record<string, unknown>) => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFocus.clear();
   mockSwear.mockResolvedValue({});
-  Object.assign(mockNative, { enabled: false, resumeDate: null, available: true });
+  Object.assign(mockNative, { enabled: false, resumeDate: null, available: true, allowed: true });
+  mockPause = null;
+  mockWeekly = null;
+  mockQuota = 2;
   mockGranted = true;
   mockDays = {};
   mockOath = null;
@@ -204,4 +224,51 @@ test("a build without the reminder module keeps the oath alone", async () => {
   await mount();
   expect(screen.queryByTestId("adventure-rhythm-days")).toBeNull();
   expect(screen.getByTestId("adventure-rhythm-oath")).toBeTruthy();
+});
+
+// Settings turns the switch off when Android took the permission back, and says so. This page did it
+// first and silently, so Settings had nothing left to say.
+test("a permission taken back is told, and the switch left for Settings to explain", async () => {
+  mockDays = { mon: "18:00" };
+  Object.assign(mockNative, { enabled: true, allowed: false });
+  await mount();
+  expect(screen.getByText("Off on this device")).toBeTruthy();
+  expect(mockNative.enabled).toBe(true);
+});
+
+test("of two pauses, the line gives the later date, as the plan does", async () => {
+  const day = (n: number) => format(addDays(new Date(), n), "yyyy-MM-dd");
+  mockDays = { mon: "18:00" };
+  mockPause = { until: day(1) };
+  Object.assign(mockNative, { enabled: true, resumeDate: day(7) });
+  await mount();
+  const later = format(addDays(new Date(), 7), "MMM d");
+  expect(screen.getByText(new RegExp(`^Paused.*${later}`))).toBeTruthy();
+});
+
+test("an oath given up elsewhere lowers the flame's bar, and swearing again warns", async () => {
+  mockHeld = 12;
+  mockQuota = 4;
+  await mount();
+  await fireEvent.press(screen.getByTestId("adventure-rhythm-oath"));
+  expect(screen.queryByTestId("oath-flame-recount")).toBeNull();
+  mockQuota = 2;
+  await comeBack();
+  expect(await screen.findByTestId("oath-flame-recount")).toBeTruthy();
+});
+
+test("sworn first, the oath's number is how many days are suggested", async () => {
+  await mount();
+  mockWeekly = { metric: "weekly_sessions", weeklyTarget: 2, fulfilledAt: null };
+  await comeBack();
+  await fireEvent.press(screen.getByTestId("adventure-rhythm-days"));
+  await fireEvent.press(screen.getByTestId("rhythm-days-set"));
+  await waitFor(() => expect(Object.keys(mockDays)).toHaveLength(2));
+});
+
+test("a screen reader hears the days in full", async () => {
+  mockDays = { mon: "18:00", wed: "18:00" };
+  mockNative.enabled = true;
+  await mount();
+  expect(screen.getByLabelText("Monday and Wednesday. Reminder at 18:00")).toBeTruthy();
 });

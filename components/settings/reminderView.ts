@@ -41,9 +41,8 @@ export type ReminderNote = "denied" | "withdrawn" | "keep_one_day" | null;
 export async function readReminderView(): Promise<{ view: ReminderView; withdrawn: boolean }> {
   const state = Reminders.getState();
   // The switch is on here but Android says no: the permission was taken back, or the channel set
-  // to none. The switch follows Android, and Settings says why.
+  // to none. Said, not written: only Settings turns the switch off, since it also says why.
   const withdrawn = state.enabled && !Reminders.areEnabled();
-  if (withdrawn) Reminders.setEnabled(false);
   const [days, sessions, streakFrom, oath, flameQuota, pause, account] = await Promise.all([
     getReminderDays(),
     getReminderSessions(new Date()),

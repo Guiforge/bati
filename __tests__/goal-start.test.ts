@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { GOAL_SESSIONS, GOAL_STEPS } from "@/constants/goals";
+import { PROGRAMMES } from "@/constants/adventureShelves";
+import { GOAL_SESSIONS, GOAL_STEPS, knownFrom } from "@/constants/goals";
 import type { Goal } from "@/db/goals";
 import { clientMock, createTestDb } from "./helpers/testDb";
 
@@ -24,7 +25,7 @@ describe("a goal", () => {
   const { setGoalStart } = {
     setGoalStart: (known: number) =>
       (require("../db/preferences") as typeof import("../db/preferences")).preferences.setGoalStart(
-        "calisthenics",
+        "handstand",
         known,
       ),
   };
@@ -32,7 +33,7 @@ describe("a goal", () => {
     (t.sqlite.prepare("SELECT id FROM exercises WHERE enName = ?").get(name) as { id: number }).id;
 
   async function goal(): Promise<Goal> {
-    const found = await goalsApi().loadGoal("calisthenics");
+    const found = await goalsApi().loadGoal("handstand");
     assert(found);
     return found;
   }
@@ -62,8 +63,12 @@ describe("a goal", () => {
     });
 
   test("every milestone names a movement and a programme of the game, easiest first", () => {
-    for (const s of Object.values(GOAL_STEPS).flat()) {
+    for (const [theme, s] of Object.entries(GOAL_STEPS).flatMap(([k, all]) =>
+      all.map((step) => [k, step] as const),
+    )) {
       expect(idOf(s.movement)).toBeGreaterThan(0);
+      // On another shelf, the goal's screen would open blank.
+      expect(PROGRAMMES[s.programme]).toBe(theme);
       expect(
         t.sqlite.prepare("SELECT 1 FROM adventures WHERE enTitle = ?").get(s.programme),
       ).toBeTruthy();
@@ -83,6 +88,20 @@ describe("a goal", () => {
     // Said, not done: nothing is ticked, no path is climbed.
     expect(at.steps.some((s) => s.reached)).toBe(false);
     expect(await exercisesApi().countClimbedPaths()).toBe(0);
+  });
+
+  test("what they said is kept as the milestone, not as its rank", async () => {
+    await setGoalStart(3);
+    const { value } = t.sqlite
+      .prepare("SELECT value FROM user_preferences WHERE key = 'goalStarts'")
+      .get() as { value: string };
+    expect(JSON.parse(value)).toEqual({ handstand: "Free Handstand:30" });
+    expect((await goal()).declared).toBe(3);
+    await setGoalStart(0);
+    expect((await goal()).declared).toBe(0);
+    // A milestone taken out since reads as the one under it, and a movement gone as no answer.
+    expect(knownFrom("handstand", "Free Handstand:45")).toBe(3);
+    expect(knownFrom("handstand", "Handstand Walk:10")).toBeNull();
   });
 
   test("what they said opens the second chapter", async () => {

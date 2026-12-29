@@ -340,7 +340,7 @@ describe("with a second chapter", () => {
       "Handstand",
     ]);
     await userEvent.setup().press(screen.getByLabelText(/^Handstand/));
-    expect(mockPush).toHaveBeenCalledWith("/adventures/series?theme=calisthenics");
+    expect(mockPush).toHaveBeenCalledWith("/adventures/series?theme=handstand");
   });
 });
 

@@ -151,7 +151,8 @@ describe("a goal", () => {
     expect(at(3, 12)).toEqual(["free", 30, "free", 60]);
     // Held once, not three times: the record is past the goal, and is not shown as the start.
     expect(at(3, 70)).toEqual(["free", 30, "free", 60]);
-    expect(at(steps.length)).toEqual([undefined, undefined, "one_arm", 5]);
+    // Past the last milestone there is nothing left to aim at: it used to name what they can do.
+    expect(at(steps.length)).toEqual([undefined, undefined, undefined, undefined]);
   });
 
   test("the button keeps the programme under way, unless the hero is past it", async () => {

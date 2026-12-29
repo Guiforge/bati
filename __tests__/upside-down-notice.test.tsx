@@ -128,6 +128,8 @@ test("the other answer swaps the movement, with a set worth doing", async () => 
   assert(slot);
   expect(slot.exercise.id).toBe(7);
   expect(slot.target).toEqual({ type: "reps", value: 8 });
+  // The next session turns them over again: it has to ask again.
+  expect(mockSetSeen).not.toHaveBeenCalled();
   expect(useSessionStore.getState().status).toBe("running");
 });
 

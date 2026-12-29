@@ -70,14 +70,17 @@ export function goalProgramme(
   return (underWay ?? steps[Math.min(current, steps.length - 1)])?.programme;
 }
 
-/** Where the hero is and what comes next, for the offer. `now` is null for one who starts out. */
+/**
+ * Where the hero is and what comes next, for the offer. `now` is null for one who starts out, and
+ * there is no `aim` past the last milestone.
+ */
 export function goalAim({ steps, current }: Goal): {
   aim: GoalStep | undefined;
   now: { step: GoalStep; value: number } | null;
 } {
-  const aim = steps[Math.min(current, steps.length - 1)];
+  const aim = steps[current];
   const before = steps[current - 1];
-  if (!aim || current >= steps.length) return { aim, now: null };
+  if (!aim) return { aim, now: null };
   const said = before?.movement === aim.movement ? before.value : 0;
   // A record at the milestone's value or past it, not yet held three times, would read backwards.
   const held = aim.best !== null && aim.best < aim.value ? aim.best : 0;

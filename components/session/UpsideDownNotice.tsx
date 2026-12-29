@@ -86,11 +86,15 @@ export function UpsideDownNotice({ exercise }: { exercise: Exercise }) {
   const answer = (swapTo?: Exercise) => {
     answered.current = true;
     setOpen(false);
+    resumeSession();
+    if (swapTo) {
+      // The swap lasts this session: the next one turns the hero over again, so it asks again.
+      swapCurrentExercise(swapTo);
+      return;
+    }
     preferences
       .setUpsideDownNoticeSeen()
       .catch((e) => reportError("session.upsideDownNotice.save", e));
-    resumeSession();
-    if (swapTo) swapCurrentExercise(swapTo);
   };
 
   if (open === null) return null;

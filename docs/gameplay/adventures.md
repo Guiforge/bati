@@ -144,7 +144,7 @@ Down** (`0099`), then **On One Hand** (`0101`), which has no monster.
 - **Straight-arm holds stop climbing at 20 s**, 30 s for the L-Sit and the Planche Lean (`STRAIGHT_ARM_CAP`,
   `db/progress.ts`): elbows and wrists adapt more slowly than muscles.
 - **The handstand chapters rest the wrists every third session**: one handstand, then legs and a pull.
-  The first upside-down movement asks about health, once a session until answered (`components/session/UpsideDownNotice.tsx`).
+  The first upside-down movement asks about health, once a session until the hero continues (`components/session/UpsideDownNotice.tsx`).
 - **The Workshop** is one movement for six rounds, short tries with a full rest (*The Clockmaker's
   Workshop*, `0101`): a balance is learned by coming back to it fresh. Ten rounds were written first: a hero
   who holds 45 s would have spent eight minutes upside down. It is a quest like the others, with no

@@ -191,12 +191,12 @@ FROM slots s
 INSERT INTO `adventures` (`questId`, `enTitle`, `frTitle`, `deTitle`, `esTitle`, `ruTitle`, `zhTitle`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `author`, `sortOrder`, `kind`, `isActive`, `imagePath`, `bossImagePath`, `bossTotalHp`, `bossWeaknessMuscle`, `bossResistanceMuscle`, `createdAt`, `updatedAt`)
 SELECT qu.`id`,
     'On Your Hands', 'Sur les mains', 'Auf den Händen', 'Sobre las manos', 'На руках', '双手撑起',
-    'Handstand against a wall, frog stand, first L-sit. No equipment, just a clear wall. New to training? You will start with push-ups, so play The Last Nail first. Keep a rest day between two sessions.',
-    'ATR au mur, grenouille, premier L-sit. Sans matériel, juste un mur libre. Si tu débutes, tu commenceras par des pompes : fais d''abord « Le Dernier Clou ». Garde un jour de repos entre deux séances.',
-    'Handstand an der Wand, Froschstand, erster L-Sitz. Ohne Geräte, nur eine freie Wand. Du fängst gerade erst an? Dann beginnst du mit Liegestützen: Spiel zuerst „Der letzte Nagel“. Lass einen Ruhetag zwischen zwei Einheiten.',
-    'Pino en la pared, postura de la rana, primer L-sit. Sin material, solo una pared libre. Si empiezas de cero, harás flexiones al principio: juega antes «El último clavo». Deja un día de descanso entre dos sesiones.',
-    'Стойка на руках у стены, лягушка, первый уголок. Без инвентаря, нужна только свободная стена. Если это твои первые тренировки, начнёшь с отжиманий: сначала пройди «Последний гвоздь». Оставляй день отдыха между тренировками.',
-    '靠墙倒立、蛙立、第一个直角支撑。不需要器材，只要一面空墙。如果刚开始训练，你会先做俯卧撑：建议先玩“最后一颗钉子”。两次训练之间休息一天。',
+    'Learn to hold yourself on your hands, against a wall. New to training? You will start with push-ups, so play The Last Nail first. Keep a rest day between two sessions.',
+    'Apprends à tenir sur les mains, contre un mur. Si tu débutes, tu commenceras par des pompes : fais d''abord l''aventure « Le Dernier Clou ». Garde un jour de repos entre deux séances.',
+    'Lerne, dich an einer Wand auf den Händen zu halten. Du fängst gerade erst an? Dann beginnst du mit Liegestützen: Spiel zuerst „Der letzte Nagel“. Lass einen Ruhetag zwischen zwei Einheiten.',
+    'Aprende a sostenerte sobre las manos, contra una pared. Si empiezas de cero, harás flexiones al principio: juega antes «El último clavo». Deja un día de descanso entre dos sesiones.',
+    'Научись стоять на руках у стены. Если это твои первые тренировки, начнёшь с отжиманий: сначала пройди «Последний гвоздь». Оставляй день отдыха между тренировками.',
+    '学会靠墙用双手撑住身体。如果刚开始训练，你会先做俯卧撑：建议先玩“最后一颗钉子”。两次训练之间休息一天。',
     'Admin', 13, 'boss', 1,
     'assets/images/adventures/on_your_hands.jpg', 'assets/images/bosses/wind_wraith.jpg',
     920, 'legs', 'abs', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000

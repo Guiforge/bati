@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react-native";
+import { StyleSheet } from "react-native";
 import { TamaguiProvider } from "tamagui";
 
 import ExerciseDetails from "@/app/exercises/[id]";
@@ -150,6 +151,19 @@ describe("the path on the exercise screen", () => {
 
     // A beginner opening Dragon Flag is pointed at Dead Bug — the honest answer to "this is too hard".
     expect(screen.getByText(/Your current rung: Dead Bug/i)).toBeTruthy();
+  });
+
+  it("does not draw the rung under way as an earned one, even the last", async () => {
+    const bars = () =>
+      screen
+        .getAllByTestId("path-segment")
+        .map((bar) => StyleSheet.flatten(bar.props.style).opacity ?? 1);
+    await mountSummit(3, [true, true, false]);
+    expect(bars()).toEqual([1, 1, 0.4]);
+
+    await screen.unmount();
+    await mountSummit(3, [true, true, true], true);
+    expect(bars()).toEqual([1, 1, 1]);
   });
 
   it("opens that rung when tapped, so the path can be walked back down", async () => {

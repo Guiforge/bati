@@ -14,7 +14,9 @@ tags:
 
 # --- First session, to its victory --------------------------------------------
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+- tapOn:
+    id: "train-quests"
 - extendedWaitUntil:
     visible:
       id: "quests-quest-card"
@@ -75,7 +77,9 @@ tags:
 # --- Second session, stopped because it hurts -----------------------------------
 - runFlow: subflows/back-to-tabs.yaml
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+- tapOn:
+    id: "train-quests"
 - tapOn:
     id: "quests-quest-card"
     index: 0

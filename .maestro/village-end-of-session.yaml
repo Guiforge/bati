@@ -17,7 +17,7 @@ appId: com.guiforge.bati.dev
 - runFlow: subflows/boot-dev-client.yaml
 - extendedWaitUntil:
     visible:
-      id: "tab-quests"
+      id: "tab-train"
     timeout: 60000
 
 # Play the quest to the victory screen and stop there (Continue not tapped).

@@ -55,10 +55,7 @@ tags:
 
 # --- Adventures -------------------------------------------------------------
 - tapOn:
-    id: "tab-quests"
-    optional: true
-- tapOn:
-    id: "train-adventures"
+    id: "tab-train"
     optional: true
 - extendedWaitUntil:
     visible:
@@ -96,7 +93,10 @@ tags:
 
 # --- Quests -----------------------------------------------------------------
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+    optional: true
+- tapOn:
+    id: "train-quests"
     optional: true
 - extendedWaitUntil:
     visible:
@@ -148,7 +148,7 @@ tags:
 - takeScreenshot: 12-exercise-detail
 - runFlow: subflows/back-to-tabs.yaml
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
     optional: true
 
 # The quest editor, empty — the screen that asks the most of a beginner. Through the Forge,
@@ -332,7 +332,10 @@ tags:
 # --- A session, end to end --------------------------------------------------
 # Last: there is no coming back to the tabs from a session without quitting it.
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+    optional: true
+- tapOn:
+    id: "train-quests"
     optional: true
 - extendedWaitUntil:
     visible:

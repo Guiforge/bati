@@ -6,17 +6,17 @@ import { Text } from "@/components/common/Text";
 import { CalendarDays, Clock } from "@/components/icons";
 
 const SIDES = [
-  { id: "quests", href: "/quests", labelKey: "home.sessions", Icon: Clock },
   {
     id: "adventures",
     href: "/adventures",
     labelKey: "adventures.programmes_section",
     Icon: CalendarDays,
   },
+  { id: "quests", href: "/quests", labelKey: "home.sessions", Icon: Clock },
 ] as const;
 
 /**
- * The head of the "Train" tab: one session, or a programme of several. The two galleries keep
+ * The head of the "Train" tab: a programme of several sessions, or one session. The two galleries keep
  * their own routes and stacks; the tab bar shows one door for both, and this is the way across.
  */
 export function TrainSwitch({ active }: { active: (typeof SIDES)[number]["id"] }) {

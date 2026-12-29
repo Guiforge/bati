@@ -85,7 +85,9 @@ tags:
 
 # --- 2. The quest gallery ---------------------------------------------------
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+- tapOn:
+    id: "train-quests"
 - extendedWaitUntil:
     visible:
       id: "quests-quest-card"

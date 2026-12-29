@@ -141,10 +141,10 @@ Down** (`0099`), then **On One Hand** (`0101`), which has no monster.
   (`retargetForMovement`, `db/targets.ts`): it carries the whole body.
 - **A figure served as its easier rung has a dose of its own** (`EASIER_RUNG_BAND`, `db/targets.ts`): a
   Free Handstand slot asks 5 s, and the wall handstand served in its place asks 20 to 30 s.
-- **Straight-arm holds stop climbing at 20 s**, 30 s for the Planche Lean (`STRAIGHT_ARM_CAP`,
+- **Straight-arm holds stop climbing at 20 s**, 30 s for the L-Sit and the Planche Lean (`STRAIGHT_ARM_CAP`,
   `db/progress.ts`): elbows and wrists adapt more slowly than muscles.
 - **The handstand chapters rest the wrists every third session**: one handstand, then legs and a pull.
-  The first upside-down movement asks once about health (`components/session/UpsideDownNotice.tsx`).
+  The first upside-down movement asks about health, once a session until the hero continues (`components/session/UpsideDownNotice.tsx`).
 - **The Workshop** is one movement for six rounds, short tries with a full rest (*The Clockmaker's
   Workshop*, `0101`): a balance is learned by coming back to it fresh. Ten rounds were written first: a hero
   who holds 45 s would have spent eight minutes upside down. It is a quest like the others, with no
@@ -181,7 +181,7 @@ the threshold, `listChapters()` ([`db/chapters.ts`](../../db/chapters.ts)) reads
 stands. The only thing stored is where the hero says they start. A chapter stops waiting as soon as one of these is true:
 
 - the chapter before is finished on this phone;
-- the hero said they can already do what opens it ([paths.md](paths.md#tap-what-you-can-already-do)),
+- the hero said they can already do what opens it ([paths.md](paths.md#tap-the-hardest-thing-you-can-already-do)),
   even with the chapter before under way;
 - it has a run of its own, even one left;
 - the journal shows the threshold in one session, or one clean session on a rung above, and the

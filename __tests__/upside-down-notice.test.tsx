@@ -128,6 +128,8 @@ test("the other answer swaps the movement, with a set worth doing", async () => 
   assert(slot);
   expect(slot.exercise.id).toBe(7);
   expect(slot.target).toEqual({ type: "reps", value: 8 });
+  // The next session turns them over again: it has to ask again.
+  expect(mockSetSeen).not.toHaveBeenCalled();
   expect(useSessionStore.getState().status).toBe("running");
 });
 
@@ -151,4 +153,37 @@ test("a session recovered in pause is asked when it resumes", async () => {
     await Promise.resolve();
   });
   expect(screen.getByText(TITLE)).toBeTruthy();
+});
+
+test("closed without an answer, it stays quiet for this session and asks again in the next", async () => {
+  useSessionStore.setState({ startTime: 1000 });
+  await mount(hspu);
+  await fireEvent.press(screen.getByLabelText("Close"));
+  expect(mockSetSeen).not.toHaveBeenCalled();
+  expect(useSessionStore.getState().status).toBe("running");
+
+  await screen.unmount();
+  await mount(hspu);
+  expect(screen.queryByText(TITLE)).toBeNull();
+
+  await screen.unmount();
+  useSessionStore.setState({ startTime: 2000 });
+  await mount(hspu);
+  expect(screen.getByText(TITLE)).toBeTruthy();
+});
+
+// The session's own back handler answers first: it resumes, and the notice used to pause it again.
+test("the back button closes it too, without a loop", async () => {
+  useSessionStore.setState({ startTime: 3000 });
+  await mount(hspu);
+  expect(useSessionStore.getState().status).toBe("paused");
+  await act(async () => {
+    useSessionStore.getState().resumeSession();
+    await Promise.resolve();
+  });
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(useSessionStore.getState().status).toBe("running");
+  expect(mockSetSeen).not.toHaveBeenCalled();
 });

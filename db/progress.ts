@@ -208,7 +208,8 @@ const REPS_CAP: Readonly<Record<string, number>> = { "Negative Handstand Push-Up
  * the next shape, not a longer hold ("~5×20 s", bodyweight-app-research.md §8.3).
  */
 const STRAIGHT_ARM_CAP: Readonly<Record<string, number>> = {
-  "L-Sit": 20,
+  // Its oath asks for 30 (`lsit_30`), and there is no rung above to offer instead.
+  "L-Sit": 30,
   "Frog Stand": 20,
   "Tuck Planche": 20,
   "Planche Lean": 30,

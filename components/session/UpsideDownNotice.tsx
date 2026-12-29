@@ -23,9 +23,11 @@ const UPSIDE_DOWN: ReadonlySet<string> = new Set([
 ]);
 /** A push with the head level: a pike push-up still puts it under the heart. */
 const FEET_DOWN = "Push-ups";
+/** The session it was closed in without an answer: asked again in the next one, not at the next set. */
+let closedIn: number | null | undefined;
 
 /**
- * Said once, the first time a session puts the hero upside down: who should ask a doctor first,
+ * Said until answered, once a session, when it puts the hero upside down: who should ask a doctor first,
  * and the same work the right way up. "Seen" is all that is kept, never an answer about health.
  *
  * The clock is paused while it is read. A paused session refuses a swap, so both answers resume
@@ -44,9 +46,18 @@ export function UpsideDownNotice({ exercise }: { exercise: Exercise }) {
   // The preference is still being written when the session resumes.
   const answered = useRef(false);
 
+  // Android's back button reaches the session first, which resumes: closed, then, like the cross.
+  // Before the effect below, which would pause again and ask in a loop.
+  useEffect(() => {
+    if (!open || !running) return;
+    closedIn = useSessionStore.getState().startTime;
+    setOpen(false);
+  }, [open, running]);
+
   const upsideDown = UPSIDE_DOWN.has(exercise.enName);
   useEffect(() => {
-    if (!upsideDown || !running || answered.current) return;
+    const session = useSessionStore.getState().startTime;
+    if (!upsideDown || !running || answered.current || closedIn === session) return;
     let alive = true;
     Promise.all([
       preferences.getUpsideDownNoticeSeen(),
@@ -66,19 +77,29 @@ export function UpsideDownNotice({ exercise }: { exercise: Exercise }) {
     };
   }, [upsideDown, running, pauseSession]);
 
+  // Closed is not read: nothing is remembered past this session.
+  const close = () => {
+    closedIn = useSessionStore.getState().startTime;
+    setOpen(false);
+    resumeSession();
+  };
   const answer = (swapTo?: Exercise) => {
     answered.current = true;
     setOpen(false);
+    resumeSession();
+    if (swapTo) {
+      // The swap lasts this session: the next one turns the hero over again, so it asks again.
+      swapCurrentExercise(swapTo);
+      return;
+    }
     preferences
       .setUpsideDownNoticeSeen()
       .catch((e) => reportError("session.upsideDownNotice.save", e));
-    resumeSession();
-    if (swapTo) swapCurrentExercise(swapTo);
   };
 
   if (open === null) return null;
   return (
-    <FormSheet open={open} title={t("session.upside_down_title")} onClose={() => answer()}>
+    <FormSheet open={open} title={t("session.upside_down_title")} onClose={close}>
       <Text color="text" fontSize={16} lineHeight="24px">
         {t("session.upside_down_body")}
       </Text>

@@ -267,3 +267,14 @@ test("every written movement with an easier band is hard, or the band would reac
     ).toEqual({ difficulty: "hard", measure: band.type });
   }
 });
+
+// The oath "L-Sit, 30 s" could not be reached: the target stopped at 20, with no rung above to offer.
+test("no ready-made oath asks for more than its movement ever climbs to", () => {
+  const { OATH_PRESETS } = require("../db/oaths") as typeof import("../db/oaths");
+  const { targetCap } = require("../db/progress") as typeof import("../db/progress");
+  for (const { metric, exerciseName, target } of OATH_PRESETS) {
+    if (metric !== "exercise_pr" || !exerciseName) continue;
+    const type = exerciseName === "L-Sit" ? "time" : "reps";
+    expect(targetCap(type, { enName: exerciseName })).toBeGreaterThanOrEqual(target);
+  }
+});

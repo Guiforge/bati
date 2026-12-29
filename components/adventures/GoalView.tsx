@@ -21,7 +21,7 @@ import {
 import { type Goal, goalProgramme, loadGoal } from "@/db/goals";
 import { preferences } from "@/db/preferences";
 import { startingDifficulty } from "@/db/questConfig";
-import { localizedTitle } from "@/src/i18n/localized";
+import { localizedText, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
 
@@ -84,9 +84,14 @@ function Offer({ goal, adventure, next, language }: Loaded & { language: AppLang
         </Text>
         {next ? (
           <Text fontSize={14} color="textSecondary">
-            {t("adventures.goal_rest", { total: next.total })}
+            {t("adventures.steps", { count: next.total })}
           </Text>
         ) : null}
+        {/* Before the yes: what a beginner should play first, the room it takes, the rest days.
+            Accepted, the programme's own page no longer shows it. */}
+        <Text fontSize={14} color="textSecondary">
+          {localizedText(adventure, "description", language)}
+        </Text>
       </YStack>
       <GoalAim goal={goal} language={language} />
       {next ? (

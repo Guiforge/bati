@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { GOAL_STEPS } from "@/constants/goals";
+import { GOAL_SESSIONS, GOAL_STEPS } from "@/constants/goals";
 import type { Goal } from "@/db/goals";
 import { clientMock, createTestDb } from "./helpers/testDb";
 
@@ -111,6 +111,47 @@ describe("a goal", () => {
     expect(at.steps.map((s) => s.reached)).toEqual([true, true, true, false, false, false, false]);
     expect(at.current).toBe(3);
     expect(at.steps[3]?.best).toBe(33);
+  });
+
+  test("every session of a goal's programmes says what it is for", () => {
+    const programmes = [
+      ...new Set(
+        Object.values(GOAL_STEPS)
+          .flat()
+          .map((s) => s.programme),
+      ),
+    ];
+    const titles = programmes.flatMap((p) =>
+      t.sqlite
+        .prepare(
+          "SELECT DISTINCT q.enTitle AS title FROM adventure_steps s JOIN quests q ON q.id = s.questId JOIN adventures a ON a.id = s.adventureId WHERE a.enTitle = ?",
+        )
+        .all(p)
+        .map((r) => (r as { title: string }).title),
+    );
+    expect(titles.length).toBeGreaterThan(9);
+    expect(titles.filter((title) => !(title in GOAL_SESSIONS))).toEqual([]);
+  });
+
+  test("the offer says where the hero is and what comes next, never backwards", async () => {
+    const { goalAim } = goalsApi();
+    const steps = (await goal()).steps;
+    const at = (current: number, best: number | null = null) => {
+      const { aim, now } = goalAim({
+        steps: steps.map((s, i) => (i === current ? { ...s, best } : s)),
+        declared: current,
+        current,
+      });
+      return [now?.step.label, now?.value, aim?.label, aim?.value];
+    };
+    expect(at(0)).toEqual([undefined, undefined, "wall", 30]);
+    expect(at(1)).toEqual(["wall", 30, "free", 5]);
+    expect(at(3)).toEqual(["free", 30, "free", 60]);
+    expect(at(3, 34)).toEqual(["free", 34, "free", 60]);
+    expect(at(3, 12)).toEqual(["free", 30, "free", 60]);
+    // Held once, not three times: the record is past the goal, and is not shown as the start.
+    expect(at(3, 70)).toEqual(["free", 30, "free", 60]);
+    expect(at(steps.length)).toEqual([undefined, undefined, "one_arm", 5]);
   });
 
   test("the button keeps the programme under way, unless the hero is past it", async () => {

@@ -81,30 +81,13 @@ export function useStartAdventure(ask: ReturnType<typeof useConfirmDialog>["ask"
   // Coming back is what un-sticks the button after a successful start.
   useFocusEffect(useCallback(() => setIsStarting(false), []));
 
-  const go = async ({ adventureId, level, origin }: StartRequest) => {
+  const go = async (adventureId: number, then: (run: ActiveAdventureRun) => void) => {
     setIsStarting(true);
     // Read again at the tap: it returns the run under way or creates one. The one the screen holds
     // may be from before the last session, and would open a step already walked.
     // A promise chain rather than `try`, which the React Compiler cannot lower around a `??`.
     await startAdventureRun({ adventureId })
-      .then((nextRun) => {
-        const step =
-          nextRun.activeStep ??
-          nextRun.steps.find((s) => s.status === "active") ??
-          nextRun.steps[0] ??
-          null;
-
-        if (!step) {
-          setIsStarting(false);
-          return;
-        }
-
-        const at = nextRun.run.difficultyOverride ?? level;
-        router.push(
-          `/quests/${step.questId}?level=${encodeURIComponent(at)}&runStepId=${step.id}&adventureId=${adventureId}${questOriginQuery(origin ?? null)}` as never,
-          { withAnchor: true },
-        );
-      })
+      .then(then)
       .catch((e: unknown) => {
         setIsStarting(false);
         reportError("adventure.start", e);
@@ -112,10 +95,32 @@ export function useStartAdventure(ask: ReturnType<typeof useConfirmDialog>["ask"
       });
   };
 
-  const start = (request: StartRequest) => {
+  const openSession = (
+    { adventureId, level, origin }: StartRequest,
+    nextRun: ActiveAdventureRun,
+  ) => {
+    const step =
+      nextRun.activeStep ??
+      nextRun.steps.find((s) => s.status === "active") ??
+      nextRun.steps[0] ??
+      null;
+
+    if (!step) {
+      setIsStarting(false);
+      return;
+    }
+
+    const at = nextRun.run.difficultyOverride ?? level;
+    router.push(
+      `/quests/${step.questId}?level=${encodeURIComponent(at)}&runStepId=${step.id}&adventureId=${adventureId}${questOriginQuery(origin ?? null)}` as never,
+      { withAnchor: true },
+    );
+  };
+
+  const begin = (request: StartRequest, then: (run: ActiveAdventureRun) => void) => {
     if (isStarting) return;
     const run = () => {
-      go(request).catch(() => {
+      go(request.adventureId, then).catch(() => {
         // Error already handled via showError above
       });
     };
@@ -137,5 +142,13 @@ export function useStartAdventure(ask: ReturnType<typeof useConfirmDialog>["ask"
     });
   };
 
-  return { start, isStarting };
+  const start = (request: StartRequest) => begin(request, (run) => openSession(request, run));
+  /** Takes the programme without opening its session: the run is what says it was accepted. */
+  const accept = (request: StartRequest, onAccepted: () => void) =>
+    begin(request, () => {
+      setIsStarting(false);
+      onAccepted();
+    });
+
+  return { start, accept, isStarting };
 }

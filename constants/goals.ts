@@ -69,3 +69,19 @@ export const GOAL_HOLDS: ReadonlySet<string> = new Set(
     steps.filter((s) => s.type === "time").map((s) => s.movement),
   ),
 );
+
+/** What a session of these programmes is for: `adventures.goal_session_*` and its `_why`. */
+export type GoalSession = "balance" | "strength" | "one_hand" | "body" | "light";
+
+/** Quest `enTitle` -> its part in the turn the three sessions of a programme take. */
+export const GOAL_SESSIONS: Readonly<Record<string, GoalSession>> = {
+  "The Mill Wall": "balance",
+  "The Windy Jetty": "strength",
+  "The Mill Steps": "body",
+  "The Night Porch": "balance",
+  "The Low Beam": "strength",
+  "The Upside-Down Attic": "body",
+  "The Clockmaker's Workshop": "balance",
+  "Behind the Clock Face": "one_hand",
+  "The Handler's Vigil": "light",
+};

@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, type ScrollViewInstance } from "react-native";
+import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { GoalView } from "@/components/adventures/GoalView";
@@ -26,7 +26,6 @@ export default function SeriesScreen() {
   const pace = useReminderPace();
   const language = useSettingsStore((s) => s.language);
   const [steps, setSteps] = useState<Adventure[]>([]);
-  const scroll = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     Promise.all([listAdventures(), listChapters()])
@@ -51,22 +50,17 @@ export default function SeriesScreen() {
           {t(`adventures.series_${theme}`)}
         </Text>
       </XStack>
-      <ScrollView
-        ref={scroll}
-        contentContainerStyle={{
-          paddingHorizontal: 20,
-          paddingBottom: insets.bottom + 30,
-          gap: 16,
-        }}
-      >
-        {steps.length > 0 && theme in GOAL_STEPS ? (
-          <GoalView
-            theme={theme}
-            adventures={steps}
-            toTop={() => scroll.current?.scrollTo({ y: 0, animated: false })}
-          />
-        ) : (
-          steps.map((a, i) => (
+      {steps.length > 0 && theme in GOAL_STEPS ? (
+        <GoalView theme={theme} adventures={steps} />
+      ) : (
+        <ScrollView
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingBottom: insets.bottom + 30,
+            gap: 16,
+          }}
+        >
+          {steps.map((a, i) => (
             <ChapterCard
               key={a.id}
               adventure={a}
@@ -75,9 +69,9 @@ export default function SeriesScreen() {
               language={language}
               onPress={() => router.push(`/adventures/${a.id}` as never)}
             />
-          ))
-        )}
-      </ScrollView>
+          ))}
+        </ScrollView>
+      )}
     </YStack>
   );
 }

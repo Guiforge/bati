@@ -69,3 +69,19 @@ export function goalProgramme(
   const underWay = steps.filter((s, i) => i >= (declared ?? 0) && running.has(s.programme)).at(-1);
   return (underWay ?? steps[Math.min(current, steps.length - 1)])?.programme;
 }
+
+/** Where the hero is and what comes next, for the offer. `now` is null for one who starts out. */
+export function goalAim({ steps, current }: Goal): {
+  aim: GoalStep | undefined;
+  now: { step: GoalStep; value: number } | null;
+} {
+  const aim = steps[Math.min(current, steps.length - 1)];
+  const before = steps[current - 1];
+  if (!aim || current >= steps.length) return { aim, now: null };
+  const said = before?.movement === aim.movement ? before.value : 0;
+  // A record at the milestone's value or past it, not yet held three times, would read backwards.
+  const held = aim.best !== null && aim.best < aim.value ? aim.best : 0;
+  const value = Math.max(said, held);
+  if (value > 0) return { aim, now: { step: aim, value } };
+  return { aim, now: before ? { step: before, value: before.value } : null };
+}

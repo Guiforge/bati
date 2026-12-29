@@ -1,13 +1,12 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
+import { stepValue } from "@/components/adventures/goalWords";
 import { Text } from "@/components/common/Text";
 import { Check } from "@/components/icons";
 import { type ArtSource, getBossAsset, getBossKey } from "@/constants/assetMap";
 import type { Adventure } from "@/db";
-import { formatDurationEstimate } from "@/db/estimate";
 import type { Goal, GoalStep } from "@/db/goals";
-import { formatTarget, perSideLabel } from "@/db/targets";
 import type { AppLanguage } from "@/stores/settings";
 
 /** `said`: behind the hero by their own word, not by the journal. Filled, never ticked. */
@@ -159,23 +158,14 @@ export function GoalPath({
           next?.programme === step.programme
             ? undefined
             : adventures.find((a) => a.enTitle === step.programme);
-        const say = (seconds: number) =>
-          perSideLabel(
-            // "1 min", not "1:00": a goal, not a stopwatch.
-            step.type === "time" && seconds === 60
-              ? formatDurationEstimate(seconds, language)
-              : formatTarget({ type: step.type, value: seconds }, language),
-            step.perSide === true,
-            language,
-          );
         return (
           <YStack key={`${step.movement}-${step.value}`}>
             <Row
-              label={`${t(`adventures.goal_step_${step.label}`)}, ${say(step.value)}`}
+              label={`${t(`adventures.goal_step_${step.label}`)}, ${stepValue(step, step.value, language)}`}
               detail={
                 state === "now" && step.best !== null
                   ? t("adventures.goal_record", {
-                      value: say(step.best),
+                      value: stepValue(step, step.best, language),
                     })
                   : null
               }

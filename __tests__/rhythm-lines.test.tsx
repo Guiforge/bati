@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { addDays, format } from "date-fns";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -273,4 +274,26 @@ test("a screen reader hears the days in full", async () => {
   mockNative.enabled = true;
   await mount();
   expect(screen.getByLabelText("Monday and Wednesday. Reminder at 18:00")).toBeTruthy();
+});
+
+test("a number touched and not sworn is forgotten: the sheet opens on the line's own", async () => {
+  await mount();
+  await fireEvent.press(screen.getByTestId("adventure-rhythm-oath"));
+  await fireEvent.press(screen.getByTestId("rhythm-oath-4"));
+  // The oath's sheet is the second of the two mounted.
+  const close = screen.getAllByLabelText("Close").at(-1);
+  assert(close);
+  await fireEvent.press(close);
+  await fireEvent.press(screen.getByTestId("adventure-rhythm-oath"));
+  expect(screen.getByTestId("rhythm-oath-3").props["aria-checked"]).toBe(true);
+});
+
+test("two taps swear once", async () => {
+  await mount();
+  await fireEvent.press(screen.getByTestId("adventure-rhythm-oath"));
+  const swear = screen.getByTestId("rhythm-oath-swear");
+  await act(async () => {
+    await Promise.all([fireEvent.press(swear), fireEvent.press(swear)]);
+  });
+  await waitFor(() => expect(mockSwear).toHaveBeenCalledTimes(1));
 });

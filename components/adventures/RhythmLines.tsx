@@ -266,7 +266,11 @@ function OathSheet({
     <FormSheet
       open={open}
       title={t("oath.yours")}
-      onClose={onClose}
+      onClose={() => {
+        // Not sworn, so forgotten: the sheet opens again on the number the line gives.
+        setPicked(null);
+        onClose();
+      }}
       footer={
         <AppButton testID="rhythm-oath-swear" onPress={() => onSwear(weekly)}>
           {t("oath.swear")}

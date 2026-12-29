@@ -1,5 +1,5 @@
 import { useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/components/common/Toast";
 import { swearOath } from "@/db/oaths";
@@ -18,9 +18,14 @@ export function useSwear(onSworn: () => void): (input: Parameters<typeof swearOa
   const { t } = useTranslation();
   const { showError, showSuccess } = useToast();
   const { success } = useHaptics();
+  // Two taps would each settle the oath they replace, and pay its bonus twice.
+  const busy = useRef(false);
   return (input) => {
+    if (busy.current) return;
+    busy.current = true;
     swearOath(input).then(
       () => {
+        busy.current = false;
         // The oath is the bar the flame and the weekly count are measured against: both
         // widgets can jump the moment it changes. Best-effort, never blocks the ceremony.
         requestWidgetsUpdate().catch((e) => reportError("widget.update", e));
@@ -29,6 +34,7 @@ export function useSwear(onSworn: () => void): (input: Parameters<typeof swearOa
         onSworn();
       },
       (e: unknown) => {
+        busy.current = false;
         // swearOath throws on invalid input: without this the tap looked like it worked.
         reportError("oath.swear", e);
         showError(t("oath.save_error"));

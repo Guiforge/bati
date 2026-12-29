@@ -21,7 +21,9 @@ appId: com.guiforge.bati.dev
 # destination depends on the active oath and the suggestion state. A flow that has to end up on
 # a specific quest cannot start from a button that decides where to go.
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+- tapOn:
+    id: "train-quests"
 
 - assertVisible:
     id: "quests-quest-card"

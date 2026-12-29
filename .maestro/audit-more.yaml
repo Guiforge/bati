@@ -18,7 +18,7 @@ tags:
 
 # --- The Forge --------------------------------------------------------------
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
     optional: true
 - tapOn:
     id: "forge-open"
@@ -50,7 +50,7 @@ tags:
 - runFlow: subflows/back-to-tabs.yaml
 
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
     optional: true
 - tapOn:
     id: "forge-open"
@@ -73,7 +73,7 @@ tags:
 - runFlow: subflows/back-to-tabs.yaml
 
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
     optional: true
 - tapOn:
     id: "forge-open"
@@ -294,7 +294,10 @@ tags:
 
 # Last: a session cannot be left without quitting it.
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+    optional: true
+- tapOn:
+    id: "train-quests"
     optional: true
 - tapOn:
     id: "quests-quest-card"

@@ -142,8 +142,8 @@ breaks the day someone runs the emulator in French — a `testID` never does.
 | `home-done-today` | the card in its place once a session was done today |
 | `session-complete-exercise` | active exercise footer |
 | `session-victory-continue` | victory screen |
-| `tab-quests`, `tab-home`, `tab-journal` | bottom tab bar; the village is `tab-home` |
-| `train-adventures` | switch at the head of the Train tab, to the programmes |
+| `tab-train`, `tab-home`, `tab-journal` | bottom tab bar; the village is `tab-home` |
+| `train-quests` | switch at the head of the Train tab, to the sessions; the tab opens on the programmes |
 
 `AppButton` spreads its rest props onto the underlying Tamagui `Button`, so
 `testID` passes straight through — pass it at the call site, no component

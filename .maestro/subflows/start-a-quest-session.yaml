@@ -4,7 +4,10 @@
 appId: com.guiforge.bati.dev
 ---
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-quests"
     waitToSettleTimeoutMs: 500
 - extendedWaitUntil:
     visible:

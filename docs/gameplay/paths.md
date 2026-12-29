@@ -193,7 +193,7 @@ button says **"Back to Dead Bug"**. And a pin does not outlive a bad evening. Sk
 movement or swapping away from it mid-session drops the pin (`dropSlotSwap`), and tonight's rows
 for it are neutral (above), so the quest serves the hero's own rung again next time.
 
-### "Tap what you can already do"
+### "Tap the hardest thing you can already do"
 
 The one place a hero declares a level (2026-12-28), and it reverses "nothing is declared" above for
 the goals that have milestones ([`constants/goals.ts`](../../constants/goals.ts)), the handstand

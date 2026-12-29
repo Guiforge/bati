@@ -152,3 +152,20 @@ test("a session recovered in pause is asked when it resumes", async () => {
   });
   expect(screen.getByText(TITLE)).toBeTruthy();
 });
+
+test("closed without an answer, it stays quiet for this session and asks again in the next", async () => {
+  useSessionStore.setState({ startTime: 1000 });
+  await mount(hspu);
+  await fireEvent.press(screen.getByLabelText("Close"));
+  expect(mockSetSeen).not.toHaveBeenCalled();
+  expect(useSessionStore.getState().status).toBe("running");
+
+  await screen.unmount();
+  await mount(hspu);
+  expect(screen.queryByText(TITLE)).toBeNull();
+
+  await screen.unmount();
+  useSessionStore.setState({ startTime: 2000 });
+  await mount(hspu);
+  expect(screen.getByText(TITLE)).toBeTruthy();
+});

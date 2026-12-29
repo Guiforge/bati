@@ -32,8 +32,8 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
   A goal with milestones ([`constants/goals.ts`](../../constants/goals.ts), the handstand today) opens
   `GoalView` instead, one question at a time (2026-12-29: a hero who had answered landed on a session of one
   movement, with no idea a programme had been picked):
-  1. **"Tap what you can already do"**, once, and never when the journal already answers.
-  2. **The offer**: the programme, where the hero is and the next goal (`goalAim`), and the turn its
+  1. **"Tap the hardest thing you can already do"**, once, and never when the journal already answers.
+  2. **The offer**: the programme and its description (the advice to a beginner, the room it takes), where the hero is and the next goal (`goalAim`), and the turn its
      sessions take, by what each is for (`GOAL_SESSIONS`), never by movement. "I accept" starts the run
      (`useStartAdventure().accept`) and opens the programme's own page, the road of its sessions. The
      run is what says it was accepted: from then on the poster opens that page too, which carries

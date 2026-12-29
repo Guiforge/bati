@@ -53,6 +53,7 @@ const adventure = (id: number, enTitle: string, boss: string) =>
     id,
     enTitle,
     frTitle: enTitle,
+    enDescription: `${enTitle}: new to training? Play The Last Nail first.`,
     creator: "Admin",
     kind: "boss",
     bossImagePath: boss,
@@ -125,14 +126,18 @@ test("a hero never asked taps what they can do, and it is saved", async () => {
   mockGoal.mockResolvedValue(goal(null));
   mockSetStart.mockImplementation(async () => mockGoal.mockResolvedValue(goal(3, 34)));
   await open();
-  await screen.findByText("Tap what you can already do");
+  await screen.findByText("Tap the hardest thing you can already do");
   // "I'm starting out" and the four milestones.
   expect(screen.getAllByTestId("goal-step")).toHaveLength(5);
   await userEvent.setup().press(screen.getByLabelText(/^Without the wall, 30/));
   expect(mockSetStart).toHaveBeenCalledWith("calisthenics", 3);
-  await waitFor(() => expect(screen.queryByText("Tap what you can already do")).toBeNull());
+  await waitFor(() =>
+    expect(screen.queryByText("Tap the hardest thing you can already do")).toBeNull(),
+  );
   // The programme is offered, and no session yet: the hero has not said yes.
   expect(screen.getByText("Head Down")).toBeTruthy();
+  // Its advice is read before the yes: the programme's own page hides it once accepted.
+  expect(screen.getByText(/^Head Down: new to training\?/)).toBeTruthy();
   expect(screen.getByText("34s")).toBeTruthy();
   expect(screen.getByText("1 min")).toBeTruthy();
   expect(screen.getByText("Your sessions, in turn")).toBeTruthy();
@@ -144,7 +149,7 @@ test("changing the starting point goes back to the question", async () => {
   mockGoal.mockResolvedValue(goal(3, 34));
   await open();
   await userEvent.setup().press(await screen.findByTestId("goal-change"));
-  expect(screen.getByText("Tap what you can already do")).toBeTruthy();
+  expect(screen.getByText("Tap the hardest thing you can already do")).toBeTruthy();
 });
 
 test("a hold on one hand says it is per side, and only what is proven is ticked", async () => {
@@ -179,7 +184,7 @@ test("asked again from the programme's page, then back to it", async () => {
   mockSetStart.mockResolvedValue(undefined);
   taken();
   await open(true);
-  await screen.findByText("Tap what you can already do");
+  await screen.findByText("Tap the hardest thing you can already do");
   expect(mockReplace).not.toHaveBeenCalled();
   await userEvent.setup().press(screen.getByLabelText(/^Without the wall, 30/));
   await waitFor(() => expect(mockReplace.mock.calls).toEqual([["/adventures/6"]]));

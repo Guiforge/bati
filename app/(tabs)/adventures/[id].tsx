@@ -43,7 +43,7 @@ import {
 import { levelLabel } from "@/components/quests/levelLabel";
 import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
-import { goalThemeOf } from "@/constants/goals";
+import { GOAL_SESSIONS, goalThemeOf } from "@/constants/goals";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
 import type { ActiveAdventureRun, AdventureDetails, AdventureStepTemplate } from "@/db";
 import {
@@ -748,7 +748,8 @@ export default function AdventureDetailsScreen() {
 
   const verb = startLabel(t, {
     bossNext: isNextStepBossFight,
-    running: Boolean(run?.activeStep),
+    // An accepted programme has a run before its first session: nothing to continue yet.
+    running: Boolean(run?.activeStep) && Boolean(run?.steps.some((s) => s.status === "completed")),
     finished: finishedCount > 0,
     waiting: chapter?.waiting === true,
     start: t("adventures.start"),
@@ -831,7 +832,17 @@ export default function AdventureDetailsScreen() {
     );
   }
 
-  const goalTheme = run && details ? goalThemeOf(details.adventure.enTitle) : undefined;
+  const goalTheme = details ? goalThemeOf(details.adventure.enTitle) : undefined;
+  // The word the offer used for a session: two names for one lose the hero.
+  const partOf = (quest: { enTitle: string }) => {
+    const kind = goalTheme ? GOAL_SESSIONS[quest.enTitle] : undefined;
+    return kind ? t(`adventures.goal_session_${kind}`) : null;
+  };
+  const worksOf = (quest: AdventureStepTemplate["quest"]) =>
+    partOf(quest) ?? focusLabel(trainingFocus([quest], state.exercisesById), language, t, goal);
+  const nextPart = activeTemplateStep ? partOf(activeTemplateStep.quest) : null;
+  const nextWords =
+    nextMovements && nextPart ? `${nextPart} · ${nextMovements}` : (nextMovements ?? null);
 
   return (
     <YStack flex={1} bg="background">
@@ -1125,13 +1136,8 @@ export default function AdventureDetailsScreen() {
                       zone={worksSparedZone(s.quest, state.spared)}
                       boss={isBoss && i === effectiveSteps.length - 1}
                       started={started}
-                      movements={next ? nextMovements : null}
-                      works={focusLabel(
-                        trainingFocus([s.quest], state.exercisesById),
-                        language,
-                        t,
-                        goal,
-                      )}
+                      movements={next ? nextWords : null}
+                      works={worksOf(s.quest)}
                       duration={durationOf(s.stepIndex)}
                       xp={next ? xpLabel : null}
                       // The button's own door, so it asks about the missing bar too.
@@ -1146,7 +1152,7 @@ export default function AdventureDetailsScreen() {
           {/* Who waits at the end, how far through it you are, and what it is weak to. */}
           {bossFight && !finished ? <BossPanel fight={bossFight} language={language} /> : null}
 
-          {goalTheme && !finished ? (
+          {goalTheme && run && !finished ? (
             <AppButton
               testID="adventure-change-start"
               variant="outline"

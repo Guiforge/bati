@@ -68,10 +68,12 @@ export const PATH_POINTS: Record<string, readonly [number, number]> = {
 export type PathTrailKind = "stone" | "grey" | "sand" | "mauve";
 
 /** A painting per tree, keyed by the `enName` of the tree's root. `trail` is null where the painting carries the way itself. */
+export type PathPlaceKey = "push" | "pull" | "legs" | "hips" | "core" | "abs";
+
 export const PATH_PLACES: Record<
   string,
   {
-    key: "push" | "pull" | "legs" | "hips" | "core" | "abs";
+    key: PathPlaceKey;
     trail: PathTrailKind | null;
   }
 > = {

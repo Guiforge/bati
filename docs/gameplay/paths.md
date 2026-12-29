@@ -291,7 +291,8 @@ The fifteen paths share their lower rungs, so they form **six trees**, one per s
 (Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
 paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
 start at the foot and the summit at the top. Journal > Stats ends on a link to it
-("Next moves"). The trees stay sorted by movement, not by discipline: the ladder holds no yoga pose, and
+("Your paths", the screen's own name since 2026-12-29: "Next moves" hid it). A goal with milestones
+links to its tree under the question ("See the path", `GOAL_TREE`). The trees stay sorted by movement, not by discipline: the ladder holds no yoga pose, and
 the calisthenics moves are steps of the same trees (decided 2026-12-22).
 
 - **Edges and states come from the database.** `getPathTrees()` (`db/exercises.ts`) reads each

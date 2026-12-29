@@ -278,7 +278,7 @@ function Links({ stats }: { stats: JournalStats }) {
       label: "journal.chip_lifetime",
       to: "/journal/lifetime",
     },
-    { testID: "journal-chip-paths", Icon: TrendingUp, label: "journal.link_paths", to: "/paths" },
+    { testID: "journal-chip-paths", Icon: TrendingUp, label: "pathTrees.title", to: "/paths" },
     { testID: "journal-chip-oath", Icon: Target, label: "journal.link_oath", to: "/oath" },
     ...(stats.bosses > 0
       ? [

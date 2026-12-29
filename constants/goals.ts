@@ -1,3 +1,4 @@
+import type { PathPlaceKey } from "@/constants/pathMap";
 import type { QuestTargetType } from "@/db/schema";
 
 export type GoalMilestone = {
@@ -62,6 +63,9 @@ export const GOAL_STEPS: Readonly<Record<string, readonly GoalMilestone[]>> = {
     },
   ],
 };
+
+/** The path tree a goal's milestones stand on: what to work before the first of them. */
+export const GOAL_TREE: Readonly<Record<string, PathPlaceKey>> = { calisthenics: "push" };
 
 /** The holds a goal is made of: their target follows the hero's record (`liftedHold`). */
 export const GOAL_HOLDS: ReadonlySet<string> = new Set(

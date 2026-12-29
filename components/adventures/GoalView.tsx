@@ -11,6 +11,7 @@ import { useStartAdventure } from "@/components/adventures/useStartAdventure";
 import { AppButton } from "@/components/common/AppButton";
 import { Text } from "@/components/common/Text";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
+import { GOAL_TREE } from "@/constants/goals";
 import {
   type Adventure,
   activeRunProgress,
@@ -128,29 +129,33 @@ export function GoalView({
   const { accept, isStarting } = useStartAdventure(ask);
   const [state, setState] = useState<Loaded | null>(null);
   const [picking, setPicking] = useState(change);
+  // Read when the screen comes back into view: the question is still open after a look at the paths.
+  const asked = useRef(change);
   const scroll = useRef<ScrollViewInstance>(null);
 
   const show = useCallback(
-    (loaded: Loaded | null, asked: boolean) => {
-      if (loaded?.next?.run && !asked) {
+    (loaded: Loaded | null, ask: boolean) => {
+      asked.current = ask;
+      if (loaded?.next?.run && !ask) {
         router.replace(`/adventures/${loaded.adventure.id}` as never);
         return;
       }
       setState(loaded);
-      setPicking(asked);
+      setPicking(ask);
     },
     [router],
   );
   useFocusEffect(
     useCallback(() => {
       load(theme, adventures)
-        .then((loaded) => show(loaded, change))
+        .then((loaded) => show(loaded, asked.current))
         .catch((e: unknown) => reportError("adventures.goal", e));
-    }, [theme, adventures, change, show]),
+    }, [theme, adventures, show]),
   );
 
   if (!state) return null;
   const { goal, adventure, next } = state;
+  const tree = GOAL_TREE[theme];
   // Each answer changes the whole screen, and is tapped lower down.
   const toTop = () => scroll.current?.scrollTo({ y: 0, animated: false });
   // Asked once, and never when the journal already answers.
@@ -185,6 +190,16 @@ export function GoalView({
               {t("adventures.goal_ask")}
             </Text>
             <GoalPath goal={goal} language={language} onPick={pick} />
+            {tree === undefined ? null : (
+              <AppButton
+                testID="goal-path"
+                variant="outline"
+                borderWidth={0}
+                onPress={() => router.push(`/paths?tree=${tree}` as never)}
+              >
+                {t("adventures.goal_path")}
+              </AppButton>
+            )}
           </>
         ) : (
           <Offer {...state} language={language} />
@@ -215,6 +230,7 @@ export function GoalView({
             variant="outline"
             borderWidth={0}
             onPress={() => {
+              asked.current = true;
               setPicking(true);
               toTop();
             }}

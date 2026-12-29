@@ -1,4 +1,4 @@
-import { render, screen, userEvent, waitFor } from "@testing-library/react-native";
+import { act, render, screen, userEvent, waitFor } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 import { GoalView } from "@/components/adventures/GoalView";
 import type { Adventure } from "@/db";
@@ -6,7 +6,13 @@ import config from "@/tamagui.config";
 
 /** A goal, one question at a time: where the hero stands, the offer they accept, then its own page. */
 const mockReplace = jest.fn();
-const mockRouter = { replace: (...a: unknown[]) => mockReplace(...a) };
+const mockPush = jest.fn();
+const mockRouter = {
+  replace: (...a: unknown[]) => mockReplace(...a),
+  push: (...a: unknown[]) => mockPush(...a),
+};
+/** Comes back into view, as after a screen pushed over it. */
+let mockRefocus = () => {};
 const mockStart = jest.fn();
 const mockGoal = jest.fn();
 const mockSetStart = jest.fn();
@@ -18,7 +24,10 @@ jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }
 jest.mock("expo-router", () => ({
   // One object, as the real hook returns: a new one a render would re-run every focus effect.
   useRouter: () => mockRouter,
-  useFocusEffect: (cb: () => void) => require("react").useEffect(cb, [cb]),
+  useFocusEffect: (cb: () => void) => {
+    mockRefocus = cb;
+    require("react").useEffect(cb, [cb]);
+  },
 }));
 jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: jest.fn() }) }));
 jest.mock("@/components/adventures/nextSession", () => ({
@@ -149,6 +158,16 @@ test("changing the starting point goes back to the question", async () => {
   mockGoal.mockResolvedValue(goal(3, 34));
   await open();
   await userEvent.setup().press(await screen.findByTestId("goal-change"));
+  expect(screen.getByText("Tap the hardest thing you can already do")).toBeTruthy();
+});
+
+test("the path is one tap away, and the question is still there on the way back", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  await open();
+  await userEvent.setup().press(await screen.findByTestId("goal-change"));
+  await userEvent.setup().press(screen.getByTestId("goal-path"));
+  expect(mockPush).toHaveBeenCalledWith("/paths?tree=push");
+  await act(async () => mockRefocus());
   expect(screen.getByText("Tap the hardest thing you can already do")).toBeTruthy();
 });
 

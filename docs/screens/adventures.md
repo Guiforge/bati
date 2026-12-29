@@ -33,6 +33,8 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
   `GoalView` instead, one question at a time (2026-12-29: a hero who had answered landed on a session of one
   movement, with no idea a programme had been picked):
   1. **"Tap the hardest thing you can already do"**, once, and never when the journal already answers.
+     "See the path" under it opens the tree of these movements. The gallery itself does not show the paths
+     (decided 2026-12-29): it asks one thing, which programme.
   2. **The offer**: the programme and its description (the advice to a beginner, the room it takes), where the hero is and the next goal (`goalAim`), and the turn its
      sessions take, by what each is for (`GOAL_SESSIONS`), never by movement. "I accept" starts the run
      (`useStartAdventure().accept`) and opens the programme's own page, the road of its sessions. The

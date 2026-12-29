@@ -115,7 +115,12 @@
     "weekly_chip": "每周 {{count}} 次",
     "sworn_toast": "誓言已立",
     "error_target_unreachable": "单组最多只能记录 {{max}} 次。立一个低一点的，或者按总次数来立。",
-    "flame_recount_other": "你的火焰将按每周 {{count}} 次训练重新计算。"
+    "flame_recount_other": "你的火焰将按每周 {{count}} 次训练重新计算。",
+    "yours": "你的誓言",
+    "line_hint": "例如，每周训练 {{weekly}} 次",
+    "ask_weekly": "每周训练几次？",
+    "flame_ask": "你的火焰每周需要 {{weekly}} 次训练才能不灭。偶尔一周练得少，也没关系。",
+    "for_weeks_other": "持续 {{count}} 周。每次训练都算数。"
   },
   "settings": {
     "title": "设置",
@@ -2800,7 +2805,11 @@
     "check_off": "关掉",
     "check_fine": "挺好",
     "pause_row": "暂停提醒",
-    "elsewhere": "在别处练过了？"
+    "elsewhere": "在别处练过了？",
+    "line": "选择我的日子",
+    "line_hint": "在这些天提醒你",
+    "line_at": "{{time}} 提醒",
+    "sheet_rule": "在这些天提醒你，除非训练已完成或 Bati 建议休息。"
   },
   "setAside": {
     "leave_out": "别再推荐 {{name}}",

@@ -120,7 +120,13 @@
     "pick_weekly": "SESSIONS PER WEEK",
     "weekly_chip": "{{count}}× / week",
     "sworn_toast": "Oath sworn",
-    "error_target_unreachable": "A single set cannot be logged above {{max}}. Swear a lower one, or swear it on total reps instead."
+    "error_target_unreachable": "A single set cannot be logged above {{max}}. Swear a lower one, or swear it on total reps instead.",
+    "yours": "Your oath",
+    "line_hint": "For example, {{weekly}} sessions a week",
+    "ask_weekly": "How many sessions a week?",
+    "flame_ask": "Your flame will ask for {{weekly}} sessions a week to stay lit. One slow week is forgiven.",
+    "for_weeks_one": "For {{count}} week. Every session counts.",
+    "for_weeks_other": "For {{count}} weeks. Every session counts."
   },
   "settings": {
     "title": "Settings",
@@ -2935,7 +2941,11 @@
     "check_off": "Turn off",
     "check_fine": "They're fine",
     "pause_row": "Mute reminders",
-    "elsewhere": "Done elsewhere?"
+    "elsewhere": "Done elsewhere?",
+    "line": "Choose my days",
+    "line_hint": "A reminder on those days",
+    "line_at": "Reminder at {{time}}",
+    "sheet_rule": "A reminder on those days, unless your session is done or Bati advises rest."
   },
   "setAside": {
     "leave_out": "Don't suggest {{name}} again",

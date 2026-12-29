@@ -125,7 +125,14 @@
     "pick_weekly": "SESIONES POR SEMANA",
     "weekly_chip": "{{count}}× / semana",
     "sworn_toast": "Juramento hecho",
-    "error_target_unreachable": "Una sola serie no puede superar {{max}}. Jura algo menor, o júralo sobre las repeticiones totales."
+    "error_target_unreachable": "Una sola serie no puede superar {{max}}. Jura algo menor, o júralo sobre las repeticiones totales.",
+    "yours": "Tu juramento",
+    "line_hint": "Por ejemplo, {{weekly}} sesiones por semana",
+    "ask_weekly": "¿Cuántas sesiones por semana?",
+    "flame_ask": "Tu llama te pedirá {{weekly}} sesiones por semana para seguir encendida. Una semana floja se perdona.",
+    "for_weeks_one": "Durante {{count}} semana. Toda sesión cuenta.",
+    "for_weeks_many": "Durante {{count}} semanas. Toda sesión cuenta.",
+    "for_weeks_other": "Durante {{count}} semanas. Toda sesión cuenta."
   },
   "settings": {
     "title": "Ajustes",
@@ -3048,7 +3055,11 @@
     "check_off": "Apagar",
     "check_fine": "Me van bien",
     "pause_row": "Silenciar recordatorios",
-    "elsewhere": "¿Hecho fuera?"
+    "elsewhere": "¿Hecho fuera?",
+    "line": "Elegir mis días",
+    "line_hint": "Un aviso esos días",
+    "line_at": "Aviso a las {{time}}",
+    "sheet_rule": "Un aviso esos días, salvo si tu sesión ya está hecha o si Bati te aconseja descansar."
   },
   "setAside": {
     "leave_out": "No proponerme más: {{name}}",

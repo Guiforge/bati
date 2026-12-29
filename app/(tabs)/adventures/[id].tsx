@@ -18,6 +18,7 @@ import {
   seriesTotal,
 } from "@/components/adventures/galleryRules";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
+import { RhythmLines } from "@/components/adventures/RhythmLines";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
 import { ShareAdventureButton } from "@/components/adventures/ShareAdventureButton";
@@ -672,7 +673,9 @@ export default function AdventureDetailsScreen() {
   const bossAhead = details && isProgramme ? bossArt(details.adventure) : null;
   // Undefined while the hero's days are read; no pace for a road shorter than its first week.
   const perWeek = pace === undefined ? 0 : (pace ?? SESSIONS_PER_WEEK);
-  const showPace = !finished && perWeek > 0 && effectiveSteps.length > perWeek;
+  // Under way, the hero's days and oath say the rhythm (`RhythmLines`), not a number of ours.
+  const rhythm = isProgramme && run !== null && !finished;
+  const showPace = !rhythm && !finished && perWeek > 0 && effectiveSteps.length > perWeek;
   // The hero's own keeps its title beside the two buttons, off the art.
   const titleOnArt = heroImage !== null && !isOwn;
   // The goal on the art, the story under it: the gallery's poster reads the same way.
@@ -1064,6 +1067,8 @@ export default function AdventureDetailsScreen() {
               )}
             </YStack>
           ) : null}
+
+          {rhythm ? <RhythmLines left={effectiveSteps.length - walked} /> : null}
 
           {/* The key re-reads them when another run finishes while this screen waits underneath. */}
           {finished ? (

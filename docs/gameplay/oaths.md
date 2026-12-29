@@ -132,6 +132,10 @@ A "custom oath" toggle reveals the original metric/target/exercise form for exac
    A flat bonus never lifts a row above `MAX_SESSION_XP` (`addBonusXpToSession`).
 3. **Swear screen** ([app/oath.tsx](../../app/oath.tsx)) — presets deck first, custom form behind
    a toggle. Reached from Settings, or by tapping the home card.
+4. **A programme's page** ([RhythmLines.tsx](../../components/adventures/RhythmLines.tsx)): with no oath in
+   force, the line gives the weekly one its sheet offers as an example (never as advice: it only follows
+   the reminder's days, 3 without any). It lasts the sessions left, through the same `useSwear` as the
+   swear screen. An oath in force is shown and leads to that screen, which asks before replacing it.
 
 ## The oath does not chase you; your days remind you
 

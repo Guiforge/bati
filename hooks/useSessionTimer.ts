@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { KICK_UP_SECONDS } from "@/constants/upsideDown";
 import { type SessionStatus, useSessionStore } from "@/stores/session";
 
 export function formatTime(seconds: number) {
@@ -23,6 +24,8 @@ export type SessionTimerState = {
   /** 0 (start) to 1 (target reached), can exceed 1 for overtime. */
   progress: number;
   isOvertime: boolean;
+  /** Seconds before the clock starts (`kickUpSeconds`). Until then nothing is elapsed. */
+  leadSeconds: number;
 };
 
 const IDLE_TIMER: SessionTimerState = {
@@ -30,6 +33,7 @@ const IDLE_TIMER: SessionTimerState = {
   elapsedSeconds: 0,
   progress: 0,
   isOvertime: false,
+  leadSeconds: 0,
 };
 
 type TimerInputs = {
@@ -41,7 +45,8 @@ type TimerInputs = {
 
 function computeAt(now: number, timerStartTimestamp: number, inputs: TimerInputs) {
   const { timerDuration, status } = inputs;
-  const elapsed = (now - timerStartTimestamp) / 1000;
+  const sinceStart = (now - timerStartTimestamp) / 1000;
+  const elapsed = Math.max(0, sinceStart);
   const remaining = timerDuration - elapsed;
 
   // Time-based exercises keep counting past the target ("running" allows overtime); rest and
@@ -49,6 +54,8 @@ function computeAt(now: number, timerStartTimestamp: number, inputs: TimerInputs
   const overtimeAllowed = status === "running";
 
   return {
+    // Capped: a phone clock set back mid-set would otherwise wait for hours.
+    leadSeconds: Math.min(KICK_UP_SECONDS, Math.max(0, Math.ceil(-sinceStart))),
     elapsedSeconds: Math.floor(elapsed),
     remainingSeconds: overtimeAllowed ? Math.ceil(remaining) : Math.max(0, Math.ceil(remaining)),
     isOvertime: overtimeAllowed && remaining < 0,
@@ -86,6 +93,7 @@ function isSameTimerState(a: SessionTimerState, b: SessionTimerState): boolean {
     a.remainingSeconds === b.remainingSeconds &&
     a.elapsedSeconds === b.elapsedSeconds &&
     a.isOvertime === b.isOvertime &&
+    a.leadSeconds === b.leadSeconds &&
     a.progress === b.progress
   );
 }

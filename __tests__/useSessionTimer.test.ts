@@ -204,6 +204,7 @@ describe("readTimerState", () => {
       elapsedSeconds: 0,
       progress: 0,
       isOvertime: false,
+      leadSeconds: 0,
     });
   });
 
@@ -215,7 +216,13 @@ describe("readTimerState", () => {
         status: "warmup",
         ...NEVER_PAUSED,
       }),
-    ).toEqual({ remainingSeconds: 0, elapsedSeconds: 0, progress: 0, isOvertime: false });
+    ).toEqual({
+      remainingSeconds: 0,
+      elapsedSeconds: 0,
+      progress: 0,
+      isOvertime: false,
+      leadSeconds: 0,
+    });
   });
 
   // null means "leave whatever is on screen alone" — idle and finished have no timer to show.

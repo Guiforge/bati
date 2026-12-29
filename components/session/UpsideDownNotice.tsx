@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
 import { Text } from "@/components/common/Text";
+import { UPSIDE_DOWN } from "@/constants/upsideDown";
 import { type Exercise, listExercises, officialByName } from "@/db/exercises";
 import { preferences } from "@/db/preferences";
 import { localizedName } from "@/src/i18n/localized";
@@ -10,17 +11,6 @@ import { reportError } from "@/src/reportError";
 import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 
-/** The movements that put the head under the heart. */
-const UPSIDE_DOWN: ReadonlySet<string> = new Set([
-  "Wall Handstand",
-  "Free Handstand",
-  "Handstand Push-Up",
-  "Elevated Pike Push-Up",
-  "Negative Handstand Push-Up",
-  "Weight-Shift Handstand",
-  "Fingertip Handstand",
-  "One-Arm Handstand",
-]);
 /** A push with the head level: a pike push-up still puts it under the heart. */
 const FEET_DOWN = "Push-ups";
 /** The session it was closed in without an answer: asked again in the next one, not at the next set. */

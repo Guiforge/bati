@@ -4,6 +4,7 @@ import { subscribeWithSelector } from "zustand/middleware";
 import { getWeekStart } from "@/constants/dateFormatters";
 import { type BuzzEvery, defaultsOf, type OutingDisplay, viewOf } from "@/constants/outingDisplay";
 import { rawColors } from "@/constants/rawColors";
+import { kickUpSeconds } from "@/constants/upsideDown";
 import {
   buildWarmup,
   PREP_SECONDS,
@@ -932,13 +933,16 @@ function advanceAfterSet(
  * them (`src/perSide.ts`). Every door into a set goes through here, so no door can start a side plank on half
  * its time.
  */
-function setTimer(slot: { target: Target; exercise: Pick<Exercise, "perSide"> } | undefined) {
+function setTimer(
+  slot: { target: Target; exercise: Pick<Exercise, "perSide" | "enName"> } | undefined,
+) {
   if (slot?.target.type !== "time") {
     return { timerStartTimestamp: null, timerDuration: 0, firstSideSeconds: null };
   }
   return {
     firstSideSeconds: null,
-    timerStartTimestamp: Date.now(),
+    // Ahead of now while the hero kicks up: nothing is held yet, and the clock reads zero.
+    timerStartTimestamp: Date.now() + kickUpSeconds(slot) * 1000,
     timerDuration: slot.exercise.perSide
       ? perSideClockSeconds(slot.target.value)
       : slot.target.value,
@@ -963,8 +967,8 @@ function firstSideRunning(
 
   const side = sideLength(state.timerDuration, state.firstSideSeconds);
   const held = Math.floor((Date.now() - state.timerStartTimestamp) / 1000);
-  // Past it, the switch is already here.
-  return held < side ? { side, held, target: slot.target.value } : null;
+  // Before it, the hero is still kicking up. Past it, the switch is already here.
+  return held >= 0 && held < side ? { side, held, target: slot.target.value } : null;
 }
 
 /**
@@ -2056,7 +2060,17 @@ export const useSessionStore = create<SessionState>()(
 
       const now = Date.now();
       const pauseDuration = lastPauseTimestamp ? now - lastPauseTimestamp : 0;
-      const newTimerStart = timerStartTimestamp ? timerStartTimestamp + pauseDuration : null;
+      // Paused while kicking up, or just after: the phone is in hand, so the hero gets the whole wait
+      // again. Further in, the seconds held are kept.
+      const { quest, currentExerciseIndex } = get();
+      const kickUp =
+        prePauseStatus === "running" ? kickUpSeconds(quest?.exercises[currentExerciseIndex]) : 0;
+      const heldMs = (lastPauseTimestamp ?? now) - (timerStartTimestamp ?? now);
+      const newTimerStart = !timerStartTimestamp
+        ? null
+        : heldMs < kickUp * 1000
+          ? now + kickUp * 1000
+          : timerStartTimestamp + pauseDuration;
 
       set({
         status: prePauseStatus || "running",

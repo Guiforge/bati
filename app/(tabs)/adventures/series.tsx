@@ -19,7 +19,7 @@ import { useSettingsStore } from "@/stores/settings";
 
 /** One goal: its road when it has milestones, else its chapters in order. None is locked. */
 export default function SeriesScreen() {
-  const { theme } = useLocalSearchParams<{ theme: string }>();
+  const { theme, change } = useLocalSearchParams<{ theme: string; change?: string }>();
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -50,17 +50,17 @@ export default function SeriesScreen() {
           {t(`adventures.series_${theme}`)}
         </Text>
       </XStack>
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: 20,
-          paddingBottom: insets.bottom + 30,
-          gap: 16,
-        }}
-      >
-        {steps.length > 0 && theme in GOAL_STEPS ? (
-          <GoalView theme={theme} adventures={steps} />
-        ) : (
-          steps.map((a, i) => (
+      {steps.length > 0 && theme in GOAL_STEPS ? (
+        <GoalView theme={theme} adventures={steps} change={change === "1"} />
+      ) : (
+        <ScrollView
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingBottom: insets.bottom + 30,
+            gap: 16,
+          }}
+        >
+          {steps.map((a, i) => (
             <ChapterCard
               key={a.id}
               adventure={a}
@@ -69,9 +69,9 @@ export default function SeriesScreen() {
               language={language}
               onPress={() => router.push(`/adventures/${a.id}` as never)}
             />
-          ))
-        )}
-      </ScrollView>
+          ))}
+        </ScrollView>
+      )}
     </YStack>
   );
 }

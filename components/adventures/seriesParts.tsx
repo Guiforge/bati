@@ -48,7 +48,8 @@ export function GoalPosters({
           GOAL_STEPS[theme]
             ? t("adventures.goal_steps", { count: GOAL_STEPS[theme].length })
             : t("adventures.chapters_count", { count: steps.length }),
-          weeksOf(steps, pace, t),
+          // The weeks of the programmes, beside the last milestone's picture, would promise it by then.
+          GOAL_STEPS[theme] ? null : weeksOf(steps, pace, t),
         ].filter(Boolean);
         return (
           <YStack

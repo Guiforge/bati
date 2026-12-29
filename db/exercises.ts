@@ -8,10 +8,12 @@ import { isMuscleCode } from "./muscles";
 import { getAllPreferences, preferences, startsGently } from "./preferences";
 import {
   behindOnAnyBranch,
+  HOLD_FLOOR,
   ladderPosition,
   PROGRESSION_SESSIONS_REQUIRED,
   PROGRESSION_SESSIONS_WINDOW,
   rungProgress,
+  SAYS_NOTHING_BELOW,
   setMetSql,
 } from "./progress";
 import {
@@ -476,7 +478,21 @@ const PROGRESSION_WINDOW_DAYS = 56;
  * (`db/progress.ts`). Sets flagged `ladderNeutral` are filtered out by each reader's WHERE, so a
  * session made only of those is absent rather than missed.
  */
-const sessionMetSql = () => sql<number>`min(${setMetSql})`;
+const sessionMetSql = () => sql<number>`(min(${setMetSql}) = 1 AND ${aboveFloorSql()})`;
+
+/** The movements of `HOLD_FLOOR`, read by name once per statement. */
+const flooredSql = (enName: string) =>
+  sql`(SELECT id FROM exercises WHERE enName = ${enName} AND creator = ${ADMIN_CREATOR})`;
+
+/** Of one session on one movement: its best hold reaches the floor, when the movement has one. */
+const aboveFloorSql = () =>
+  sql.join(
+    Object.entries(HOLD_FLOOR).map(
+      ([name, floor]) =>
+        sql`(exerciseId NOT IN ${flooredSql(name)} OR max(resultValue) >= ${floor})`,
+    ),
+    sql` AND `,
+  );
 
 const stripPrerequisite = ({
   id,
@@ -559,19 +575,67 @@ export async function getNextProgression(exerciseId: number): Promise<NextProgre
   // here". Only what is *above* counts, the way `ladderPosition` reads it: a Wall Sit streak from last
   // spring still does not open Squat, the window decides that. Every branch of the fork is above,
   // or a hero doing Diamond Push-Ups would still be told to earn Dip.
-  const above = [fork.next.id, ...step.alsoNext.map((m) => m.id)];
-  for (let i = 0; i < above.length; i++) {
-    for (const row of rows) {
-      // `includes` guards a cycle in the seed data, as `getChainTo`'s `seen` does.
-      if (row.prerequisiteExerciseId === above[i] && !above.includes(row.id)) above.push(row.id);
-    }
-  }
-  const [flags, everEarned] = await Promise.all([
-    recentMetFlagsBatch(above, before),
+  const [flags, everEarned, short] = await Promise.all([
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
     everEarnedMovements(before),
+    shortOfFloor(before),
   ]);
-  const standsAbove = above.some((id) => everEarned.has(id) || flags.get(id)?.some(Boolean));
+  const others = new Set([...everEarned].filter((id) => id !== exerciseId));
+  const standsAbove = provenBehind(rows, others, flags, short).has(exerciseId);
   return standsAbove ? { ...step, metTarget: PROGRESSION_SESSIONS_REQUIRED, isEarned: true } : step;
+}
+
+/**
+ * The movements of `HOLD_FLOOR` with a clean session, however short: they stay the one to work, but
+ * what is under them is behind the hero all the same.
+ */
+async function shortOfFloor(before?: Date): Promise<string[]> {
+  const seconds = (at: Date) => Math.floor(at.getTime() / 1000);
+  const since = new Date(Date.now() - PROGRESSION_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+  const names = await Promise.all(
+    Object.keys(HOLD_FLOOR).map(async (name) => {
+      // As for any rung: one clean session lately, or enough of them ever.
+      const [row] = await db.all<{ ok: number | null }>(sql`
+        SELECT count(*) >= ${PROGRESSION_SESSIONS_REQUIRED} OR max(at) >= ${seconds(since)} AS ok
+        FROM (
+          SELECT max(performedAt) AS at FROM completed_exercises
+          WHERE exerciseId IN ${flooredSql(name)} AND ladderNeutral = 0
+            ${before ? sql`AND performedAt < ${seconds(before)}` : sql``}
+          GROUP BY sessionId HAVING MIN(${setMetSql}) = 1
+        )`);
+      return row?.ok === 1 ? [name] : [];
+    }),
+  );
+  return names.flat();
+}
+
+/** What the journal alone puts behind the hero. `short`: see `shortOfFloor`. */
+function provenBehind(
+  rows: readonly LadderRow[],
+  everEarned: ReadonlySet<number>,
+  flags: ReadonlyMap<number, boolean[]>,
+  short: readonly string[],
+): Set<number> {
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const mute = new Set(rows.filter((r) => SAYS_NOTHING_BELOW.includes(r.enName)).map((r) => r.id));
+  // Those prove what is under the rung they follow, and never that rung.
+  const past = rows.map((r) => {
+    const under = mute.has(r.id) ? byId.get(r.prerequisiteExerciseId ?? -1) : undefined;
+    return under ? { ...r, prerequisiteExerciseId: under.prerequisiteExerciseId } : r;
+  });
+  const only = (muted: boolean) =>
+    [
+      new Set([...everEarned].filter((id) => mute.has(id) === muted)),
+      new Map([...flags].filter(([id]) => mute.has(id) === muted)),
+    ] as const;
+  return new Set([
+    ...behindOnAnyBranch(rows, ...only(false)),
+    ...behindOnAnyBranch(past, ...only(true)),
+    ...declaredBehind(rows, short),
+  ]);
 }
 
 /**
@@ -582,9 +646,13 @@ async function behindHero(
   rows: readonly LadderRow[],
   everEarned: ReadonlySet<number>,
   flags: ReadonlyMap<number, boolean[]>,
+  before?: Date,
 ): Promise<Set<number>> {
-  const { working } = await loadDeclared();
-  return new Set([...behindOnAnyBranch(rows, everEarned, flags), ...declaredBehind(rows, working)]);
+  const [{ working }, short] = await Promise.all([loadDeclared(), shortOfFloor(before)]);
+  return new Set([
+    ...provenBehind(rows, everEarned, flags, short),
+    ...declaredBehind(rows, working),
+  ]);
 }
 
 /** A rung on the chain leading to a movement, and whether the hero has mastered it *lately*. */
@@ -655,7 +723,12 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
     };
   });
 
-  const behind = ladderPosition(ids, everEarned, flags, await behindHero(rows, everEarned, flags));
+  const behind = ladderPosition(
+    ids,
+    everEarned,
+    flags,
+    await behindHero(rows, everEarned, flags, before),
+  );
   const served = servedIndex(ids, behind, hasKit);
   return { rungs, position: Math.min(served + 1, rungs.length), climbed: behind === rungs.length };
 }
@@ -833,7 +906,7 @@ export async function getPathTrees(): Promise<PathTrees> {
     kids,
     everEarned,
     flags,
-    behindAnywhere: await behindHero(rows, everEarned, flags),
+    behindAnywhere: await behindHero(rows, everEarned, flags, before),
     asideIds: new Set(aside.map((e) => e.id)),
     workedAt: new Map(worked.map((w) => [w.exerciseId, w.at])),
     hasKit,
@@ -904,7 +977,7 @@ async function readEverEarnedMovements(upTo: SQL = sql``): Promise<Set<number>> 
              ) AS hits
       FROM (
         SELECT exerciseId, sessionId, MIN(performedAt) AS at,
-               MIN(${setMetSql}) AS met
+               ${sessionMetSql()} AS met
         FROM completed_exercises
         WHERE ladderNeutral = 0 ${upTo}
         GROUP BY exerciseId, sessionId
@@ -1027,7 +1100,7 @@ export async function currentRungFor(
     ),
     everEarnedMovements(before),
   ]);
-  const elsewhere = await behindHero(rows, everEarned, flags);
+  const elsewhere = await behindHero(rows, everEarned, flags, before);
 
   const result = new Map<number, number>();
   for (const id of wanted) {

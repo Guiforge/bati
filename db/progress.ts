@@ -58,6 +58,19 @@ export const SEASON_DAYS = 90;
 /** A record older than this is an old debt, and the wall says so. */
 export const STALE_RECORD_DAYS = 60;
 
+/**
+ * The hold that opens what is above a movement, on top of the three clean sessions: five clean seconds
+ * three times opened a balance on one wrist. Coaches ask for a minute, 40 s at the very least
+ * (docs/gameplay/paths.md § Owning a rung).
+ */
+export const HOLD_FLOOR: Readonly<Record<string, number>> = { "Free Handstand": 40 };
+
+/**
+ * Rungs that say nothing of the one they follow, only of what is under it: a pike push-up with the feet on a
+ * chair, above the Wall Handstand, once told Bati the hero could stand on their hands.
+ */
+export const SAYS_NOTHING_BELOW: readonly string[] = ["Elevated Pike Push-Up"];
+
 /** The fields the "to beat" rule reads; a `WallEntry` satisfies it. */
 export type BeatInput = {
   best: number | null;
@@ -188,6 +201,8 @@ export function behindOnAnyBranch(
 export const TARGET_STEP = { reps: 1, time: 5 } as const;
 /** "Plafond": the progression stops here, and the victory offers the rung above. */
 export const TARGET_CAP = { reps: 20, time: 60 } as const;
+/** Slow, near-failure reps: past five the way up is the push-up itself. */
+const REPS_CAP: Readonly<Record<string, number>> = { "Negative Handstand Push-Up": 5 };
 /**
  * Straight-arm holds stop climbing far sooner: tendons adapt slower than muscle, and the move up is
  * the next shape, not a longer hold ("~5×20 s", bodyweight-app-research.md §8.3).
@@ -197,10 +212,14 @@ const STRAIGHT_ARM_CAP: Readonly<Record<string, number>> = {
   "Frog Stand": 20,
   "Tuck Planche": 20,
   "Planche Lean": 30,
+  // One wrist carries the hero.
+  "Weight-Shift Handstand": 20,
+  "Fingertip Handstand": 20,
+  "One-Arm Handstand": 20,
 };
 
 export function targetCap(type: QuestTargetType, movement: { enName: string }): number {
-  if (type !== "time") return TARGET_CAP.reps;
+  if (type !== "time") return REPS_CAP[movement.enName] ?? TARGET_CAP.reps;
   return STRAIGHT_ARM_CAP[movement.enName] ?? TARGET_CAP.time;
 }
 /**

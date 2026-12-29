@@ -29,21 +29,32 @@ export async function loadGoal(theme: string): Promise<Goal | null> {
       .where(
         and(eq(schema.exercises.creator, ADMIN_CREATOR), inArray(schema.exercises.enName, names)),
       ),
-    Promise.all(milestones.map((m) => reached(m.movement, m.type, m.value))),
+    Promise.all(
+      milestones.map((m, i) =>
+        // The longer holds of a movement are held, never read from a short balance on a rung above.
+        reached(m.movement, m.type, m.value, milestones[i - 1]?.movement === m.movement),
+      ),
+    ),
   ]);
   const idOf = new Map(rows.map((r) => [r.enName, r.id]));
   const history = await getExerciseHistory([...idOf.values()]);
   const steps = milestones.map((m, i) => ({
     ...m,
-    // A milestone above it, reached, says this one too.
-    reached: done.slice(i).some(Boolean),
+    // A milestone above it, reached, says this one too. Not for a longer hold: only the movement itself does.
+    reached: done.some(
+      (yes, k) =>
+        yes &&
+        k >= i &&
+        (milestones[i - 1]?.movement !== m.movement || milestones[k]?.movement === m.movement),
+    ),
     best: history.get(ghostKey(idOf.get(m.movement) ?? -1, m.type))?.best ?? null,
   }));
   const declared = starts[theme] ?? null;
+  const firstLeft = steps.findIndex((s) => !s.reached);
   return {
     steps,
     declared,
-    current: Math.max(declared ?? 0, steps.filter((s) => s.reached).length),
+    current: Math.max(declared ?? 0, firstLeft === -1 ? steps.length : firstLeft),
   };
 }
 
@@ -57,4 +68,20 @@ export function goalProgramme(
 ): string | undefined {
   const underWay = steps.filter((s, i) => i >= (declared ?? 0) && running.has(s.programme)).at(-1);
   return (underWay ?? steps[Math.min(current, steps.length - 1)])?.programme;
+}
+
+/** Where the hero is and what comes next, for the offer. `now` is null for one who starts out. */
+export function goalAim({ steps, current }: Goal): {
+  aim: GoalStep | undefined;
+  now: { step: GoalStep; value: number } | null;
+} {
+  const aim = steps[Math.min(current, steps.length - 1)];
+  const before = steps[current - 1];
+  if (!aim || current >= steps.length) return { aim, now: null };
+  const said = before?.movement === aim.movement ? before.value : 0;
+  // A record at the milestone's value or past it, not yet held three times, would read backwards.
+  const held = aim.best !== null && aim.best < aim.value ? aim.best : 0;
+  const value = Math.max(said, held);
+  if (value > 0) return { aim, now: { step: aim, value } };
+  return { aim, now: before ? { step: before, value: before.value } : null };
 }

@@ -1,20 +1,19 @@
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ScrollView, type ScrollViewInstance } from "react-native";
 import { YStack } from "tamagui";
-import { leadOf } from "@/components/adventures/adventureWords";
+import { GoalAim, SessionTurns } from "@/components/adventures/GoalOffer";
 import { GoalPath } from "@/components/adventures/GoalPath";
 import { loadNextSession, type NextSession } from "@/components/adventures/nextSession";
-import { SessionAction } from "@/components/adventures/SessionAction";
 import { Painting } from "@/components/adventures/seriesParts";
-import { sessionLabel, useStartAdventure } from "@/components/adventures/useStartAdventure";
+import { useStartAdventure } from "@/components/adventures/useStartAdventure";
 import { AppButton } from "@/components/common/AppButton";
 import { Text } from "@/components/common/Text";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import {
   type Adventure,
-  activeRunAdventureIds,
-  getFinishedRunCountsByAdventure,
+  activeRunProgress,
   getRecentSessionHistory,
   listExercises,
   suggestDifficultyFromSessions,
@@ -22,29 +21,30 @@ import {
 import { type Goal, goalProgramme, loadGoal } from "@/db/goals";
 import { preferences } from "@/db/preferences";
 import { startingDifficulty } from "@/db/questConfig";
+import { localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
-import { useSettingsStore } from "@/stores/settings";
+import { type AppLanguage, useSettingsStore } from "@/stores/settings";
 
 type Loaded = {
   goal: Goal;
-  /** The programme the button opens, and its next session. */
+  /** The programme on offer, and its next session. */
   adventure: Adventure;
   next: NextSession | null;
-  beaten: ReadonlySet<number>;
 };
 
 async function load(theme: string, adventures: readonly Adventure[]): Promise<Loaded | null> {
-  const [goal, running, finished, exercises, history, answer, owned] = await Promise.all([
+  const [goal, running, exercises, history, answer, owned] = await Promise.all([
     loadGoal(theme),
-    activeRunAdventureIds(),
-    getFinishedRunCountsByAdventure(),
+    activeRunProgress(),
     listExercises(),
     getRecentSessionHistory(10),
     preferences.getTrainingLevel(),
     preferences.getOwnedEquipment(),
   ]);
   if (!goal) return null;
-  const underWay = new Set(adventures.filter((a) => running.has(a.id)).map((a) => a.enTitle));
+  // Accepted and never walked is no story half told: a new starting point may still move it.
+  const walked = new Set(running.filter((r) => r.completedCount > 0).map((r) => r.adventureId));
+  const underWay = new Set(adventures.filter((a) => walked.has(a.id)).map((a) => a.enTitle));
   const title = goalProgramme(goal, underWay);
   const adventure = adventures.find((a) => a.enTitle === title);
   if (!adventure) return null;
@@ -57,97 +57,166 @@ async function load(theme: string, adventures: readonly Adventure[]): Promise<Lo
     goal,
     adventure,
     next: await loadNextSession(adventure.id, byId, level, owned),
-    beaten: new Set(finished.keys()),
   };
 }
 
-/** A goal with milestones: where it leads, the one button of the day, the road. */
+const Poster = ({ adventure }: { adventure: Adventure }) => (
+  <YStack height={124} rounded="4" overflow="hidden" bg="surface">
+    <Painting adventure={adventure} />
+  </YStack>
+);
+
+/** The programme on offer: what it is for, and the turn its sessions take. */
+function Offer({ goal, adventure, next, language }: Loaded & { language: AppLanguage }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Poster adventure={adventure} />
+      <YStack gap="1">
+        <Text
+          accessibilityRole="header"
+          fontFamily="heading"
+          fontWeight="700"
+          fontSize={26}
+          color="text"
+        >
+          {localizedTitle(adventure, language)}
+        </Text>
+        {next ? (
+          <Text fontSize={14} color="textSecondary">
+            {t("adventures.goal_rest", { total: next.total })}
+          </Text>
+        ) : null}
+      </YStack>
+      <GoalAim goal={goal} language={language} />
+      {next ? (
+        <SessionTurns
+          title={t("adventures.goal_turns")}
+          quests={next.quests}
+          from={next.index}
+          count={3}
+          language={language}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * A goal with milestones: where the hero stands, then the programme on offer. Accepted, it has a run
+ * and its own page takes over, with the road of its sessions: this screen never stays in between.
+ */
 export function GoalView({
   theme,
   adventures,
+  change,
 }: {
   theme: string;
   adventures: readonly Adventure[];
+  /** Opened to change the starting point: ask again, even with a programme under way. */
+  change: boolean;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
   const { ask, dialog } = useConfirmDialog();
-  const { start, isStarting } = useStartAdventure(ask);
+  const { accept, isStarting } = useStartAdventure(ask);
   const [state, setState] = useState<Loaded | null>(null);
-  const [picking, setPicking] = useState(false);
+  const [picking, setPicking] = useState(change);
+  const scroll = useRef<ScrollViewInstance>(null);
 
-  const refresh = useCallback(() => load(theme, adventures).then(setState), [theme, adventures]);
-  // On focus: a session just finished may have moved the road.
+  const show = useCallback(
+    (loaded: Loaded | null, asked: boolean) => {
+      if (loaded?.next?.run && !asked) {
+        router.replace(`/adventures/${loaded.adventure.id}` as never);
+        return;
+      }
+      setState(loaded);
+      setPicking(asked);
+    },
+    [router],
+  );
   useFocusEffect(
     useCallback(() => {
-      refresh().catch((e: unknown) => reportError("adventures.goal", e));
-    }, [refresh]),
+      load(theme, adventures)
+        .then((loaded) => show(loaded, change))
+        .catch((e: unknown) => reportError("adventures.goal", e));
+    }, [theme, adventures, change, show]),
   );
 
   if (!state) return null;
-  const { goal, adventure, next, beaten } = state;
+  const { goal, adventure, next } = state;
+  // Each answer changes the whole screen, and is tapped lower down.
+  const toTop = () => scroll.current?.scrollTo({ y: 0, animated: false });
   // Asked once, and never when the journal already answers.
   const asking = picking || (goal.declared === null && goal.current === 0);
   const pick = (known: number) => {
     preferences
       .setGoalStart(theme, known)
-      .then(refresh)
-      .then(() => setPicking(false))
+      .then(() => load(theme, adventures))
+      .then((loaded) => {
+        show(loaded, false);
+        toTop();
+      })
       .catch((e: unknown) => reportError("adventures.goalStart", e));
   };
-  const open = (a: Adventure) => router.push(`/adventures/${a.id}` as never);
 
   return (
-    <YStack gap="4">
-      <YStack
-        testID="goal-programme"
-        rounded="4"
-        overflow="hidden"
-        bg="surface"
-        opacity="press:0.92"
-        accessibilityRole="button"
-        onPress={() => open(adventure)}
+    <YStack flex={1}>
+      <ScrollView
+        ref={scroll}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24, gap: 14 }}
       >
-        <YStack height={180} bg="background">
-          <Painting adventure={adventure} />
+        {asking ? (
+          <>
+            <Poster adventure={adventure} />
+            <Text
+              accessibilityRole="header"
+              fontFamily="heading"
+              fontWeight="700"
+              fontSize={24}
+              color="text"
+            >
+              {t("adventures.goal_ask")}
+            </Text>
+            <GoalPath goal={goal} language={language} onPick={pick} />
+          </>
+        ) : (
+          <Offer {...state} language={language} />
+        )}
+      </ScrollView>
+      {asking || !next ? null : (
+        <YStack px="5" py="3" gap="2" borderTopWidth={1} borderColor="surface2" bg="background">
+          {next.unplayable ? (
+            <Text fontSize={13} color="textSecondary">
+              {t("adventures.missing_quest_own")}
+            </Text>
+          ) : (
+            <AppButton
+              testID="goal-accept"
+              variant="primary"
+              minH={52}
+              fontSize={18}
+              disabled={isStarting}
+              onPress={() =>
+                accept(next, () => router.replace(`/adventures/${adventure.id}` as never))
+              }
+            >
+              {t("adventures.goal_accept")}
+            </AppButton>
+          )}
+          <AppButton
+            testID="goal-change"
+            variant="outline"
+            borderWidth={0}
+            onPress={() => {
+              setPicking(true);
+              toTop();
+            }}
+          >
+            {t("adventures.goal_change")}
+          </AppButton>
         </YStack>
-        <Text p="4" fontFamily="heading" fontWeight="700" fontSize={22} color="text">
-          {leadOf(adventure, language, t)}
-        </Text>
-      </YStack>
-      {asking ? (
-        <Text
-          accessibilityRole="header"
-          fontFamily="heading"
-          fontWeight="700"
-          fontSize={20}
-          color="text"
-        >
-          {t("adventures.goal_ask")}
-        </Text>
-      ) : (
-        <YStack gap="3">
-          <SessionAction
-            next={next}
-            label={next ? sessionLabel(t, adventure, next, language) : ""}
-            onStart={start}
-            isStarting={isStarting}
-          />
-        </YStack>
-      )}
-      <GoalPath
-        goal={goal}
-        adventures={adventures}
-        beaten={beaten}
-        language={language}
-        onPick={asking ? pick : undefined}
-        onOpen={open}
-      />
-      {asking ? null : (
-        <AppButton testID="goal-change" variant="outline" onPress={() => setPicking(true)}>
-          {t("adventures.goal_change")}
-        </AppButton>
       )}
       {dialog}
     </YStack>

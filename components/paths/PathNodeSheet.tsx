@@ -10,6 +10,7 @@ import { Text } from "@/components/common/Text";
 import { PATH_PICTURES } from "@/constants/pathAssets";
 import type { PathTreeNode } from "@/db/exercises";
 import { pathName } from "@/db/paths";
+import { HOLD_FLOOR } from "@/db/progress";
 import { localizedName } from "@/src/i18n/localized";
 import type { AppLanguage } from "@/stores/settings";
 
@@ -52,6 +53,7 @@ function SheetBody({
   const router = useRouter();
   const picture = PATH_PICTURES[node.exercise.enName];
   const pips = pipsOf(node, lightened);
+  const floor = HOLD_FLOOR[node.exercise.enName];
   const after =
     node.next.length > 0
       ? t("pathTrees.next", { names: node.next.map((n) => localizedName(n, language)).join(", ") })
@@ -79,6 +81,11 @@ function SheetBody({
           <Text fontSize={14} lineHeight="19px" color="text">
             {standing(node, parentName, lightened, t)}
           </Text>
+          {floor !== undefined && node.state === "current" && !node.setAside ? (
+            <Text fontSize={13} lineHeight="18px" color="textSecondary">
+              {t("progression.hold_floor", { seconds: floor })}
+            </Text>
+          ) : null}
           {pips !== null ? (
             <YStack mt={4}>
               <Pips done={pips} size={14} gap={7} />

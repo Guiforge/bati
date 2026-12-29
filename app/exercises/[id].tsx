@@ -35,6 +35,7 @@ import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
 import { getMovementSheet, type MovementUnit } from "@/db/movementSheet";
 import { getOath } from "@/db/oaths";
 import { readPath } from "@/db/paths";
+import { HOLD_FLOOR } from "@/db/progress";
 import { NON_REP_STYLE } from "@/db/workUnits";
 import { useSetAside } from "@/hooks/useSetAside";
 import { formatList } from "@/src/i18n/list";
@@ -253,6 +254,7 @@ function NextStepCard({ progression }: { progression: NextProgression }) {
 
   const name = localizedName(progression.next, language);
   const remaining = Math.max(0, progression.required - progression.metTarget);
+  const floor = HOLD_FLOOR[progression.from.enName];
 
   return (
     <NBlock
@@ -292,6 +294,11 @@ function NextStepCard({ progression }: { progression: NextProgression }) {
                   count: remaining,
                 })}
           </Paragraph>
+          {floor === undefined || progression.isEarned ? null : (
+            <Paragraph color="textSecondary" size="2">
+              {t("progression.hold_floor", { seconds: floor })}
+            </Paragraph>
+          )}
 
           {/* A fork gets named, not illustrated: Push-ups opens three movements and the card
               announced Dip alone. Names on one line say the whole truth for the price of a line;

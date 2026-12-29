@@ -429,10 +429,10 @@ describe("leaving the playthrough", () => {
         <AdventureDetailsScreen />
       </TamaguiProvider>,
     );
-  const activeStep = { id: 42, stepIndex: 0, questId: 100, status: "active" };
+  const activeStep = { id: 43, stepIndex: 1, questId: 101, status: "active" };
   const underWay = {
     run: { id: 7, adventureId: 1, status: "active", difficultyOverride: null },
-    steps: [activeStep, { id: 43, stepIndex: 1, questId: 101, status: "locked" }],
+    steps: [{ id: 42, stepIndex: 0, questId: 100, status: "completed" }, activeStep],
     activeStep,
   };
 
@@ -454,7 +454,8 @@ describe("leaving the playthrough", () => {
       return Promise.resolve();
     });
     const { findByTestId, findByText, getByTestId, queryByTestId } = await renderScreen();
-    expect(await findByText(/^Continue/)).toBeTruthy();
+    // The second of two sessions, the boss's.
+    expect(await findByText(/^Fight/)).toBeTruthy();
 
     await fireEvent.press(await findByTestId("adventure-leave"));
     // Asking changes nothing by itself.
@@ -1039,4 +1040,36 @@ test("a finished adventure says what its last run changed, and stays quiet durin
   await again.findByTestId("adventure-leave");
   expect(again.queryByTestId("run-gains")).toBeNull();
   expect(again.queryByTestId("adventure-choose-next")).toBeNull();
+});
+
+// The page a hero lands on right after "I accept" (GoalView).
+test("a goal's programme just accepted: start, the offer's words on the road, a way to change", async () => {
+  const db = require("@/db") as Record<string, jest.Mock>;
+  const named = (index: number, enTitle: string) => {
+    const s = mockStep(index);
+    return { ...s, quest: { ...s.quest, enTitle } };
+  };
+  db.getAdventureDetails?.mockResolvedValue({
+    adventure: { kind: "route", author: "Admin", enTitle: "On One Hand", enDescription: "" },
+    steps: [named(0, "The Clockmaker's Workshop"), named(1, "Behind the Clock Face")],
+  });
+  db.getFinishedRunCountsByAdventure?.mockResolvedValue(new Map());
+  const activeStep = { id: 42, stepIndex: 0, questId: 100, status: "active" };
+  db.getActiveAdventureRun?.mockResolvedValue({
+    run: { id: 7, adventureId: 1, status: "active", difficultyOverride: null },
+    steps: [activeStep, { id: 43, stepIndex: 1, questId: 101, status: "locked" }],
+    activeStep,
+  });
+  try {
+    const screen = await render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <AdventureDetailsScreen />
+      </TamaguiProvider>,
+    );
+    expect(await screen.findByText(/^Start Programme/)).toBeTruthy();
+    expect(screen.getByTestId("adventure-step-1-works")).toHaveTextContent("Strength");
+    expect(screen.getByTestId("adventure-change-start")).toBeTruthy();
+  } finally {
+    db.getActiveAdventureRun?.mockResolvedValue(null);
+  }
 });

@@ -4,16 +4,20 @@ import { GoalView } from "@/components/adventures/GoalView";
 import type { Adventure } from "@/db";
 import config from "@/tamagui.config";
 
-/** The road of a goal: asked once, then one button and no tick for what was only said. */
-const mockPush = jest.fn();
+/** A goal, one question at a time: where the hero stands, the offer they accept, then its own page. */
+const mockReplace = jest.fn();
+const mockRouter = { replace: (...a: unknown[]) => mockReplace(...a) };
 const mockStart = jest.fn();
 const mockGoal = jest.fn();
 const mockSetStart = jest.fn();
 const mockNext = jest.fn();
+const mockRunning = jest.fn();
+const mockProgramme = jest.fn();
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("expo-router", () => ({
-  useRouter: () => ({ push: (...a: unknown[]) => mockPush(...a) }),
+  // One object, as the real hook returns: a new one a render would re-run every focus effect.
+  useRouter: () => mockRouter,
   useFocusEffect: (cb: () => void) => require("react").useEffect(cb, [cb]),
 }));
 jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: jest.fn() }) }));
@@ -21,8 +25,7 @@ jest.mock("@/components/adventures/nextSession", () => ({
   loadNextSession: (id: number) => mockNext(id),
 }));
 jest.mock("@/db", () => ({
-  activeRunAdventureIds: async () => new Set(),
-  getFinishedRunCountsByAdventure: async () => new Map([[5, 1]]),
+  activeRunProgress: () => mockRunning(),
   getRecentSessionHistory: async () => [],
   listExercises: async () => [],
   startAdventureRun: (...a: unknown[]) => mockStart(...a),
@@ -37,8 +40,12 @@ jest.mock("@/db/preferences", () => ({
   },
 }));
 jest.mock("@/db/goals", () => ({
+  goalAim: jest.requireActual("@/db/goals").goalAim,
   loadGoal: () => mockGoal(),
-  goalProgramme: (g: { current: number }) => (g.current >= 1 ? "Head Down" : "On Your Hands"),
+  goalProgramme: (g: { current: number }, running: ReadonlySet<string>) => {
+    mockProgramme([...running]);
+    return g.current >= 1 ? "Head Down" : "On Your Hands";
+  },
 }));
 
 const adventure = (id: number, enTitle: string, boss: string) =>
@@ -77,9 +84,17 @@ const goal = (declared: number | null, best: number | null = null) => ({
   declared,
   current: declared ?? 0,
 });
-const next = (adventureId: number) => ({
+const quests = [
+  "The Night Porch",
+  "The Low Beam",
+  "The Upside-Down Attic",
+  "The Night Porch",
+  "A quest nobody sorted",
+].map((enTitle) => ({ enTitle, frTitle: enTitle }));
+const next = (adventureId: number, run: object | null = null) => ({
   adventureId,
-  run: null,
+  run,
+  quests,
   level: "medium",
   index: 0,
   done: 0,
@@ -92,14 +107,17 @@ const next = (adventureId: number) => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockRunning.mockResolvedValue([]);
   mockNext.mockImplementation(async (id: number) => next(id));
   mockStart.mockResolvedValue({ run: {}, steps: [], activeStep: { id: 1, questId: 56 } });
 });
 
-const open = () =>
+/** The programme is under way: the offer was accepted. */
+const taken = () => mockNext.mockImplementation(async (id: number) => next(id, {}));
+const open = (change = false) =>
   render(
     <TamaguiProvider config={config} defaultTheme="dark">
-      <GoalView theme="calisthenics" adventures={adventures} />
+      <GoalView theme="calisthenics" adventures={adventures} change={change} />
     </TamaguiProvider>,
   );
 
@@ -113,25 +131,74 @@ test("a hero never asked taps what they can do, and it is saved", async () => {
   await userEvent.setup().press(screen.getByLabelText(/^Without the wall, 30/));
   expect(mockSetStart).toHaveBeenCalledWith("calisthenics", 3);
   await waitFor(() => expect(screen.queryByText("Tap what you can already do")).toBeNull());
-  expect(screen.getByText(/^Your record: 34/)).toBeTruthy();
+  // The programme is offered, and no session yet: the hero has not said yes.
+  expect(screen.getByText("Head Down")).toBeTruthy();
+  expect(screen.getByText("34s")).toBeTruthy();
+  expect(screen.getByText("1 min")).toBeTruthy();
+  expect(screen.getByText("Your sessions, in turn")).toBeTruthy();
+  expect(screen.getByTestId("goal-accept")).toBeTruthy();
+  expect(mockReplace).not.toHaveBeenCalled();
 });
 
-test("what was only said is not ticked, and the next milestone is the lit one", async () => {
+test("changing the starting point goes back to the question", async () => {
   mockGoal.mockResolvedValue(goal(3, 34));
   await open();
-  const rows = await screen.findAllByTestId("goal-step");
-  expect(rows.map((r) => r.props.accessibilityState)).toEqual([
-    { selected: false, checked: false },
-    { selected: false, checked: false },
-    { selected: false, checked: false },
-    { selected: true, checked: false },
+  await userEvent.setup().press(await screen.findByTestId("goal-change"));
+  expect(screen.getByText("Tap what you can already do")).toBeTruthy();
+});
+
+test("a hold on one hand says it is per side, and only what is proven is ticked", async () => {
+  const held = { ...step("shift", 10, "Head Down"), perSide: true };
+  const proven = { ...step("wall", 30, "On Your Hands"), reached: true };
+  mockGoal.mockResolvedValue({ steps: [proven, held], declared: 2, current: 1 });
+  await open(true);
+  expect(await screen.findByText("Weight on one hand, 10s per side")).toBeTruthy();
+  expect(screen.getAllByTestId("goal-step").map((r) => r.props.accessibilityState.checked)).toEqual(
+    [false, true, false],
+  );
+});
+
+test("accepting takes the programme and opens its page, with no screen in between", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  await open();
+  await userEvent.setup().press(await screen.findByTestId("goal-accept"));
+  expect(mockStart).toHaveBeenCalledWith({ adventureId: 6 });
+  await waitFor(() => expect(mockReplace.mock.calls).toEqual([["/adventures/6"]]));
+});
+
+test("a goal whose programme is accepted opens the programme's page", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  taken();
+  await open();
+  await waitFor(() => expect(mockReplace.mock.calls).toEqual([["/adventures/6"]]));
+  expect(screen.queryByTestId("goal-accept")).toBeNull();
+});
+
+test("asked again from the programme's page, then back to it", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  mockSetStart.mockResolvedValue(undefined);
+  taken();
+  await open(true);
+  await screen.findByText("Tap what you can already do");
+  expect(mockReplace).not.toHaveBeenCalled();
+  await userEvent.setup().press(screen.getByLabelText(/^Without the wall, 30/));
+  await waitFor(() => expect(mockReplace.mock.calls).toEqual([["/adventures/6"]]));
+});
+
+test("a session outside the table keeps its own name", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  mockNext.mockImplementation(async (id: number) => ({ ...next(id), index: 3 }));
+  await open();
+  expect(await screen.findByText("A quest nobody sorted")).toBeTruthy();
+});
+
+test("a programme accepted but never walked does not hold the hero to it", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  mockRunning.mockResolvedValue([
+    { adventureId: 5, completedCount: 2, currentIndex: 2 },
+    { adventureId: 6, completedCount: 0, currentIndex: 0 },
   ]);
-  expect(screen.getAllByTestId("goal-gate")).toHaveLength(2);
-});
-
-test("the button opens the programme of the lit milestone", async () => {
-  mockGoal.mockResolvedValue(goal(3, 34));
   await open();
-  await userEvent.setup().press(await screen.findByText(/16 min/));
-  await waitFor(() => expect(mockStart).toHaveBeenCalledWith({ adventureId: 6 }));
+  await screen.findByTestId("goal-accept");
+  expect(mockProgramme).toHaveBeenCalledWith(["On Your Hands"]);
 });

@@ -1,5 +1,6 @@
 import {
   type ActiveAdventureRun,
+  type AdventureDetails,
   getActiveAdventureRun,
   getAdventureDetails,
   missingStepQuests,
@@ -25,6 +26,8 @@ export type NextSession = {
   /** A step lost its quest and no run is under way: nothing to start. */
   unplayable: boolean;
   missingKit: EquipmentCode[];
+  /** Every session of the programme, in order. */
+  quests: AdventureDetails["steps"][number]["quest"][];
 };
 
 /**
@@ -70,5 +73,6 @@ export async function loadNextSession(
     doneToday: run !== null && stepDoneToday(run.steps),
     unplayable: missing.length > 0 && !run,
     missingKit: kit.filter((code) => !canDo(code, have)),
+    quests: details.steps.map((s) => s.quest),
   };
 }

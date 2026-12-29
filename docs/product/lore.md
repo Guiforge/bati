@@ -630,6 +630,12 @@ Le chapitre 2, « La tête en bas », a un visiteur neuf, choisi sur images par 
 - **Ce qu'il réclame :** ton porche, pour s'y pendre. À ses yeux, c'est tout le village qui est à l'envers.
 - **Comment il craque :** tu montes sur les mains, il te voit enfin à l'endroit, et ça lui donne le tournis. Il rentre chez lui sur ses deux pattes, très vexé.
 
+#### L'horlogère (chapitre 3, migration `0101`)
+
+« Sur une main » n'a pas de visiteur. L'horlogère du village refait le petit acrobate en laiton qui se tenait sur une main
+en haut de l'horloge, et tu lui sers de modèle. Le premier a deux mains gauches, le deuxième tient quatre secondes, le
+troisième tient. À la fin, il remonte sur l'horloge, et il te ressemble.
+
 ### La revanche (Dans l'app (v3.0))
 
 Un visiteur reparti peut revenir, si tu le veux. Il a ruminé, il a répété devant une glace, il revient **plus pompeux** : c'est sa forme légendaire, avec un nom à la hauteur de son ego.

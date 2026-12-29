@@ -58,6 +58,11 @@ teaches no lean, for *Reverse Crunch > Frog Stand > Planche Lean*. The L-Sit bec
 (*Path of the L-Sit*), and *Free Handstand* is one beside the Handstand Push-Up (*Path of the
 Handstand*). New rungs never start a tree: a movement with nothing under it needs a seventh painting.
 
+`0101` carries the *Path of the Handstand* up to the *One-Arm Handstand* (Free Handstand > Weight-Shift >
+Fingertip > One-Arm), and puts two pressing rungs before the *Handstand Push-Up*: *Elevated Pike Push-Up*, then
+*Negative Handstand Push-Up*. A hero who owned the Wall Handstand but not the push-up is served those first. Nobody
+who owned the push-up loses it, since what is under an owned rung is behind the hero.
+
 ## Owning a rung
 
 A rung is owned after **three sessions on target out of the last five** on that movement
@@ -76,6 +81,11 @@ Three rules make that measure honest:
 - **Sessions, not rows.** A three-round quest writes three rows in one evening. Counting rows
   handed the next variation over after a single workout, which is the *program hopping before
   progressing* the research names as beginner mistake number one.
+- **A balance on one wrist waits for a 40 s handstand.** `HOLD_FLOOR` (`db/progress.ts`): on the Free
+  Handstand a session counts for the rung only when one of its holds reaches 40 s. Three clean sessions of
+  5 s would have opened the Weight-Shift Handstand. Until then the movement stays the one to work, what is under
+  it is behind the hero, and the exercise page, the path sheet and the quest log say the rule. A hero who said they
+  hold 60 s is served what follows at once, while the movement's own page keeps counting what the journal shows.
 - **Recent opens the next rung.** The three sessions must fall inside an eight-week window.
   "Hit your target in 2 more sessions" counts what is really left (`rungProgress`): an old clean
   session about to leave the last five is not promised as still counting. Ability to take the *next* step is current; three

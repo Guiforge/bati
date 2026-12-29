@@ -15,6 +15,11 @@ const UPSIDE_DOWN: ReadonlySet<string> = new Set([
   "Wall Handstand",
   "Free Handstand",
   "Handstand Push-Up",
+  "Elevated Pike Push-Up",
+  "Negative Handstand Push-Up",
+  "Weight-Shift Handstand",
+  "Fingertip Handstand",
+  "One-Arm Handstand",
 ]);
 /** A push with the head level: a pike push-up still puts it under the heart. */
 const FEET_DOWN = "Push-ups";

@@ -95,6 +95,15 @@ PREAMBLE3D = (
     "background, unlit."
 )
 
+# For a posed human body (scripts/pose-body.py): real proportions and real hands, so nothing about
+# the anatomy is left for the model to invent.
+BODY_PREAMBLE = (
+    "Redraw image 1 as an illustration. Image 1 is a 3D render of a person. Keep "
+    "the body exactly as it is in image 1: the same proportions, every limb in the same place, the "
+    "same joint angles, both hands and feet turned the same way, the same camera angle and "
+    "framing. Change only how it is drawn and dressed, in the style described below."
+)
+
 # Joints on a 1024 canvas, y downwards. Each limb is a polyline of joints; `far` is drawn first,
 # then the torso, then `near`, which is the whole occlusion model and all it needs to be.
 POSES = {
@@ -194,7 +203,7 @@ POSES = {
         "near": [[(520, 634), (470, 746), (404, 858)], [(540, 432), (446, 292), (350, 164)]],
         "props": [((120, 860), (904, 872))],
         "checklist": [
-            "Upside down seen from the front, legs wide apart in a V, both legs straight.",
+            "Upside down seen from behind, no face, legs wide apart in a V, both legs straight.",
             "BOTH hands are flat on the floor, clearly apart, nothing else touches anything.",
             "The body leans over ONE hand: that arm is vertical, the other one slants out.",
             "NO wall or other support, arms straight, head off the floor.",
@@ -207,7 +216,7 @@ POSES = {
         "near": [[(536, 634), (452, 726), (356, 838)], [(554, 432), (456, 292), (356, 168)]],
         "props": [((120, 860), (904, 872))],
         "checklist": [
-            "Upside down seen from the front, legs wide apart in a V, both legs straight.",
+            "Upside down seen from behind, no face, legs wide apart in a V, both legs straight.",
             "One hand is flat on the floor under the body, its arm vertical and straight.",
             "The other hand is far out to the side and only its FINGERTIPS touch the floor, palm up off it.",
             "NO wall or other support, head off the floor.",
@@ -220,7 +229,7 @@ POSES = {
         "near": [[(488, 630), (390, 606), (290, 586)], [(514, 432), (414, 298), (312, 178)]],
         "props": [((120, 860), (904, 872))],
         "checklist": [
-            "Upside down seen from the front, legs wide apart in a V, both legs straight.",
+            "Upside down seen from behind, no face, legs wide apart in a V, both legs straight.",
             "ONE hand only on the floor, that arm vertical and locked straight.",
             "The other arm is stretched out to the side in the air, touching nothing.",
             "NO wall or other support, exactly two arms and two legs.",
@@ -236,7 +245,7 @@ POSES = {
             "Both feet rest on top of a box or bench about knee height, both hands on the floor.",
             "The hips are the highest point, bent at a right angle, legs straight.",
             "The torso is almost vertical, the top of the head pointing down just in front of the hands.",
-            "The elbows bend BACK toward the box, the fingers point AWAY from the box, the face looks at the box.",
+            "The elbows bend BACK toward the box, the fingers point AWAY from the box, the face is turned away from us.",
         ],
     },
     # From the front, the wall behind: from the side every candidate turned the face to the wall.
@@ -248,7 +257,7 @@ POSES = {
         "props": [((120, 860), (904, 872)), ((436, 836), (588, 860))],
         "checklist": [
             "Upside down, both heels resting against a wall, legs straight and together.",
-            "Seen from the front with the wall behind: the face and the chest are visible.",
+            "Seen from the side, the wall on the right: the near arm hides the face.",
             "Both hands flat on the floor, elbows clearly bent.",
             "The head is above a cushion on the floor, with a visible gap: it does not touch.",
             "Shoulders and arms anatomically plausible.",
@@ -799,7 +808,10 @@ def candidates(slug: str, attempt: int, pose_file: str | None) -> None:
     # A reference made for this slug on purpose (a photo, a 3D pose) wins over the old opt-out,
     # which only meant "the traced drawing carries the fault". The opt-out silently swallowed
     # both for thread_the_needle and russian_twist: six attempts went out text-only.
-    if cutout.exists():
+    body = REFS / f"{slug}.body.png"
+    if body.exists():
+        refs, preamble = (body,), BODY_PREAMBLE
+    elif cutout.exists():
         refs, preamble = (cutout,), PHOTO_PREAMBLE
     elif slug in POSES3D:
         refs, preamble = (render3d(slug),), PREAMBLE3D

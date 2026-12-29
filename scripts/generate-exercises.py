@@ -633,43 +633,52 @@ EXERCISES = [
      "only the two bare heels rest on it, toes pointing up. A thin "
      "amber light traces the outline of the bare shoulders and arms."),
     ("shifted_handstand",
-     "A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from "
-     "the front, both straight legs spread wide apart in the air in a large V. Both palms are "
-     "flat on the floor, wider than the shoulders. The whole body leans to one side, over one "
-     "hand: that arm is vertical under the shoulder, and the other arm is straight and slants "
-     "outward to the second palm. The head hangs between the arms, well above the floor. A thin "
-     "cyan light traces the outline of the bare shoulders and arms."),
+     "An athlete balancing upside down in a handstand in the middle of empty dark space, seen from"
+     " behind, both straight legs spread wide in a large V that leans to the left. Both palms are "
+     "flat on the floor with the fingers pointing toward the viewer. The hips have moved over the "
+     "left hand, whose arm is vertical, and the other arm slants out to its own palm. The back of "
+     "the head is toward the viewer, full of short dark curly hair, and no face shows. The hero "
+     "wears a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is "
+     "barefoot. A thin cyan light traces the outline of the shoulders and arms."),
     ("fingertip_handstand",
-     "A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from "
-     "the front, both straight legs spread wide apart in the air in a large V. One palm is flat "
-     "on the floor right under the body, its arm vertical and locked straight, and it carries "
-     "all the weight. The other arm reaches far out to the side and touches the floor with the "
-     "tips of the five fingers only, the palm arched high above the floor like a spider. The "
-     "head hangs well above the floor. A thin cyan light traces the outline of the bare "
-     "shoulders and arms."),
+     "An athlete balancing upside down in a handstand in the middle of empty dark space, seen from"
+     " behind, both straight legs spread wide in a large V. The left palm is flat on the floor "
+     "with the fingers pointing toward the viewer, its arm vertical and locked straight, carrying "
+     "the weight. The right arm is straight and slants outward, and that hand stands on its five "
+     "fingertips like a spider: the thumb and the four fingers spread apart, arched and pressing "
+     "down, all five tips on the floor, the palm and the wrist held high off it. The back of the "
+     "head is toward the viewer, full of short dark curly hair, and no face shows. The hero wears "
+     "a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A "
+     "thin cyan light traces the outline of the shoulders and arms."),
     ("one_arm_handstand",
-     "A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from "
-     "the front, both straight legs spread wide apart in the air in a large V. One single palm "
-     "on the floor is the only support, its arm vertical and locked straight. The other arm is "
-     "stretched out sideways in the air at shoulder height, the hand open and far from the "
-     "floor. The head hangs beside the supporting arm, well above the floor. A thin cyan light "
-     "traces the outline of the bare shoulders and arms."),
+     "An athlete balancing upside down on one hand in the middle of empty dark space, seen from "
+     "behind, both straight legs spread wide in a large V. One single palm is flat on the floor "
+     "with the fingers pointing toward the viewer, its arm vertical and locked straight, right "
+     "under the hips. The other arm is stretched out sideways in the air, the hand relaxed with "
+     "the palm facing down. The back of the head is toward the viewer, full of short dark curly "
+     "hair, and no face shows. The hero wears a fitted dark sleeveless top tucked into plain dark "
+     "knee-length shorts, and is barefoot. A thin cyan light traces the outline of the shoulders "
+     "and arms."),
     ("elevated_pike_pushup",
-     "A fantasy athlete hero in the lowest position of a push-up with the feet raised, seen from the "
-     "side. The toes rest on top of a plain solid wooden box at knee height. Both legs are "
-     "straight and nearly horizontal, the hips are bent at a right angle and are the highest "
-     "point of the body, and the torso hangs straight down from them. Both palms are flat on the "
-     "floor with the fingers pointing away from the box, both elbows are bent back toward the box, "
-     "and the top of the head is just above the floor in front of the fingertips, the face looking "
-     "back at the box. A thin cyan light traces the outline of the bare shoulders and arms."),
+     "An athlete in the lowest position of a push-up with the feet raised, seen in three-quarter "
+     "view from behind the head. The toes of both feet rest on top of a plain solid wooden box. "
+     "Both legs are straight, the hips are bent and are the highest point of the body, and the "
+     "torso hangs down from them. Both palms are flat on the floor, the fingers pointing away from"
+     " the box, both elbows are bent back toward the box, and the top of the head is just above "
+     "the floor. We see the back of the head and one ear, the face is turned away toward the box. "
+     "The hero has short dark curly hair and wears a fitted dark sleeveless top tucked into plain "
+     "dark knee-length shorts, and is barefoot. A thin cyan light traces the outline of the "
+     "shoulders and arms."),
     ("handstand_negative",
-     "A fantasy athlete hero slowly coming down in a handstand, upside down in front of a plain dark "
-     "stone wall that fills the space behind them. Seen straight from the front: the chest and the "
-     "upside-down face look at us, the back is turned to the wall. The legs are straight, together "
-     "and vertical, both heels resting on the wall high up. Both palms are flat on the floor, wider "
-     "than the shoulders, both elbows are bent to a right angle, and the head is halfway down, a "
-     "clear hand's height above a flat grey cushion lying on the floor. A thin cyan light traces "
-     "the outline of the bare shoulders and arms."),
+     "An athlete slowly coming down in a handstand against a wall, seen from the side and slightly"
+     " above. The wall is a plain dark stone panel on the right, behind the back of the hero. The "
+     "body is upside down, straight and vertical, legs together, only the heels touch the wall. "
+     "Both palms are flat on the bare floor, the fingers pointing toward the wall, both elbows are"
+     " bent to a right angle and point away from the wall. Between the two hands lies a small thin"
+     " grey cushion: no hand touches it, and the top of the head hovers just above it. The near "
+     "arm passes in front of the face. The hero has short dark curly hair and wears a fitted dark "
+     "sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A thin cyan light"
+     " traces the outline of the shoulders and arms."),
 ]
 
 # The three expeditions of 0041 are the one family in this folder that STYLE cannot describe.

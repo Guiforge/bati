@@ -3847,46 +3847,48 @@
     }
   },
   "assets/images/exercises/elevated_pike_pushup.webp": {
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "model": "gpt-image-2.6-sunburst",
+    "provider": "OpenAI (Images API, edits endpoint)",
+    "licence": "OpenAI Terms of Use: the user owns the output, personal or commercial use",
     "signed_original": {
-      "file": "c6ec101829e35972.jpg",
-      "sha256": "c6ec101829e35972001426eed0ca9b209e61e6f359fabfa5e41305faf14115f5"
+      "file": "acf5a0f9607aa61b.png",
+      "sha256": "acf5a0f9607aa61bbf6b47dbceff1d2db0abebed37ea038af3e988d92d82278a"
     },
-    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero in the lowest position of a push-up with the feet raised, seen from the side. The toes rest on top of a plain solid wooden box at knee height. Both legs are straight and nearly horizontal, the hips are bent at a right angle and are the highest point of the body, and the torso hangs straight down from them. Both palms are flat on the floor with the fingers pointing away from the box, both elbows are bent back toward the box, and the top of the head is just above the floor in front of the fingertips, the face looking back at the box. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
-    "seed": 2485031020,
-    "width": 1280,
-    "height": 1280,
-    "generated": "2026-12-28",
+    "prompt": "Redraw image 1 as an illustration. Image 1 is a 3D render of a person. Keep the body exactly as it is in image 1: the same proportions, every limb in the same place, the same joint angles, both hands and feet turned the same way, the same camera angle and framing. Change only how it is drawn and dressed, in the style described below. An athlete in the lowest position of a push-up with the feet raised, seen in three-quarter view from behind the head. The toes of both feet rest on top of a plain solid wooden box. Both legs are straight, the hips are bent and are the highest point of the body, and the torso hangs down from them. Both palms are flat on the floor, the fingers pointing away from the box, both elbows are bent back toward the box, and the top of the head is just above the floor. We see the back of the head and one ear, the face is turned away toward the box. The hero has short dark curly hair and wears a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A thin cyan light traces the outline of the shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-29",
     "references": [
       {
-        "path": "elevated_pike_pushup.png",
-        "sha256": "d6c4b34a77fa1d17078ad8949e986bcc4b5d3c9b830c0ae3e4adc7eaf9e549d7"
+        "path": "elevated_pike_pushup.body.png",
+        "sha256": "e512bc6b08c49173b08880a52cf90ab8cf6970251b3e32dff9e792a5be0e28ed",
+        "note": "3D render of an MPFB body (CC0) posed by scripts/pose-body.py"
       }
     ],
-    "reencoded": "cropped 900x900+88+341, resized to 1280, cwebp -q 85, from elevated_pike_pushup/a2_c2.jpg"
+    "reencoded": "resized to 1280, colour toned down, black point matched to the other drawings, cropped 1280x1280+0+0, resized to 1280, cwebp -q 85, from elevated_pike_pushup/oa1.png"
   },
   "assets/images/exercises/fingertip_handstand.webp": {
-    "model": "flux-3-image-klein",
+    "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "0c077732a72c27b9.jpg",
-      "sha256": "0c077732a72c27b9d13030a538a3d721dc2182f2dd77dbc5e3f6146ea49b9ed2"
+      "file": "d056e7d67224aecd.png",
+      "sha256": "d056e7d67224aecd314f00c027efe1369ccf26198d797349264a20e6474ba7bf"
     },
-    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from the front, both straight legs spread wide apart in the air in a large V. One palm is flat on the floor right under the body, its arm vertical and locked straight, and it carries all the weight. The other arm reaches far out to the side and touches the floor with the tips of the five fingers only, the palm arched high above the floor like a spider. The head hangs well above the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
-    "seed": 3612805975,
+    "prompt": "Redraw image 1 as an illustration. Image 1 is a 3D render of a person seen from behind. Keep the body exactly as it is in image 1: the same proportions, every limb in the same place, the same joint angles, both hands and feet turned the same way, the same camera angle and framing. Change only how it is drawn and dressed, in the style described below. An athlete balancing upside down in a handstand in the middle of empty dark space, seen from behind, both straight legs spread wide in a large V. The left palm is flat on the floor with the fingers pointing toward the viewer, its arm vertical and locked straight, carrying the weight. The right arm is straight and slants outward, and that hand stands on its five fingertips like a spider: the thumb and the four fingers spread apart, arched and pressing down, all five tips on the floor, the palm and the wrist held high off it. The back of the head is toward the viewer, full of short dark curly hair, and no face shows. The hero wears a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A thin cyan light traces the outline of the shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": null,
     "width": 1280,
     "height": 1280,
-    "generated": "2026-12-28",
+    "generated": "2026-12-29",
     "references": [
       {
-        "path": "fingertip_handstand.png",
-        "sha256": "1576c4e202586388e5ba551664bbea498a57981ab960e4d8e14f6990fedbd9b8"
+        "path": "fingertip_handstand.body.png",
+        "sha256": "95118b21bc9b14d72e27f7e19ac15443f6e37a375c04b9949a4af10ec3e20792",
+        "note": "3D render of an MPFB body (CC0) posed by scripts/pose-body.py"
       }
     ],
-    "reencoded": "cropped 1134x1134+146+77, resized to 1280, cwebp -q 85, from fingertip_handstand/a1_c3.jpg"
+    "reencoded": "black point matched to the other drawings, cropped 1267x1267+8+7, resized to 1280, cwebp -q 85, from fingertip_handstand/a3_c3.jpg"
   },
   "assets/images/exercises/flutter_kicks.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",
@@ -3975,25 +3977,26 @@
     }
   },
   "assets/images/exercises/handstand_negative.webp": {
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "model": "gpt-image-2.6-sunburst",
+    "provider": "OpenAI (Images API, edits endpoint)",
+    "licence": "OpenAI Terms of Use: the user owns the output, personal or commercial use",
     "signed_original": {
-      "file": "940ad0c50962e449.jpg",
-      "sha256": "940ad0c50962e449a299ac5aae97ae5c0ec7ec4fbc71976b3cbf16d88770eb9d"
+      "file": "d99da5f20869dd06.png",
+      "sha256": "d99da5f20869dd06b67dae0fd4c04ec44a78ffc6cd3c7614a8347b4ad428194d"
     },
-    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero slowly coming down in a handstand, upside down in front of a plain dark stone wall that fills the space behind them. Seen straight from the front: the chest and the upside-down face look at us, the back is turned to the wall. The legs are straight, together and vertical, both heels resting on the wall high up. Both palms are flat on the floor, wider than the shoulders, both elbows are bent to a right angle, and the head is halfway down, a clear hand's height above a flat grey cushion lying on the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
-    "seed": 3491262809,
-    "width": 1280,
-    "height": 1280,
-    "generated": "2026-12-28",
+    "prompt": "Redraw image 1 as an illustration. Image 1 is a 3D render of a person. Keep the body exactly as it is in image 1: the same proportions, every limb in the same place, the same joint angles, both hands and feet turned the same way, the same camera angle and framing. Change only how it is drawn and dressed, in the style described below. An athlete slowly coming down in a handstand against a wall, seen from the side and slightly above. The wall is a plain dark stone panel on the right, behind the back of the hero. The body is upside down, straight and vertical, legs together, only the heels touch the wall. Both palms are flat on the bare floor, the fingers pointing toward the wall, both elbows are bent to a right angle and point away from the wall. Between the two hands lies a small thin grey cushion: no hand touches it, and the top of the head hovers just above it. The near arm passes in front of the face. The hero has short dark curly hair and wears a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A thin cyan light traces the outline of the shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-29",
     "references": [
       {
-        "path": "handstand_negative.png",
-        "sha256": "e395321c8c753021fd9394b60a87d634eb0e4b5c71c509f994f7085077e97148"
+        "path": "handstand_negative.body.png",
+        "sha256": "ae497dece7c1365868ebf3cbdcb8730801ffd4e04b88983c38fd76c4b96c1c35",
+        "note": "3D render of an MPFB body (CC0) posed by scripts/pose-body.py"
       }
     ],
-    "reencoded": "cropped 1174x1174+74+69, resized to 1280, cwebp -q 85, from handstand_negative/a3_c2.jpg"
+    "reencoded": "resized to 1280, colour toned down, black point matched to the other drawings, cropped 1279x1279+0+0, resized to 1280, cwebp -q 85, from handstand_negative/oa2.png"
   },
   "assets/images/exercises/handstand_pushup.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",
@@ -4322,25 +4325,26 @@
     }
   },
   "assets/images/exercises/one_arm_handstand.webp": {
-    "model": "flux-3-image-klein",
+    "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "47786045747b1984.jpg",
-      "sha256": "47786045747b1984ad0ac40efdc24bf31a615168d395eeb91e50d9844e25b9c7"
+      "file": "dc6a272e3da7408d.png",
+      "sha256": "dc6a272e3da7408df7496d5eb459d6c4aa4963239b6aada0fbaabeb86b184dd8"
     },
-    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from the front, both straight legs spread wide apart in the air in a large V. One single palm on the floor is the only support, its arm vertical and locked straight. The other arm is stretched out sideways in the air at shoulder height, the hand open and far from the floor. The head hangs beside the supporting arm, well above the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
-    "seed": 3165350575,
+    "prompt": "Redraw image 1 as an illustration. Image 1 is a 3D render of a person seen from behind. Keep the body exactly as it is in image 1: the same proportions, every limb in the same place, the same joint angles, both hands and feet turned the same way, the same camera angle and framing. Change only how it is drawn and dressed, in the style described below. An athlete balancing upside down on one hand in the middle of empty dark space, seen from behind, both straight legs spread wide in a large V. One single palm is flat on the floor with the fingers pointing toward the viewer, its arm vertical and locked straight, right under the hips. The other arm is stretched out sideways in the air, the hand relaxed with the palm facing down. The back of the head is toward the viewer, full of short dark curly hair, and no face shows. The hero wears a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A thin cyan light traces the outline of the shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": null,
     "width": 1280,
     "height": 1280,
-    "generated": "2026-12-28",
+    "generated": "2026-12-29",
     "references": [
       {
-        "path": "one_arm_handstand.png",
-        "sha256": "3394e3f334f0b6ba7f26c7c5b09dcf219836c814e419ae9353bcba34a73d7887"
+        "path": "one_arm_handstand.body.png",
+        "sha256": "1671e3ace2b391d6d117ce3b5e1c303fdaaaf8db34bb4300bf72579e4cbfd344",
+        "note": "3D render of an MPFB body (CC0) posed by scripts/pose-body.py"
       }
     ],
-    "reencoded": "cropped 1101x1101+97+96, resized to 1280, cwebp -q 85, from one_arm_handstand/a1_c2.jpg"
+    "reencoded": "black point matched to the other drawings, cropped 1280x1280+0+0, resized to 1280, cwebp -q 85, from one_arm_handstand/a2_c0.jpg"
   },
   "assets/images/exercises/outriders_ride.webp": {
     "model": "flux-2-pro-preview",
@@ -4593,25 +4597,26 @@
     }
   },
   "assets/images/exercises/shifted_handstand.webp": {
-    "model": "flux-3-image-klein",
+    "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "2e5e2d494f54af53.jpg",
-      "sha256": "2e5e2d494f54af5351d0b2344d6e0dc4b13caa1514f16f68cfc3d49d7b4c850e"
+      "file": "5ca30547b46f0230.png",
+      "sha256": "5ca30547b46f0230f3431202943f312fe8eb0d219bc469bf8306dfb6fadf74a2"
     },
-    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from the front, both straight legs spread wide apart in the air in a large V. Both palms are flat on the floor, wider than the shoulders. The whole body leans to one side, over one hand: that arm is vertical under the shoulder, and the other arm is straight and slants outward to the second palm. The head hangs between the arms, well above the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
-    "seed": 2279851788,
+    "prompt": "Redraw image 1 as an illustration. Image 1 is a 3D render of a person seen from behind. Keep the body exactly as it is in image 1: the same proportions, every limb in the same place, the same joint angles, both hands and feet turned the same way, the same camera angle and framing. Change only how it is drawn and dressed, in the style described below. An athlete balancing upside down in a handstand in the middle of empty dark space, seen from behind, both straight legs spread wide in a large V that leans to the left. Both palms are flat on the floor with the fingers pointing toward the viewer. The hips have moved over the left hand, whose arm is vertical, and the other arm slants out to its own palm. The back of the head is toward the viewer, full of short dark curly hair, and no face shows. The hero wears a fitted dark sleeveless top tucked into plain dark knee-length shorts, and is barefoot. A thin cyan light traces the outline of the shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": null,
     "width": 1280,
     "height": 1280,
-    "generated": "2026-12-28",
+    "generated": "2026-12-29",
     "references": [
       {
-        "path": "shifted_handstand.png",
-        "sha256": "33e218328840cc6e6bc2a9f38c7d0b326d56d438bbd60bcfa41851a4b08e58d3"
+        "path": "shifted_handstand.body.png",
+        "sha256": "b82bbd6216d558de14709f33ef88fdf8d09cd9ec619a5284288d2cd876610324",
+        "note": "3D render of an MPFB body (CC0) posed by scripts/pose-body.py"
       }
     ],
-    "reencoded": "cropped 1134x1134+142+69, resized to 1280, cwebp -q 85, from shifted_handstand/a1_c2.jpg"
+    "reencoded": "black point matched to the other drawings, cropped 1251x1251+29+19, resized to 1280, cwebp -q 85, from shifted_handstand/a2_c0.jpg"
   },
   "assets/images/exercises/side_plank.webp": {
     "model": "flux-3-image-klein",
@@ -5577,7 +5582,7 @@
   },
   "assets/images/paths/sketches/elevated_pike_pushup.webp": {
     "derived_from": "assets/images/exercises/elevated_pike_pushup.webp",
-    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "how": "ink sketch for movements not reached yet, traced from a flat render of the same 3D pose (scripts/pose-body.py), resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
   "assets/images/paths/sketches/fingertip_handstand.webp": {
@@ -5607,7 +5612,7 @@
   },
   "assets/images/paths/sketches/handstand_negative.webp": {
     "derived_from": "assets/images/exercises/handstand_negative.webp",
-    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "how": "ink sketch for movements not reached yet, traced from a flat render of the same 3D pose (scripts/pose-body.py), resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
   "assets/images/paths/sketches/handstand_pushup.webp": {

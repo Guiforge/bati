@@ -81,6 +81,16 @@ export function RhythmLines({ left }: { left: number }) {
   const dayName = (d: Weekday) =>
     short.format(new Date(2026, 0, 4 + WEEKDAYS.indexOf(d))).replace(/\.$/, "");
 
+  /** What the reminder will do, never what was asked of it: paused and off do not ring. */
+  const reminderState = (view: ReminderView): string => {
+    if (!view.enabled) return t("reminders.off");
+    const until = view.pausedUntil ?? view.resumeDate;
+    if (until !== null && dayOf(until) > new Date()) {
+      return t("reminders.paused", { date: shortDate(language, dayOf(until)) });
+    }
+    return t("reminders.line_at", { time: hourLabel(hourOf(view.days, view.sessions), language) });
+  };
+
   return (
     <YStack gap="2" testID="adventure-rhythm">
       {reminder ? (
@@ -131,16 +141,6 @@ export function RhythmLines({ left }: { left: number }) {
       />
     </YStack>
   );
-
-  /** What the reminder will do, never what was asked of it: paused and off do not ring. */
-  function reminderState(view: ReminderView): string {
-    if (!view.enabled) return t("reminders.off");
-    const until = view.pausedUntil ?? view.resumeDate;
-    if (until !== null && dayOf(until) > new Date()) {
-      return t("reminders.paused", { date: shortDate(language, dayOf(until)) });
-    }
-    return t("reminders.line_at", { time: hourLabel(hourOf(view.days, view.sessions), language) });
-  }
 }
 
 function DaysSheet({

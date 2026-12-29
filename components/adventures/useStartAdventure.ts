@@ -59,7 +59,8 @@ export function sessionLabel(
     ? [t("adventures.step_label", { count: next.index + 1 }), length].filter(Boolean).join(" · ")
     : startLabel(t, {
         bossNext: a.kind === "boss" && next.index === next.total - 1,
-        running: next.run !== null,
+        // An accepted programme has a run before its first session: nothing to continue yet.
+        running: next.run !== null && next.done > 0,
         finished: false,
         waiting: false,
         start: t("adventures.start_short"),

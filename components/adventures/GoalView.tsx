@@ -71,7 +71,7 @@ async function load(theme: string, adventures: readonly Adventure[]): Promise<Lo
 }
 
 const Poster = ({ adventure }: { adventure: Adventure }) => (
-  <YStack height={150} rounded="4" overflow="hidden" bg="surface">
+  <YStack height={124} rounded="4" overflow="hidden" bg="surface">
     <Painting adventure={adventure} />
   </YStack>
 );
@@ -162,7 +162,7 @@ function Today({
         ) : null}
       </YStack>
       {picture ? (
-        <YStack height={230} rounded="4" overflow="hidden" bg="surface">
+        <YStack height={230}>
           <Image
             source={getExerciseAsset(picture)}
             style={{ width: "100%", height: "100%" }}
@@ -245,10 +245,12 @@ export function GoalView({
       .catch((e: unknown) => reportError("adventures.goal", e));
   };
   const open = (a: Adventure) => router.push(`/adventures/${a.id}` as never);
-  const change = (
+  // Quiet under the offer, where one button is the answer.
+  const change = (quiet: boolean) => (
     <AppButton
       testID="goal-change"
       variant="outline"
+      borderWidth={quiet ? 0 : 1}
       onPress={() => {
         setPicking(true);
         toTop();
@@ -296,7 +298,7 @@ export function GoalView({
             onOpen={() => open(adventure)}
           />
           {road}
-          {change}
+          {change(false)}
         </>
       );
     }
@@ -325,7 +327,7 @@ export function GoalView({
               >
                 {t("adventures.goal_accept")}
               </AppButton>
-              {change}
+              {change(true)}
             </>
           ) : (
             <SessionAction

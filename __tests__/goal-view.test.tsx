@@ -134,6 +134,8 @@ test("a hero never asked taps what they can do, and it is saved", async () => {
   await screen.findByText("Tap what you can already do");
   // "I'm starting out" and the four milestones.
   expect(screen.getAllByTestId("goal-step")).toHaveLength(5);
+  // A question, not the road: no boss between two answers.
+  expect(screen.queryByTestId("goal-gate")).toBeNull();
   await userEvent.setup().press(screen.getByLabelText(/^Without the wall, 30/));
   expect(mockSetStart).toHaveBeenCalledWith("calisthenics", 3);
   await waitFor(() => expect(screen.queryByText("Tap what you can already do")).toBeNull());
@@ -199,7 +201,7 @@ test("once accepted, the button opens the session of the day", async () => {
   mockGoal.mockResolvedValue(goal(3, 34));
   taken();
   await open();
-  await userEvent.setup().press(await screen.findByText(/16 min/));
+  await userEvent.setup().press(await screen.findByText("Start · ≈ 16 min"));
   await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
   expect(mockPush.mock.calls[0]?.[0]).toMatch(/^\/quests\/56\?/);
 });

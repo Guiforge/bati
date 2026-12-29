@@ -155,7 +155,7 @@ export function GoalPath({
         const state = onPick && !step.reached ? "ahead" : stateOf(step, i, goal.current);
         const next = goal.steps[i + 1];
         const gate =
-          next?.programme === step.programme
+          onPick || next?.programme === step.programme
             ? undefined
             : adventures.find((a) => a.enTitle === step.programme);
         return (

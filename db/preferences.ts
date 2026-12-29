@@ -238,7 +238,7 @@ export const preferences = {
     await setPreference("villageTour", String(on));
   },
 
-  /** The one-time word before the first upside-down movement (`UpsideDownNotice`). */
+  /** The word before an upside-down movement, shown until answered (`UpsideDownNotice`). */
   async getUpsideDownNoticeSeen(): Promise<boolean> {
     return (await getPreference("upsideDownNoticeSeen")) === "true";
   },

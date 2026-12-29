@@ -46,6 +46,14 @@ export function UpsideDownNotice({ exercise }: { exercise: Exercise }) {
   // The preference is still being written when the session resumes.
   const answered = useRef(false);
 
+  // Android's back button reaches the session first, which resumes: closed, then, like the cross.
+  // Before the effect below, which would pause again and ask in a loop.
+  useEffect(() => {
+    if (!open || !running) return;
+    closedIn = useSessionStore.getState().startTime;
+    setOpen(false);
+  }, [open, running]);
+
   const upsideDown = UPSIDE_DOWN.has(exercise.enName);
   useEffect(() => {
     const session = useSessionStore.getState().startTime;

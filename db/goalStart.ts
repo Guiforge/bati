@@ -4,7 +4,7 @@ import { preferences } from "./preferences";
 /**
  * What the hero said they can already do ("tap what you can already do"). It moves where they
  * start, the rung served and the first dose, and nothing else: no session, record, XP or milestone
- * comes from it (docs/gameplay/paths.md § "Tap what you can already do").
+ * comes from it (docs/gameplay/paths.md § "Tap the hardest thing you can already do").
  */
 type Declared = {
   /** Movement `enName` -> the longest hold declared, in seconds. */

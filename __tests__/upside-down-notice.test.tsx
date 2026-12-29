@@ -169,3 +169,19 @@ test("closed without an answer, it stays quiet for this session and asks again i
   await mount(hspu);
   expect(screen.getByText(TITLE)).toBeTruthy();
 });
+
+// The session's own back handler answers first: it resumes, and the notice used to pause it again.
+test("the back button closes it too, without a loop", async () => {
+  useSessionStore.setState({ startTime: 3000 });
+  await mount(hspu);
+  expect(useSessionStore.getState().status).toBe("paused");
+  await act(async () => {
+    useSessionStore.getState().resumeSession();
+    await Promise.resolve();
+  });
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(useSessionStore.getState().status).toBe("running");
+  expect(mockSetSeen).not.toHaveBeenCalled();
+});

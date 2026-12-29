@@ -89,7 +89,7 @@ function Offer({ goal, adventure, next, language }: Loaded & { language: AppLang
         ) : null}
         {/* Before the yes: what a beginner should play first, the room it takes, the rest days.
             Accepted, the programme's own page no longer shows it. */}
-        <Text testID="goal-description" fontSize={14} color="textSecondary">
+        <Text fontSize={14} color="textSecondary">
           {localizedText(adventure, "description", language)}
         </Text>
       </YStack>

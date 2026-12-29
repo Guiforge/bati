@@ -158,6 +158,10 @@ was there for it.
   so the next rounds, the boss and the XP allowance read the quest's own; the longer time goes to
   the journal and the records like any hold past its target, and the weaker side is what counts.
   The length is read off the clock (`sideLength` in `src/perSide.ts`), so a recovered session keeps it.
+- **Kick up**: an upside-down hold gives five seconds before its clock starts (`kickUpSeconds`), counted
+  down in the figure's place with 3-2-1 and "go". They are never part of the hold or its record; Done, +10s
+  and "Next side" wait. A pause taken before five seconds are held gives them again, so does the health
+  notice; later, the seconds held are kept. Every other hold starts at once.
 - **Done Button**: Large, in thumb zone, satisfying to tap
 
 ---

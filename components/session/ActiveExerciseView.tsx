@@ -26,6 +26,7 @@ import { formatSlotTarget, prescribedValue, TARGET_RANGE } from "@/db/targets";
 import { useBossArt } from "@/hooks/useBossArt";
 import { useCountdownCues } from "@/hooks/useCountdownCues";
 import { useHaptics } from "@/hooks/useHaptics";
+import { useKickUp } from "@/hooks/useKickUp";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSessionInstructions } from "@/hooks/useSessionInstructions";
 import { formatOvertime, formatTime, useSessionTimer } from "@/hooks/useSessionTimer";
@@ -144,7 +145,10 @@ export function ActiveExerciseView() {
   const pocketLock =
     quest !== null && currentEx !== undefined && pocketGuarded(quest, currentEx, view);
 
-  const { remainingSeconds, elapsedSeconds, isOvertime, progress } = useSessionTimer();
+  const { remainingSeconds, elapsedSeconds, isOvertime, progress, leadSeconds } = useSessionTimer();
+  // Kicking up into a handstand: the clock waits, and so do the buttons that end or stretch the hold.
+  const kickingUp = leadSeconds > 0;
+  useKickUp(leadSeconds);
   // An outing has nothing to announce. Left on the real count, this fired three ticks and a zero
   // from a phone in a pocket at the target mark, while the hero was a third of the way round the
   // lake. A counted set has no countdown either, and says so with null rather than the 0 its idle
@@ -173,6 +177,7 @@ export function ActiveExerciseView() {
   // which side he was on. So it is announced before it comes, says what it is while it lasts, and
   // the second side is greeted when it starts (audit of 2026-10-07, option B).
   const inSwitch = side?.phase === "switch";
+  const firstSideLive = side?.phase === "first" && !kickingUp;
   const canExtend = canExtendSide(sideSeconds, targetValue);
   const switchSoon = side?.phase === "first" && side.seconds <= SIDE_SWITCH_WARNING_SECONDS;
   const secondSideStarting =
@@ -708,17 +713,17 @@ export function ActiveExerciseView() {
                           <XStack
                             items="center"
                             gap="3"
-                            opacity={side?.phase === "first" ? 1 : 0}
-                            pointerEvents={side?.phase === "first" ? "auto" : "none"}
-                            accessibilityElementsHidden={side?.phase !== "first"}
+                            opacity={firstSideLive ? 1 : 0}
+                            pointerEvents={firstSideLive ? "auto" : "none"}
+                            accessibilityElementsHidden={!firstSideLive}
                             importantForAccessibility={
-                              side?.phase === "first" ? "auto" : "no-hide-descendants"
+                              firstSideLive ? "auto" : "no-hide-descendants"
                             }
                           >
                             <Pressable
                               testID="session-next-side"
                               hitSlop={12}
-                              disabled={side?.phase !== "first"}
+                              disabled={!firstSideLive}
                               onPress={() => {
                                 selection();
                                 nextSide();
@@ -797,10 +802,12 @@ export function ActiveExerciseView() {
                             {/* The switch keeps the big figure and counts its own seconds down, bare
                             and orange so it never reads as a side's 0:08. A word in its place left
                             the time to turn in a small line nobody read from the floor. */}
-                            {inSwitch && side ? (
+                            {kickingUp || (inSwitch && side) ? (
                               <H1
                                 maxFontSizeMultiplier={FONT_CAPS.display}
-                                testID="session-switch-count"
+                                testID={
+                                  kickingUp ? "session-kick-up-count" : "session-switch-count"
+                                }
                                 fontSize={72}
                                 lineHeight="80px"
                                 fontWeight="700"
@@ -808,7 +815,7 @@ export function ActiveExerciseView() {
                                 fontVariant={["tabular-nums"]}
                                 color="warning"
                               >
-                                {String(side.seconds)}
+                                {String(kickingUp ? leadSeconds : side?.seconds)}
                               </H1>
                             ) : (
                               // Normal countdown
@@ -827,7 +834,7 @@ export function ActiveExerciseView() {
                                 {/* Where a counted set has its "+", and a button of its size: it is
                                 reached for from a plank. Out of the flow, so the figure stays
                                 centred and nothing moves when the first side ends. */}
-                                {side?.phase === "first" ? (
+                                {firstSideLive ? (
                                   <YStack position="absolute" r={0} t={0} b={0} justify="center">
                                     <Button
                                       testID="session-extend-side"
@@ -864,7 +871,7 @@ export function ActiveExerciseView() {
                             {/* Not during the switch: its five seconds are not "left of 20 s per
                             side", and the line under the numeral already says what they are. */}
                             {/* The same component in every phase, so the line keeps its height. */}
-                            {inSwitch ? (
+                            {kickingUp || inSwitch ? (
                               <AppText
                                 testID="session-switch-title"
                                 fontSize={22}
@@ -873,7 +880,7 @@ export function ActiveExerciseView() {
                                 color="warning"
                                 textTransform="uppercase"
                               >
-                                {t("session.switch_sides")}
+                                {t(kickingUp ? "session.kick_up" : "session.switch_sides")}
                               </AppText>
                             ) : (
                               <Paragraph lineHeight="28px" fontWeight="700" color="textSecondary">
@@ -1124,6 +1131,8 @@ export function ActiveExerciseView() {
             height={64}
             fontSize={24}
             backgroundColor={isPastTarget ? "success" : undefined}
+            // Nothing is held yet: a tap would log one second.
+            disabled={kickingUp}
             onPress={handleDonePress}
             accessibilityLabel={
               isPastTarget

@@ -21,6 +21,8 @@ export type SessionInstruction = {
   imagePath: string;
   name: string;
   description: string;
+  /** What the knight lights beside the text. */
+  exercise: Pick<Exercise, "muscles" | "pattern">;
 };
 
 /**
@@ -35,6 +37,7 @@ export function describeExercise(ex: Exercise, language: AppLanguage): SessionIn
     imagePath: ex.imagePath,
     name: localizedName(ex, language),
     description: localizedText(ex, "description", language),
+    exercise: ex,
   };
 }
 

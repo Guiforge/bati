@@ -131,12 +131,16 @@ function MovementIdentity({
   name,
   target,
   compact,
+  onHowTo,
 }: {
   instruction: SessionInstruction | null;
   name: string;
   target: string | null;
   compact: boolean;
+  onHowTo?: () => void;
 }) {
+  const { t } = useTranslation();
+  const { fontScale } = useWindowDimensions();
   const targetLine = target ? (
     <AppText color="textSecondary" fontSize={15} fontWeight="700">
       {target}
@@ -145,7 +149,13 @@ function MovementIdentity({
 
   if (compact) {
     return (
-      <XStack items="center" gap="3" width="100%">
+      <XStack
+        items="center"
+        gap="3"
+        width="100%"
+        // Large text: the link goes under the name rather than squeeze it to a column of syllables.
+        flexWrap={fontScale >= 1.2 ? "wrap" : "nowrap"}
+      >
         <YStack
           width={64}
           height={64}
@@ -164,12 +174,25 @@ function MovementIdentity({
             />
           ) : null}
         </YStack>
-        <YStack flex={1} gap="1">
+        <YStack flex={1} minW={120 * fontScale} gap="1">
           <H3 color="text" fontWeight="700" numberOfLines={2}>
             {name}
           </H3>
           {targetLine}
         </YStack>
+        {onHowTo ? (
+          <AppButton
+            testID="prep-how-to"
+            variant="outline"
+            fullWidth={false}
+            size="3"
+            fontSize={14}
+            minH={48}
+            onPress={onHowTo}
+          >
+            {t("session.how_to_do_it")}
+          </AppButton>
+        ) : null}
       </XStack>
     );
   }
@@ -251,7 +274,7 @@ type PrepViewProps = {
    */
   pinned?: boolean;
   /**
-   * A "How to do it" link in the description's place. The start screen counts ten seconds, and eight
+   * A "How to do it" link beside the name, in the description's place. The start screen counts ten seconds, and eight
    * lines of text over a running clock are lines nobody has the time to read.
    */
   onHowTo?: () => void;
@@ -305,23 +328,12 @@ export function PrepView({
         // shows the picture whole ten seconds later.
         // A tall window has the room for the picture: the thumbnail sat alone in the void.
         compact={compact || (pinned && height < WARMUP_PICTURE_MIN_HEIGHT)}
+        onHowTo={instruction?.description ? onHowTo : undefined}
       />
 
-      {!instruction?.description ? null : onHowTo ? (
-        <AppButton
-          testID="prep-how-to"
-          variant="outline"
-          fullWidth={false}
-          size="3"
-          fontSize={14}
-          minH={48}
-          onPress={onHowTo}
-        >
-          {t("session.how_to_do_it")}
-        </AppButton>
-      ) : (
+      {instruction?.description && !onHowTo ? (
         <MovementDescription text={instruction.description} uncapped={pinned} />
-      )}
+      ) : null}
     </>
   );
 

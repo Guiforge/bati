@@ -11,7 +11,7 @@ related:
     ../screens/exercise-details.md,
     ../raw/bodyweight-app-research.md,
   ]
-sources: [db/exercises.ts, db/paths.ts, components/common/PathStrip.tsx]
+sources: [db/exercises.ts, db/paths.ts]
 ---
 
 # Paths
@@ -246,7 +246,7 @@ own. And an oath sworn on a jump still finds its quest: that is the hero's choic
 
 | Surface | What it says |
 | --- | --- |
-| [Exercise details](../screens/exercise-details.md) | The whole path: name, bar, the rung you stand on, the next rung. Both are tappable. |
+| [Exercise details](../screens/exercise-details.md) | The whole path: name, the rung you stand on, the next rung. Both are tappable. |
 | **Home — the oath card** | When the sworn movement sits on a path, the strip *replaces* the gold bar. |
 | Journal — quest log, "What it moved" | The rung the session's movements are climbing, and how many clean sessions are left. Once earned, a fork names every movement it opens. |
 | Victory, "Tonight" list (`TonightList`) | Rungs this session just crossed: one row per rung, the first successor illustrated, the rest of a fork named on a line. |

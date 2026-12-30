@@ -7,8 +7,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Theme, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { ExerciseKnight } from "@/components/common/MuscleKnight";
 import { Paragraph } from "@/components/common/Paragraph";
-import { PathStrip } from "@/components/common/PathStrip";
 import { Recitatif } from "@/components/common/Recitatif";
 import { SectionLabel } from "@/components/common/SectionLabel";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
@@ -31,10 +31,10 @@ import {
   unretireUserExercise,
 } from "@/db";
 import { type Chain, getChainTo, getNextProgression, type NextProgression } from "@/db/exercises";
-import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
+import { EQUIPMENT_LABELS } from "@/db/labels";
 import { getMovementSheet, type MovementUnit } from "@/db/movementSheet";
 import { getOath } from "@/db/oaths";
-import { readPath } from "@/db/paths";
+import { pathCaption, readPath } from "@/db/paths";
 import { HOLD_FLOOR } from "@/db/progress";
 import { NON_REP_STYLE } from "@/db/workUnits";
 import { useSetAside } from "@/hooks/useSetAside";
@@ -173,9 +173,8 @@ function ExerciseImage({ source, name }: { source?: ArtSource; name?: string }) 
  * and the ladder alone spoke in coordinates ("rung 3 of 6"), which nobody can want or tell anyone
  * about. `db/paths.ts` supplies the noun; a summit with none falls back to the movement's own name.
  *
- * Segments, not a list of named nodes. A dedicated "my path" screen was designed and dropped for
- * showing a wall of unlit movements; the same wall would be no kinder here. The rung the hero is
- * on is named in the line below, so the colours reinforce it rather than carry it alone.
+ * Words only. A bar of segments stood under the name, and nobody could say what it counted: the
+ * picture of a path is the Paths screen, one tap away.
  *
  * Tapping opens the rung the hero actually stands on — which is also the honest answer to "this is
  * too hard, what do I train instead?". Not the direct prerequisite: on the Pull-ups page that is
@@ -206,7 +205,9 @@ function PathCard({ chain }: { chain: Chain }) {
       <YStack gap="2">
         <XStack items="flex-start" gap="2">
           <YStack flex={1}>
-            <PathStrip chain={chain} />
+            <Text fontWeight="700" fontSize={13} color="textSecondary">
+              {pathCaption(chain, language, t)?.toUpperCase()}
+            </Text>
           </YStack>
           {/* An icon takes no style props in Tamagui 3: v2's `mt` space token 1 was 2 px. */}
           {target === null ? null : (
@@ -555,17 +556,7 @@ function ExerciseContent({
             )}
           </XStack>
 
-          {/* Muscles */}
-          {exercise.muscles.length > 0 && (
-            <YStack gap="2">
-              <SectionLabel>{t("exercises.muscles")}</SectionLabel>
-              <XStack gap="2" flexWrap="wrap">
-                {exercise.muscles.map((m) => (
-                  <Tag key={m} label={MUSCLE_LABELS[m]?.[language] ?? m} tone="success" />
-                ))}
-              </XStack>
-            </YStack>
-          )}
+          <ExerciseKnight exercise={exercise} language={language} />
         </YStack>
       </NBlock>
     </>

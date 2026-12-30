@@ -1,14 +1,17 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { Modal, ScrollView, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
 import { Card } from "@/components/common/Card";
+import { ExerciseKnight } from "@/components/common/MuscleKnight";
 import { getExerciseAsset } from "@/constants/assetMap";
 import { useFontScaled } from "@/hooks/useFontScaled";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { SessionInstruction } from "@/hooks/useSessionInstructions";
+import { useSettingsStore } from "@/stores/settings";
 
 /**
  * The movement, drawn and explained. One block, two frames.
@@ -21,8 +24,11 @@ import type { SessionInstruction } from "@/hooks/useSessionInstructions";
 export function ExerciseInstructionsBody({
   instruction,
   artSize,
+  whole = false,
 }: {
   instruction: SessionInstruction;
+  /** The movement's full sheet, muscles and all, for a parent that scrolls it in one piece. */
+  whole?: boolean;
   /**
    * The art's side, in dp. A *side*, not a height: the exercise illustrations are square
    * (1280x1280), and a full-width band 120 tall asked `cover` for an 8:1 slice out of the middle
@@ -32,6 +38,12 @@ export function ExerciseInstructionsBody({
   artSize: number;
 }) {
   const maxHeight = useFontScaled(160);
+  const language = useSettingsStore((s) => s.language);
+  const text = (
+    <AppText fontSize={whole ? 15 : 14} color="textSecondary" lineHeight={whole ? "22px" : "20px"}>
+      {instruction.description}
+    </AppText>
+  );
   return (
     <YStack width="100%" gap="2" items="center">
       <Image
@@ -50,16 +62,21 @@ export function ExerciseInstructionsBody({
       </AppText>
       {/* Scrolls rather than grows: a long movement would otherwise push whatever sits below —
           "resume", or the modal's own close — off the bottom of a small screen. 160 is what the
-          paused card can spare on a 640dp phone, and the modal has no reason to want more. */}
-      <ScrollView
-        testID="instruction-description"
-        style={{ maxHeight, width: "100%" }}
-        showsVerticalScrollIndicator={false}
-      >
-        <AppText fontSize={14} color="textSecondary" lineHeight="20px">
-          {instruction.description}
-        </AppText>
-      </ScrollView>
+          paused card can spare on a 640dp phone. The full sheet scrolls as one page instead. */}
+      {whole ? (
+        <YStack width="100%" gap="3">
+          <ExerciseKnight exercise={instruction.exercise} language={language} />
+          {text}
+        </YStack>
+      ) : (
+        <ScrollView
+          testID="instruction-description"
+          style={{ maxHeight, width: "100%" }}
+          showsVerticalScrollIndicator={false}
+        >
+          {text}
+        </ScrollView>
+      )}
     </YStack>
   );
 }
@@ -82,7 +99,8 @@ export function ExerciseInstructionsModal({
 }) {
   const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   // The art is a comic page of up to four panels: at 220 dp the panel numbers were unreadable.
   // 300 within the card, less on a narrow phone (screen and card padding, 16 dp each side).
   const artSize = Math.min(300, width - 64);
@@ -103,8 +121,17 @@ export function ExerciseInstructionsModal({
           card. A hero who asked what a dead bug is should not be one stray tap from ending their
           session. Reading is its own moment, so it gets its own ground. */}
       <YStack flex={1} bg="bgDark" justify="center" items="center" p="4">
-        <Card testID="session-instructions" width="100%" maxW={420} bg="surface" gap="3">
-          <ExerciseInstructionsBody instruction={instruction} artSize={artSize} />
+        <Card
+          testID="session-instructions"
+          width="100%"
+          maxW={420}
+          maxH={height - insets.top - insets.bottom - 32}
+          bg="surface"
+          gap="3"
+        >
+          <ScrollView style={{ flexShrink: 1 }} showsVerticalScrollIndicator={false}>
+            <ExerciseInstructionsBody instruction={instruction} artSize={artSize} whole />
+          </ScrollView>
           <AppButton testID="session-instructions-close" size="3" onPress={onClose}>
             {t("common.close")}
           </AppButton>

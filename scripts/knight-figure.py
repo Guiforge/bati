@@ -113,8 +113,6 @@ def main() -> None:
         "/** `plate` is the whole piece, in its shade; `lit` is the part the light reaches. */",
         "export type KnightPlate = { plate: string; lit: string };",
         "",
-        'export const KNIGHT_VIEWBOX = "4 0 192 396";',
-        "",
         "/** `none` is what no muscle lights: helmet, belt, gauntlets, knees, feet. */",
         "export const KNIGHT = {",
     ]

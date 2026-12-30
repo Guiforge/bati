@@ -5,7 +5,7 @@ route: /exercises/[id]
 status: active
 updated: 2026-12-24
 related: [exercises.md, quests.md, quest-details.md, session.md, ../gameplay/paths.md]
-sources: ["app/exercises/[id].tsx", "components/exercises/ProgressTrail.tsx", "db/movementSheet.ts", "db/exercises.ts", "db/paths.ts", "components/common/PathStrip.tsx"]
+sources: ["app/exercises/[id].tsx", "components/exercises/ProgressTrail.tsx", "db/movementSheet.ts", "db/exercises.ts", "db/paths.ts", "components/common/MuscleKnight.tsx"]
 ---
 
 # Exercise Details (`/exercises/[id]`)
@@ -42,10 +42,11 @@ Exercise Details explains a single movement — and, when the movement sits on o
     before the window cuts it (`chartWindow`). A press names the nearest session; that line opens
     it. A screen reader steps through the dots (`adjustable`) and the line is announced.
   - **Last sessions**: the three latest with every set, each a link to the Journal.
-- **Section labels**: "Muscles" and "Next step" are the shared `SectionLabel` (12/700, 1.5
+- **Section labels**: "Next step" is the shared `SectionLabel` (12/700, 1.5
   tracking, ash, upper case). A `StatusBand` sits under the clock while the page scrolls.
-- **Muscle tags**: the muscles the movement trains.
-- **The path** — its name, a segment bar, and the rung the hero stands on. Tapping opens that
+- **The knight** (`ExerciseKnight`): the muscles the movement trains, lit and named. Only the half that
+  works is drawn: helmet to gauntlets, or hips to feet.
+- **The path** — its name and the rung the hero stands on. Tapping opens that
   rung.
 - **The next rung** — the harder variation, illustrated, with how many on-target sessions in a
   row are left (the run at the head of the recency window, not the clean ones out of three).
@@ -102,7 +103,8 @@ Plank: You have earned it".
   as "the plank is rung 1". A climbed page reads "Plank · Climbed" / "Gainage ventral · sommet
   atteint" (not "Gravie", which only agreed with *voie*). `pathCaption` in `db/paths.ts` writes
   the line for this card and the Home oath strip.
-- State is never colour-only: the segment bar repeats what the caption already says in words.
+- The path is told in words only. A bar of segments stood under its name until 30 December 2026, and
+  nobody could say what it counted.
 - Small slots read the 128 px thumbnail, never the 1280 px session-hero art
   ([performance.md](../architecture/performance.md)).
 
@@ -125,8 +127,7 @@ position on a route rather than a dead end.
 - `getExerciseById` for the movement; `getChainTo` + `getNextProgression` for the path. A ladder
   failure is reported and swallowed — the path is a hint, and its absence changes nothing else on
   the screen.
-- The bar is [`components/common/PathStrip.tsx`](../../components/common/PathStrip.tsx), shared
-  with the Home oath card. `readPath` (in [`db/paths.ts`](../../db/paths.ts)) is the single reader
-  of what a chain means, so the two screens cannot disagree.
+- `readPath` (in [`db/paths.ts`](../../db/paths.ts)) is the single reader of what a chain means, so
+  this page and the Home oath card cannot disagree.
 - Nothing here gates anything: no quest is hidden and no movement is locked. A hero who wants to
   try the summit tonight can.

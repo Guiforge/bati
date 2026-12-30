@@ -34,13 +34,12 @@ describe("ExerciseInstructionsModal close", () => {
       <ExerciseInstructionsModal
         visible
         onClose={() => undefined}
-        instruction={
-          {
-            name: "Dead Bug",
-            description: "x",
-            imagePath: "assets/images/exercises/dead_bug.webp",
-          } as never
-        }
+        instruction={{
+          name: "Dead Bug",
+          description: "x",
+          imagePath: "assets/images/exercises/dead_bug.webp",
+          exercise: { muscles: ["abs"], pattern: "core" },
+        }}
       />,
     );
     expect(isSealed("session-instructions-close")).toBe(true);

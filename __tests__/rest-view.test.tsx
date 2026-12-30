@@ -199,7 +199,7 @@ describe("RestView", () => {
     it("says the round and the exercise about to start, on a move rest", async () => {
       const view = await mountRest();
       expect(view.getByTestId("rest-position")).toHaveTextContent(
-        "session.round_label:1/2 · session.exercise_label:2/2",
+        "session.up_next · session.round_label:1/2 · session.exercise_label:2/2",
       );
     });
 
@@ -209,7 +209,7 @@ describe("RestView", () => {
       });
       const view = await mountRest();
       expect(view.getByTestId("rest-position")).toHaveTextContent(
-        "session.round_label:2/2 · session.exercise_label:1/2",
+        "session.up_next · session.round_label:2/2 · session.exercise_label:1/2",
       );
     });
 

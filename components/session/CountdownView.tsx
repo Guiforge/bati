@@ -20,6 +20,7 @@ import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 import { getHpPercent, getPhaseFromHp, getPhaseLook } from "./bossPhase";
 import { ExerciseHero } from "./ExerciseHero";
+import { ExerciseInstructionsModal } from "./ExerciseInstructions";
 import { PrepView } from "./PrepView";
 import { sessionArtHeight } from "./sessionArt";
 
@@ -44,7 +45,7 @@ const GO_GUARD_MS = 700;
  * It was a sword and a 3-2-1, which said "something is about to start" and never what. Now the
  * painting of the quest, or of the boss when there is one, takes the top of the screen the way the
  * monster does during the fight, and under it is the same wait the warm-up uses between its
- * movements: the first exercise, its target and its description, then ten seconds or GO.
+ * movements: the first exercise and its target, then ten seconds or GO.
  *
  * Its colours are the first exercise's, or the fight's, computed the way `ActiveExerciseView`
  * computes them, so leaving this screen for the first set changes what is on it and not the room.
@@ -70,9 +71,8 @@ export function CountdownView() {
   const shownAt = useRef(Date.now());
   // No clock is a wait for GO (`prepTimer` in stores/session.ts), and its zero is not an ending.
   const timed = timerStartTimestamp !== null;
-  // D-64: with the title under a small picture, two lines of description give the picture its room.
-  // shortcut: a screen right at the 240 dp edge could flip between the two, when one shows up.
-  const [titleBelow, setTitleBelow] = useState(false);
+  const resumeSession = useSessionStore((s) => s.resumeSession);
+  const [showHowTo, setShowHowTo] = useState(false);
 
   // A light tick on the seconds that beep. It ticked on every second when there were three of
   // them; on ten, a phone tapping the palm the whole way down reads as a call coming in.
@@ -123,6 +123,8 @@ export function CountdownView() {
       : getExerciseAsset(first.exercise.imagePath);
   const title = bossFight ? bossDisplayName(bossFight, language) : localizedTitle(quest, language);
 
+  const instruction = describeExercise(first.exercise, language);
+
   return (
     <YStack flex={1} bg={screenBg} pb={insets.bottom + 16} gap="3">
       <ExerciseHero
@@ -134,7 +136,6 @@ export function CountdownView() {
         fadeTo={screenBgRaw}
         topInset={insets.top}
         nameBelowSmall
-        onNameBelowChange={setTitleBelow}
       />
 
       <XStack
@@ -174,7 +175,7 @@ export function CountdownView() {
         <PrepView
           compact
           kicker={t("session.start_first")}
-          instruction={describeExercise(first.exercise, language)}
+          instruction={instruction}
           fallbackName={localizedName(first.exercise, language)}
           target={formatSlotTarget(first, language)}
           remainingSeconds={timed ? remainingSeconds : null}
@@ -184,9 +185,23 @@ export function CountdownView() {
             finishCountdown();
           }}
           goTestID="session-start-go"
-          descriptionLines={titleBelow ? 2 : undefined}
+          // Reading holds the clock, as it does on the rest and on the set.
+          onHowTo={() => {
+            selection();
+            pauseSession();
+            setShowHowTo(true);
+          }}
         />
       </YStack>
+
+      <ExerciseInstructionsModal
+        instruction={instruction}
+        visible={showHowTo}
+        onClose={() => {
+          resumeSession();
+          setShowHowTo(false);
+        }}
+      />
     </YStack>
   );
 }

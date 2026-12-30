@@ -66,7 +66,7 @@ mid-sentence, so a label is never lowercased into a sentence (`inSentence()` in
 | Term | Means | en | fr | fr never | de | es | zh | zh never |
 |---|---|---|---|---|---|---|---|---|
 | tree (path group) | One of the six starting movements and everything it opens, shown as a painted place. Names: Pousser, Tirer, Jambes, Hanches, Gainage, Abdos | Push, Pull, Legs, Hips, Core, Abs | Pousser, Tirer, Jambes, Hanches, Gainage, Abdos | arbre, branche (those are the drawing, not the name) | Drücken, Ziehen, Beine, Hüfte, Rumpf, Bauch | Empujar, Tirar, Piernas, Caderas, Core, Abdominales | 推, 拉, 腿, 髋, 核心, 腹肌 | |
-| quest | A workout template in the gallery, and the moment one is won | quest | quête | séance (a quest is picked, a séance is logged) | Quest | misión | 任务 | 训练 (a quest is picked, a 训练 is logged) |
+| quest (the code's word) | A workout template in the gallery. The interface says session since 2026-12-30: one word for what is picked, done and logged. The old word lives in stories, villagers' lines and seeded titles | session | séance | quête (on a button, a title or a rule) | Einheit | sesión | 训练 | 任务 |
 | session | One logged thing, a workout or an outing | session | séance | session, entraînement | Einheit | sesión | 训练 | 锻炼, 户外训练 |
 | programme | An adventure of the game built for one training goal, twelve sessions long; the others are short adventures. The Train tab's Programmes side and the page it opens call every one of them a programme | programme | programme | plan, entraînement | Programm | programa | 训练计划 | 战役 (the story word) |
 | chapter | One programme of a series: the second comes after the first, on the same goal | chapter | chapitre | épisode, niveau | Kapitel | capítulo | 章 | 关卡 (a game level) |
@@ -120,7 +120,7 @@ The level titles are builder words, see [`lore.md`](lore.md) § 8.4. The old nam
 
 | Term | Means | en | fr | fr never | de | es | zh | zh never |
 |---|---|---|---|---|---|---|---|---|
-| adventure | A chain of quests that ends on a boss | adventure (campaign in a heading) | aventure (campagne in a heading) |  | Abenteuer (Kampagne in a heading) | aventura (campaña in a heading) | 冒险 (heading: 战役) |  |
+| adventure (the code's word) | A chain of sessions, with a boss or a road at its end. The interface says programme, the hero's own included; the old word lives in stories | programme | programme | aventure (on a button, a title or a rule) | Programm | programa | 训练计划 | 冒险 |
 | session (of an adventure; `step` in the code) | One quest inside an adventure. The app never says "step" for it: that word is a rung of an exercise path | session | séance | étape, marche | Einheit (not Etappe) | sesión (not etapa) | 训练 | 章节, 阶段 |
 | playthrough | One go at an adventure, from its first step to its end, or until the hero leaves it | playthrough (not run: an outing is "a walk, a run or a ride") | partie | course (an outing's word), campagne (the adventure's heading word), abandon | Durchgang (not Lauf, a jog) | partida (not carrera, a race) |  |  |
 | boss | The monster at the end of an adventure | boss | boss |  | Boss | jefe | Boss | 首领 (the game says Boss) |

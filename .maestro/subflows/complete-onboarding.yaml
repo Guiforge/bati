@@ -31,9 +31,9 @@ appId: com.guiforge.bati.dev
     id: "onboarding-rule-continue"
 
 - assertVisible:
-    id: "onboarding-level-skip"
+    id: "onboarding-level-regular"
 - tapOn:
-    id: "onboarding-level-skip"
+    id: "onboarding-tour-skip"
 
 # The Sage is done: the sessions take his place at the foot of the village.
 - assertVisible:

@@ -195,7 +195,7 @@ test("a game name is said once and the file's exercise stays separate; an untick
   ).toBeTruthy();
   expect(
     screen.getByText(
-      "Iron Dawn is also the name of a game quest. The one in this file stays separate.",
+      "Iron Dawn is also the name of a game session. The one in this file stays separate.",
     ),
   ).toBeTruthy();
   await fireEvent.press(slot(2));
@@ -254,7 +254,7 @@ test("an exercise the hero already has is a plain row, and the unticking line ex
       { exact: false },
     ),
   ).toBeTruthy();
-  expect(screen.getByText("An unticked exercise is left out of the quest.")).toBeTruthy();
+  expect(screen.getByText("An unticked exercise is left out of the session.")).toBeTruthy();
   expect(slot(2).props.accessibilityState).toEqual({ checked: true, disabled: false });
 
   await fireEvent.press(confirm());
@@ -269,7 +269,7 @@ test("with nothing to untick, the line about unticking is not shown", async () =
   await mount();
   await screen.findByTestId("quest-import-title");
 
-  expect(screen.queryByText("An unticked exercise is left out of the quest.")).toBeNull();
+  expect(screen.queryByText("An unticked exercise is left out of the session.")).toBeNull();
 });
 
 // The edits on screen must be the file written, not a preview the import ignores.
@@ -319,16 +319,16 @@ test("a quest the hero has says it will update, and keeping both imports under a
   await mountReady(mine as unknown as QuestTemplate);
 
   expect(screen.getByTestId("quest-import-existing")).toBeTruthy();
-  expect(screen.getByText("You already have this quest: Iron Dawn")).toBeTruthy();
-  expect(screen.getByText("Update my quest")).toBeTruthy();
+  expect(screen.getByText("You already have this session: Iron Dawn")).toBeTruthy();
+  expect(screen.getByText("Update my session")).toBeTruthy();
   // Meeting a quest you already have is the normal case: a neutral icon, not the amber warning.
   const icon = screen.getByTestId("quest-import-existing-icon");
   expect(icon.props.stroke).toBe(rawColors.textSecondary);
   expect(icon.props.stroke).not.toBe(rawColors.warning);
 
   await fireEvent.press(screen.getByTestId("quest-import-copy"));
-  expect(screen.queryByText("Update my quest")).toBeNull();
-  expect(screen.getByText("Add to my quests")).toBeTruthy();
+  expect(screen.queryByText("Update my session")).toBeNull();
+  expect(screen.getByText("Add to my sessions")).toBeTruthy();
   await fireEvent.press(confirm());
 
   const sent = imported();
@@ -351,11 +351,13 @@ describe("a quest being played", () => {
       await mountReady(mine as unknown as QuestTemplate);
       expect(screen.getByTestId("quest-import-running")).toBeTruthy();
       expect(
-        screen.getByText("A session of it is under way, so this one arrives beside it."),
+        screen.getByText(
+          "You are doing yours right now, so the one in the file arrives beside it.",
+        ),
       ).toBeTruthy();
       expect(screen.queryByTestId("quest-import-update")).toBeNull();
       expect(screen.queryByTestId("quest-import-copy")).toBeNull();
-      expect(screen.getByText("Add to my quests")).toBeTruthy();
+      expect(screen.getByText("Add to my sessions")).toBeTruthy();
       await fireEvent.press(confirm());
       expect(imported().quest.uuid).not.toBe(UUID);
     },
@@ -370,7 +372,7 @@ describe("a quest being played", () => {
     await mountReady(mine as unknown as QuestTemplate);
     expect(screen.queryByTestId("quest-import-running")).toBeNull();
     expect(screen.getByTestId("quest-import-update")).toBeTruthy();
-    expect(screen.getByText("Update my quest")).toBeTruthy();
+    expect(screen.getByText("Update my session")).toBeTruthy();
     await fireEvent.press(confirm());
     expect(imported().quest.uuid).toBe(UUID);
   });
@@ -391,14 +393,14 @@ test.each([
   [
     "a newer quest file",
     { ...file, version: 2 },
-    "This quest comes from a newer Bati. Update the app to open it.",
-    "Quest received",
+    "This session comes from a newer Bati. Update the app to open it.",
+    "Session received",
   ],
   [
     "a quest that is not one",
     { kind: "bati-quest", version: 1, quest: 7 },
-    "This file holds no Bati quest.",
-    "Quest received",
+    "This file holds no Bati session.",
+    "Session received",
   ],
 ])("a refused file says why: %s", async (_name, data, sentence, header) => {
   mockRead.mockResolvedValue(data);
@@ -412,7 +414,7 @@ test.each([
 
 // The read refuses before the kind is known, so its sentence has to hold for both kinds.
 test.each([
-  [new QuestFileError("not_a_quest"), "This file holds no Bati quest or adventure."],
+  [new QuestFileError("not_a_quest"), "This file holds no Bati session or programme."],
   [new QuestFileError("unreadable"), "This file cannot be read. Ask for it to be sent again."],
 ])("a read refused before the kind is known: %s", async (error, sentence) => {
   mockRead.mockRejectedValue(error);
@@ -427,7 +429,7 @@ test("a file of another kind holds no quest or adventure", async () => {
   mockRead.mockResolvedValue({ kind: "bati-village", version: 1 });
   await mount();
 
-  expect(await screen.findByText("This file holds no Bati quest or adventure.")).toBeTruthy();
+  expect(await screen.findByText("This file holds no Bati session or programme.")).toBeTruthy();
   expect(screen.getByText("File received")).toBeTruthy();
 });
 
@@ -459,7 +461,7 @@ test("an import lands on the quest it filed", async () => {
   await mountReady();
   await fireEvent.press(confirm());
 
-  expect(mockShowSuccess).toHaveBeenCalledWith("Quest added to yours");
+  expect(mockShowSuccess).toHaveBeenCalledWith("Session added to yours");
   // Down to the gallery, then the quest: a replace left a second tab navigator on the stack, and
   // `dismissTo` the quest alone kept the picker's empty editor under it.
   expect(mockRouter.dismissTo).toHaveBeenCalledWith("/quests");
@@ -474,7 +476,7 @@ test("an import that updated says so", async () => {
   await mountReady();
   await fireEvent.press(confirm());
 
-  expect(mockShowSuccess).toHaveBeenCalledWith("Quest updated. It replaces the earlier version.");
+  expect(mockShowSuccess).toHaveBeenCalledWith("Session updated. It replaces the earlier version.");
   expect(mockRouter.push).toHaveBeenCalledWith("/quests/9");
 });
 
@@ -485,7 +487,7 @@ test("an import refused by the writer says why and stays", async () => {
   await fireEvent.press(confirm());
 
   expect(mockShowError).toHaveBeenCalledWith(
-    "This quest uses an exercise your Bati does not know yet. Update the app to open it.",
+    "This session uses an exercise your Bati does not know yet. Update the app to open it.",
   );
   expect(mockRouter.dismissTo).not.toHaveBeenCalled();
   expect(reportError).not.toHaveBeenCalled();
@@ -498,7 +500,7 @@ test("an import that fails otherwise is reported", async () => {
   await mountReady();
   await fireEvent.press(confirm());
 
-  expect(mockShowError).toHaveBeenCalledWith("The quest could not be imported. Try again.");
+  expect(mockShowError).toHaveBeenCalledWith("The session could not be imported. Try again.");
   expect(reportError).toHaveBeenCalledWith("quests.import", boom);
 });
 
@@ -615,7 +617,7 @@ test("a quest whose every movement this version lacks says to update", async () 
 
   expect(
     await screen.findByText(
-      "This quest uses an exercise your Bati does not know yet. Update the app to open it.",
+      "This session uses an exercise your Bati does not know yet. Update the app to open it.",
     ),
   ).toBeTruthy();
   expect(screen.queryByTestId("quest-import-confirm")).toBeNull();

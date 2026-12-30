@@ -181,6 +181,6 @@ describe("quests/[id] opened as a session of an adventure", () => {
   test("a lone quest keeps its own words", async () => {
     const view = await renderQuestDetails();
     expect(view.queryByTestId("quest-adventure-goal")).toBeNull();
-    expect(view.getByTestId("quest-start")).toHaveTextContent("Start Quest");
+    expect(view.getByTestId("quest-start")).toHaveTextContent("Start the session");
   });
 });

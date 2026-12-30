@@ -202,7 +202,7 @@ describe("a new adventure", () => {
 
     await fireEvent.press(editor.getByTestId("adventure-save"));
     expect(editor.getByTestId("adventure-name-error")).toHaveTextContent(
-      "Give your adventure a name.",
+      "Give your programme a name.",
     );
 
     await fireEvent.changeText(editor.getByTestId("adventure-name"), "Tale");
@@ -263,7 +263,7 @@ describe("a new adventure", () => {
     await fireEvent.press(editor.getByTestId("adventure-save"));
     await waitFor(() => expect(hero().createHeroAdventure).toHaveBeenCalled());
     // The toast says an adventure was saved, not a quest.
-    await waitFor(() => expect(mockShowSuccess).toHaveBeenCalledWith("Adventure saved"));
+    await waitFor(() => expect(mockShowSuccess).toHaveBeenCalledWith("Programme saved"));
   });
 
   test("starts from the last sessions only when there are two, and fills the steps", async () => {

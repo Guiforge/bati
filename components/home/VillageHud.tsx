@@ -31,7 +31,7 @@ export function VillageHud({
   name: string;
   level: { value: number; title: string; progress: number } | null;
   /** Days in a row, null when the flame is out. */
-  flame: { days: string; label: string } | null;
+  flame: { days: string; label: string; onPress: () => void } | null;
   crest: ReactNode;
   onOpenVillage: () => void;
   villageLabel: string;
@@ -158,7 +158,11 @@ export function VillageHud({
           bg="glassBg"
           borderWidth={1}
           borderColor="glassBorder"
+          opacity="press:0.85"
+          hitSlop={6}
+          onPress={flame.onPress}
           accessible
+          accessibilityRole="button"
           accessibilityLabel={flame.label}
         >
           <FlameFlicker size={16} />

@@ -35,6 +35,23 @@ jest.mock("@/db", () => ({
 jest.mock("@/src/reportError", () => ({ reportError: jest.fn() }));
 const mockShowError = jest.fn();
 jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: mockShowError }) }));
+const mockStart = jest.fn((id: number) => {
+  mockCalls.push(`start:${id}`);
+  return Promise.resolve();
+});
+let mockSession: number | null = 20;
+jest.mock("@/components/home/useSmartAction", () => ({
+  useSmartAction: () => ({
+    isLoading: false,
+    config: {
+      startQuestId: mockSession,
+      scene: { title: "The Squire's Awakening", meta: "10 min", imagePath: null },
+    },
+  }),
+}));
+jest.mock("@/components/home/useStartQuest", () => ({
+  useStartQuest: () => (id: number) => mockStart(id),
+}));
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 
@@ -57,10 +74,11 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockCalls.length = 0;
   mockFail = false;
+  mockSession = 20;
   useUserStore.setState({ villageName: "Rochebrune", tour: true });
 });
 
-test("name, rule, level: each written in order, then the tour is over", async () => {
+test("name, rule, level, then a real session: the tour ends and that session starts", async () => {
   await mount();
   const field = screen.getByTestId("onboarding-village-name");
   expect(field.props.value).toBe("Rochebrune");
@@ -70,17 +88,56 @@ test("name, rule, level: each written in order, then the tour is over", async ()
   await fireEvent.press(await screen.findByTestId("onboarding-rule-continue"));
   await fireEvent.press(await screen.findByTestId("onboarding-level-regular"));
 
+  // The Sage stays, and shows what a session is before anything starts.
+  expect(await screen.findByText("The Squire's Awakening")).toBeTruthy();
+  expect(mockCalls).toEqual(["name:Valdor", "level:regular"]);
+  await fireEvent.press(screen.getByTestId("onboarding-start-session"));
+
+  await waitFor(() => expect(mockStart).toHaveBeenCalledWith(20));
+  expect(useUserStore.getState().tour).toBe(false);
+  expect(mockCalls).toEqual(["name:Valdor", "level:regular", "tour:false", "start:20"]);
+});
+
+test("the first session can wait: the tour ends and nothing starts", async () => {
+  await mount();
+  await fireEvent.press(screen.getByTestId("onboarding-village-continue"));
+  await fireEvent.press(await screen.findByTestId("onboarding-rule-continue"));
+  await fireEvent.press(await screen.findByTestId("onboarding-level-beginner"));
+  await screen.findByTestId("onboarding-start-session");
+  await fireEvent.press(screen.getByTestId("onboarding-tour-skip"));
   await waitFor(() => expect(useUserStore.getState().tour).toBe(false));
-  expect(mockCalls).toEqual(["name:Valdor", "level:regular", "tour:false"]);
+  expect(mockStart).not.toHaveBeenCalled();
+});
+
+test("with no session to offer, the button still leads to the village", async () => {
+  mockSession = null;
+  await mount();
+  await fireEvent.press(screen.getByTestId("onboarding-village-continue"));
+  await fireEvent.press(await screen.findByTestId("onboarding-rule-continue"));
+  await fireEvent.press(await screen.findByTestId("onboarding-level-beginner"));
+  await fireEvent.press(await screen.findByTestId("onboarding-start-session"));
+  await waitFor(() => expect(useUserStore.getState().tour).toBe(false));
+  expect(mockStart).not.toHaveBeenCalled();
 });
 
 test("the level can be skipped, and nothing is written for it", async () => {
   await mount();
   await fireEvent.press(screen.getByTestId("onboarding-village-continue"));
   await fireEvent.press(await screen.findByTestId("onboarding-rule-continue"));
-  await fireEvent.press(await screen.findByTestId("onboarding-level-skip"));
+  await screen.findByTestId("onboarding-level-regular");
+  await fireEvent.press(screen.getByTestId("onboarding-tour-skip"));
   await waitFor(() => expect(useUserStore.getState().tour).toBe(false));
   expect(mockCalls).toEqual(["name:Rochebrune", "tour:false"]);
+});
+
+test("skipped from its first step, it keeps the typed name and still shows the safety line", async () => {
+  await mount();
+  await fireEvent.changeText(screen.getByTestId("onboarding-village-name"), "Valdor");
+  await fireEvent.press(screen.getByTestId("onboarding-tour-skip"));
+  await screen.findByTestId("onboarding-safety-line");
+  await fireEvent.press(screen.getByTestId("onboarding-tour-skip"));
+  await waitFor(() => expect(useUserStore.getState().tour).toBe(false));
+  expect(mockCalls).toEqual(["name:Valdor", "tour:false"]);
 });
 
 test("a name that is too short does not go through", async () => {

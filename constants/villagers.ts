@@ -123,15 +123,13 @@ export const CUE_MOMENTS = [
   "high_road",
   "longest_outing",
   "guide_home",
-  "guide_quests",
   "guide_adventures",
   "guide_village",
 ] as const;
 
-/** The five first-visit guides, in the order a new hero is likely to meet them. */
+/** The first-visit guides, in the order a new hero is likely to meet them. */
 export const GUIDE_MOMENTS = [
   "guide_home",
-  "guide_quests",
   "guide_adventures",
   "guide_village",
 ] as const satisfies readonly CueMoment[];
@@ -188,7 +186,6 @@ export const MOMENT_CAST: Record<
   longest_outing: { speakers: ["watcher"], priority: "event", pose: "cheer" },
   // One villager, one screen, one sentence, once ever. Who explains what follows who owns it.
   guide_home: { speakers: ["sage"], priority: "guide", pose: "talk" },
-  guide_quests: { speakers: ["smith"], priority: "guide", pose: "talk" },
   guide_adventures: { speakers: ["watcher"], priority: "guide", pose: "talk" },
   guide_village: { speakers: ["farmer"], priority: "guide", pose: "talk" },
 };

@@ -130,15 +130,15 @@ beforeEach(() => {
 test("an adventure shows its text and each step with where it comes from", async () => {
   await mountReady();
 
-  expect(screen.getByText("Adventure received")).toBeTruthy();
+  expect(screen.getByText("Programme received")).toBeTruthy();
   expect(mockRead).toHaveBeenCalledWith("content://chat/adventure.bati-adventure.json");
   expect(screen.getByText("The long road")).toBeTruthy();
   expect(screen.getByText("Three days to the pass.")).toBeTruthy();
-  expect(screen.getByText("Sessions")).toBeTruthy();
+  expect(screen.getAllByText("Sessions").length).toBeGreaterThan(0);
   expect(screen.getByText("Already on your phone")).toBeTruthy();
-  expect(screen.getByText("Arrives with the adventure")).toBeTruthy();
+  expect(screen.getByText("Arrives with the programme")).toBeTruthy();
   expect(screen.getByText("Unknown to your Bati, left out")).toBeTruthy();
-  expect(screen.getByText("Add to my adventures")).toBeTruthy();
+  expect(screen.getByText("Add to my programmes")).toBeTruthy();
   expect(screen.queryByTestId("adventure-import-existing")).toBeNull();
 });
 
@@ -148,7 +148,8 @@ test("says what arrives, in counts, and leaves out what is zero", async () => {
   });
   expect(screen.getByTestId("import-arrives")).toBeTruthy();
   expect(screen.getByText("What arrives")).toBeTruthy();
-  expect(screen.getByText("Quests")).toBeTruthy();
+  expect(screen.getByTestId("import-arrives")).toHaveTextContent(/Sessions/);
+  expect(screen.getByText("What arrives")).toBeTruthy();
   expect(screen.getByText("Exercises")).toBeTruthy();
   expect(screen.getByText("5")).toBeTruthy();
   expect(screen.queryByText("Photos")).toBeNull();
@@ -182,7 +183,7 @@ test("a boss this version lacks says it arrives as a route", async () => {
   await mountReady({ monsterUnknown: true });
   expect(
     screen.getByText(
-      "This boss does not exist in your version yet. The adventure arrives as a route.",
+      "This boss does not exist in your version yet. The programme arrives as a route.",
     ),
   ).toBeTruthy();
 });
@@ -268,10 +269,10 @@ test("a boss this version lacks shows no lines: it arrives as a route", async ()
 test("an adventure the hero has offers to update it or keep both, and the choice is what is imported", async () => {
   await mountReady({ existing: { id: 5, title: "Mine" } });
 
-  expect(screen.getByText("You already have this adventure: Mine")).toBeTruthy();
-  expect(screen.getByText("Update my adventure")).toBeTruthy();
+  expect(screen.getByText("You already have this programme: Mine")).toBeTruthy();
+  expect(screen.getByText("Update my programme")).toBeTruthy();
   await fireEvent.press(screen.getByTestId("adventure-import-copy"));
-  expect(screen.getByText("Add to my adventures")).toBeTruthy();
+  expect(screen.getByText("Add to my programmes")).toBeTruthy();
   await fireEvent.press(confirm());
 
   expect(mockImport).toHaveBeenCalledTimes(1);
@@ -287,7 +288,7 @@ test("with a run under way the copy is forced: the line, no chips", async () => 
   ).toBeTruthy();
   expect(screen.queryByTestId("adventure-import-update")).toBeNull();
   expect(screen.queryByTestId("adventure-import-copy")).toBeNull();
-  expect(screen.getByText("Add to my adventures")).toBeTruthy();
+  expect(screen.getByText("Add to my programmes")).toBeTruthy();
 });
 
 test.each([
@@ -295,20 +296,20 @@ test.each([
     "a newer adventure",
     { ...raw, version: 3 },
     null,
-    "This adventure comes from a newer Bati. Update the app to open it.",
+    "This programme comes from a newer Bati. Update the app to open it.",
   ],
   [
     "one step",
     { ...raw, steps: raw.steps.slice(0, 1) },
     null,
-    "This file holds no Bati quest or adventure.",
+    "This file holds no Bati session or programme.",
   ],
 ])("%s is refused with its sentence under Adventure received", async (_n, data, _p, sentence) => {
   mockRead.mockResolvedValue(data);
   await render(wrap(<QuestImportScreen />));
 
   expect(await screen.findByText(sentence)).toBeTruthy();
-  expect(screen.getByText("Adventure received")).toBeTruthy();
+  expect(screen.getByText("Programme received")).toBeTruthy();
   expect(screen.queryByTestId("adventure-import-confirm")).toBeNull();
 });
 
@@ -354,7 +355,7 @@ test("an import lands on the adventure it filed, dismissing to the gallery first
   await fireEvent.press(confirm());
 
   expect(mockImport.mock.calls[0]?.[1]).toEqual({ asCopy: false });
-  expect(mockShowSuccess).toHaveBeenCalledWith("Adventure added to your adventures");
+  expect(mockShowSuccess).toHaveBeenCalledWith("Programme added to your programmes");
   expect(mockRouter.dismissTo).toHaveBeenCalledWith("/adventures");
   expect(mockRouter.push).toHaveBeenCalledWith("/adventures/77");
   expect(mockRouter.dismissTo.mock.invocationCallOrder[0]).toBeLessThan(
@@ -367,7 +368,7 @@ test("an update says so", async () => {
   mockImport.mockResolvedValue({ id: 5, updated: true });
   await mountReady({ existing: { id: 5, title: "Mine" } });
   await fireEvent.press(confirm());
-  expect(mockShowSuccess).toHaveBeenCalledWith("Adventure updated, it replaces the old version");
+  expect(mockShowSuccess).toHaveBeenCalledWith("Programme updated, it replaces the old version");
 });
 
 test("a refusal at write time is a sentence, and the hero stays on the preview", async () => {
@@ -389,7 +390,7 @@ test("an import that fails otherwise is reported", async () => {
   await mountReady();
   await fireEvent.press(confirm());
 
-  expect(mockShowError).toHaveBeenCalledWith("The adventure could not be added. Try again.");
+  expect(mockShowError).toHaveBeenCalledWith("The programme could not be added. Try again.");
   expect(reportError).toHaveBeenCalledWith("adventures.import", boom);
 });
 
@@ -432,7 +433,7 @@ test("while the file is read the header is neutral and the spinner shows", async
 test("a read refused before the kind is known says the sentence for both kinds", async () => {
   mockRead.mockRejectedValue(new QuestFileError("not_a_quest"));
   await render(wrap(<QuestImportScreen />));
-  expect(await screen.findByText("This file holds no Bati quest or adventure.")).toBeTruthy();
+  expect(await screen.findByText("This file holds no Bati session or programme.")).toBeTruthy();
   expect(screen.getByText("File received")).toBeTruthy();
   mockRouter.canGoBack.mockReturnValue(false);
   await fireEvent.press(screen.getByLabelText("Go back"));
@@ -502,7 +503,7 @@ test("a quest file opened from the adventure editor lands on the quest", async (
   mockImportQuest.mockResolvedValue({ id: 42, updated: false });
   await render(wrap(<QuestImportScreen />));
   await screen.findByTestId("quest-import-title");
-  expect(screen.getByText("Quest received")).toBeTruthy();
+  expect(screen.getByText("Session received")).toBeTruthy();
   await fireEvent.press(screen.getByTestId("quest-import-confirm"));
 
   expect(mockRouter.dismissTo).toHaveBeenCalledWith("/quests");

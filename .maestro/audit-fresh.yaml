@@ -42,11 +42,11 @@ tags:
 
 - extendedWaitUntil:
     visible:
-      id: "onboarding-level-skip"
+      id: "onboarding-tour-skip"
     timeout: 15000
 - takeScreenshot: 43-onboarding-level
 - tapOn:
-    id: "onboarding-level-skip"
+    id: "onboarding-tour-skip"
 
 # --- Day one ----------------------------------------------------------------
 - extendedWaitUntil:

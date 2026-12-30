@@ -79,7 +79,6 @@ const MOMENT_OWNER: Record<Exclude<CueMoment, "menu_visit">, CueOwner> = {
   guide_village: "village",
   comeback: "victory",
   guide_home: "village",
-  guide_quests: "quests",
   guide_adventures: "adventures",
   boss_defeated: "victory",
   first_outing: "victory",

@@ -202,10 +202,13 @@ The séance / entraînement line follows the code, not taste. Merging them would
 beside "40 sorties" that are not in the 552. When a query changes which sessions it counts, the
 word on the screen changes with it.
 
-`quête` stays the thing a hero picks in the gallery and the moment it is won ("Quête accomplie").
-It was considered for the logged session, for the RPG register, and not taken: the gallery
-already counts 37 quêtes and "Termine 3 quêtes différentes" counts templates, so "552 quêtes" on
-the same tab would count something else under the same word.
+The interface has one word for what a hero picks, does and logs: **séance**, and one for several of
+them in a row: **programme** (decided 2026-12-30, every language). It used to say `quête` on the page
+of what the tab called a séance, and `aventure` for a programme: a new hero met four names for two
+things. `quête` and `aventure` stay in the stories and the seeded titles, never in a line about choosing a session,
+on a button, a page title or a rule. The code keeps `quest` and `adventure`. A sentence that needs
+the two at once ("a session of this quest") is written from what the hero is doing instead: "Tu es en
+train de faire cette séance".
 
 No test holds this table yet. [glossary.md](glossary.md) extends it to every term of the game, in
 every language, and is where it becomes one.

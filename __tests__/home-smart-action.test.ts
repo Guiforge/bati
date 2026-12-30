@@ -261,7 +261,7 @@ describe("useSmartAction", () => {
       // One the hero wrote has no goal of the game's, even under the same name.
       expect(await open("hero", yesterday)).toMatchObject({
         title: "The Highest Branch",
-        kicker: "Adventure",
+        kicker: "Programme",
       });
     });
 

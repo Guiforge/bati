@@ -32,8 +32,8 @@ appId: com.guiforge.bati.perf
       - tapOn:
           id: "onboarding-rule-continue"
       - assertVisible:
-          id: "onboarding-level-skip"
+          id: "onboarding-tour-skip"
       - tapOn:
-          id: "onboarding-level-skip"
+          id: "onboarding-tour-skip"
 - assertVisible:
     id: "tab-home"

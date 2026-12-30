@@ -60,7 +60,7 @@ test("the dialog says the photos in the file and those left on the phone, and Sh
   const screen = await open();
 
   // The button's label and the dialog's title are the same words.
-  await waitFor(() => expect(screen.getAllByText("Share this quest")).toHaveLength(2));
+  await waitFor(() => expect(screen.getAllByText("Share this session")).toHaveLength(2));
   expect(
     screen.getByText(
       "The file holds 2 photos. 1 photo cannot travel in the file and stays on your phone.",
@@ -78,7 +78,9 @@ test("one photo, none, and none left out each have their own sentence", async ()
   expect(await (await open()).findByText("The file holds 1 photo.")).toBeTruthy();
 
   mockToShare.mockResolvedValue(written());
-  expect(await (await open()).findByText("The file holds your quest, with no photo.")).toBeTruthy();
+  expect(
+    await (await open()).findByText("The file holds your session, with no photo."),
+  ).toBeTruthy();
 });
 
 test("Cancel shares nothing", async () => {
@@ -94,10 +96,10 @@ test("a quest that cannot be written is reported and said, and no dialog opens",
   mockToShare.mockRejectedValue(boom);
   const screen = await open();
   await waitFor(() =>
-    expect(mockShowError).toHaveBeenCalledWith("The quest could not be prepared. Try again."),
+    expect(mockShowError).toHaveBeenCalledWith("The session could not be prepared. Try again."),
   );
   expect(mockReport).toHaveBeenCalledWith("quests.share", boom);
-  expect(screen.getAllByText("Share this quest")).toHaveLength(1);
+  expect(screen.getAllByText("Share this session")).toHaveLength(1);
   expect(mockShare).not.toHaveBeenCalled();
 });
 
@@ -108,5 +110,5 @@ test("a second tap while the file is being prepared prepares it once", async () 
   await fireEvent.press(screen.getByTestId("quest-share"));
   expect(mockToShare).toHaveBeenCalledTimes(1);
   release(written());
-  await screen.findByText("The file holds your quest, with no photo.");
+  await screen.findByText("The file holds your session, with no photo.");
 });

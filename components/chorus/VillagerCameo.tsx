@@ -61,7 +61,8 @@ export function VillagerCameo({ band }: { band: CameoBand | null }) {
 
   // Measured from the end of the typing, so the longest lines are not given the least time to read.
   useEffect(() => {
-    if (!(mine && done)) return;
+    // A guide is read once in a hero's life: it waits for a touch, which any touch is.
+    if (!(mine && done) || MOMENT_CAST[mine.moment].priority === "guide") return;
     const leaving = setTimeout(
       () => dismiss(mine.id),
       cameoLingerMs(line, MOMENT_CAST[mine.moment].priority),

@@ -14,9 +14,9 @@ export const PROGRAMMES: Readonly<Record<string, string>> = {
   "The Evening Lanterns": "yoga",
   "Above the Branch": "pull_up",
   "More Stubborn Than Steel": "upper_body",
-  "On Your Hands": "calisthenics",
-  "Head Down": "calisthenics",
-  "On One Hand": "calisthenics",
+  "On Your Hands": "handstand",
+  "Head Down": "handstand",
+  "On One Hand": "handstand",
 };
 
 /**

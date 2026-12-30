@@ -127,7 +127,7 @@ const taken = () => mockNext.mockImplementation(async (id: number) => next(id, {
 const open = (change = false) =>
   render(
     <TamaguiProvider config={config} defaultTheme="dark">
-      <GoalView theme="calisthenics" adventures={adventures} change={change} />
+      <GoalView theme="handstand" adventures={adventures} change={change} />
     </TamaguiProvider>,
   );
 
@@ -139,7 +139,7 @@ test("a hero never asked taps what they can do, and it is saved", async () => {
   // "I'm starting out" and the four milestones.
   expect(screen.getAllByTestId("goal-step")).toHaveLength(5);
   await userEvent.setup().press(screen.getByLabelText(/^Without the wall, 30/));
-  expect(mockSetStart).toHaveBeenCalledWith("calisthenics", 3);
+  expect(mockSetStart).toHaveBeenCalledWith("handstand", 3);
   await waitFor(() =>
     expect(screen.queryByText("Tap the hardest thing you can already do")).toBeNull(),
   );

@@ -37,7 +37,11 @@ export function PathStrip({ chain }: { chain: Chain }) {
             flex={1}
             height={4}
             rounded="1"
-            bg={`${isClimbed || index < chain.position - 1 ? "resourceGold" : index === chain.position - 1 ? "primary" : "borderStrong"}`}
+            testID="path-segment"
+            // The rung under way is a pale gold: `primary` is this same gold in the `journal` theme, so it
+            // read as earned, and "step 6 of 6" as a path finished.
+            bg={`${isClimbed || index < chain.position ? "resourceGold" : "borderStrong"}`}
+            opacity={!isClimbed && index === chain.position - 1 ? 0.4 : 1}
           />
         ))}
       </XStack>

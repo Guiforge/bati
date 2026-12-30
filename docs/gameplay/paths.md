@@ -207,7 +207,8 @@ slot of a programme, and was then asked for five seconds, the quest's band.
   a chapter.
 - **A hero who overstates it** misses the first session, and the target comes down to what they held.
 
-It is one preference, `goalStarts`, a map from theme to the number of milestones known.
+It is one preference, `goalStarts`, a map from theme to the hardest milestone known, stored by name
+(`Free Handstand:30`, `milestoneId`): a milestone added later in the middle of a goal moves nobody.
 
 ### "Too easy?"
 

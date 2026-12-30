@@ -672,7 +672,7 @@
     "goal_one_arm": "Работай над стойкой на одной руке",
     "series_pull_up": "Подтягивания",
     "series_upper_body": "Отжимания",
-    "series_calisthenics": "Стойка на руках",
+    "series_handstand": "Стойка на руках",
     "series_yoga": "Йога",
     "choose_goal": "Выбери цель",
     "chapter_number": "Глава {{number}}",
@@ -830,8 +830,8 @@
     "path_rung": "{{path}} · Ступень {{position}}/{{total}}",
     "path_working_up": "Цель: {{name}} · ступень {{position}} из {{total}}",
     "path_climbed": "{{path}} · Пройдено",
-    "path_you_are_on": "Ты на {{name}}.",
-    "path_you_are_here": "Ты здесь.",
+    "path_you_are_on": "Твоя текущая ступень: {{name}}.",
+    "path_you_are_here": "Это твоя текущая ступень.",
     "muscles": "Мышцы"
   },
   "session": {
@@ -3544,7 +3544,7 @@
     "left_many": "Попади в цель ещё на {{count}} тренировках, чтобы освоить ступень.",
     "left_other": "Попади в цель ещё на {{count}} тренировках, чтобы освоить ступень.",
     "acquired_text": "Ступень освоена.",
-    "ahead_text": "Идёт после «{{name}}». Ничто не мешает попробовать уже сегодня вечером.",
+    "ahead_text": "Идёт после «{{name}}».",
     "aside": "Отложено",
     "aside_text": "Он отложен: ни одно задание его не предлагает.",
     "lightened_text": "Лёгкая неделя: ступени стоят на месте, пока она не кончится.",

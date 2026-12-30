@@ -618,7 +618,7 @@
     "goal_one_arm": "Arbeite am einarmigen Handstand",
     "series_pull_up": "Klimmzüge",
     "series_upper_body": "Liegestütze",
-    "series_calisthenics": "Handstand",
+    "series_handstand": "Handstand",
     "series_yoga": "Yoga",
     "choose_goal": "Wähle dein Ziel",
     "chapter_number": "Kapitel {{number}}",
@@ -766,8 +766,8 @@
     "path_rung": "{{path}} · Stufe {{position}}/{{total}}",
     "path_working_up": "Auf dem Weg zu {{name}} · Stufe {{position}} von {{total}}",
     "path_climbed": "{{path}} · Erklommen",
-    "path_you_are_on": "Du bist bei {{name}}.",
-    "path_you_are_here": "Du bist hier.",
+    "path_you_are_on": "Deine aktuelle Stufe: {{name}}.",
+    "path_you_are_here": "Das ist deine aktuelle Stufe.",
     "muscles": "Muskeln"
   },
   "session": {
@@ -3300,7 +3300,7 @@
     "left_one": "Noch {{count}} Einheit im Ziel, dann ist die Stufe erreicht.",
     "left_other": "Noch {{count}} Einheiten im Ziel, dann ist die Stufe erreicht.",
     "acquired_text": "Stufe erreicht.",
-    "ahead_text": "Kommt nach {{name}}. Nichts hält dich davon ab, sie heute Abend zu probieren.",
+    "ahead_text": "Kommt nach {{name}}.",
     "aside": "Beiseitegelegt",
     "aside_text": "Du hast sie beiseitegelegt: Keine Quest bietet sie an.",
     "lightened_text": "Leichte Woche: Die Stufen bleiben stehen, bis sie vorbei ist.",

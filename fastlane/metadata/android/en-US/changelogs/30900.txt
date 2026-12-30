@@ -1,0 +1,4 @@
+- After a session, the victory screen shows the buildings your effort raised.
+- Plainer words: a session is one workout, a programme is several sessions toward a goal. Your quests and adventures are all still here, only the name changes.
+- Tap your flame to see how it works.
+- A clearer welcome for newcomers: the Sage shows a real session and starts it with them.

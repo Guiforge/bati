@@ -1,0 +1,4 @@
+- Tras una sesión, la victoria muestra los edificios que tu esfuerzo ha hecho crecer.
+- Palabras más sencillas: una sesión es un entrenamiento, un programa son varias sesiones hacia una meta. Tus misiones y aventuras siguen ahí, solo cambia el nombre.
+- Toca tu llama para saber cómo funciona.
+- Una bienvenida más clara para los nuevos: el Sabio muestra una sesión real y la empieza con ellos.

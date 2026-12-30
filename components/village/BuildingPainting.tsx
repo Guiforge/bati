@@ -54,7 +54,7 @@ export function BuildingPainting({
           // Stood on the foot of the tile, so a row of them shares one ground.
           top: size - (box.y + box.h) * k,
         }}
-        contentFit="fill"
+        contentFit="contain"
         accessible={false}
       />
     </View>

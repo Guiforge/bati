@@ -749,14 +749,18 @@ export default function AdventureDetailsScreen() {
     });
   };
 
+  // An accepted programme has a run before its first session: nothing to continue yet.
+  const underWay =
+    Boolean(run?.activeStep) && Boolean(run?.steps.some((s) => s.status === "completed"));
   const verb = startLabel(t, {
     bossNext: isNextStepBossFight,
-    // An accepted programme has a run before its first session: nothing to continue yet.
-    running: Boolean(run?.activeStep) && Boolean(run?.steps.some((s) => s.status === "completed")),
+    running: underWay,
     finished: finishedCount > 0,
     waiting: chapter?.waiting === true,
     start: t("adventures.start"),
-    length: finished ? "" : durationOf(activeTemplateStep?.stepIndex ?? -1),
+    // Not on the first one: "Start the first session" and a duration took two lines, and the session's
+    // own page, one tap away, opens on it.
+    length: underWay && !finished ? durationOf(activeTemplateStep?.stepIndex ?? -1) : "",
   });
   const caption = isStarting ? String(t("quests.starting")) : verb;
   const startButton = (

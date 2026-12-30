@@ -282,11 +282,13 @@ export function RestView() {
           contentContainerStyle={{
             flexGrow: 1,
             justifyContent: "flex-start",
-            paddingTop: large ? 8 : 24,
+            paddingTop: 8,
             // Room under the villager's bubble: it ended flush with the scroll's edge, which
             // clipped its bottom corner square.
-            paddingBottom: 16,
-            gap: large ? 16 : 28,
+            paddingBottom: 8,
+            // Tight enough for a villager's bubble under the cards: looser, a bubble made a screen that
+            // had nothing more to show slide under the finger.
+            gap: 16,
           }}
         >
           {/* Timer. Not on the final rest: nothing is coming, so there is nothing to count to. */}
@@ -295,7 +297,7 @@ export function RestView() {
               <H1
                 testID="rest-timer"
                 maxFontSizeMultiplier={FONT_CAPS.display}
-                fontSize={large ? 88 : 112}
+                fontSize={large ? 88 : 96}
                 fontWeight="700"
                 fontFamily="body"
                 fontVariant={["tabular-nums"]}

@@ -432,7 +432,7 @@
     "step_locked": "未解锁",
     "completed_times_other": "已完成 {{count}} 次",
     "continue": "继续",
-    "start": "开始训练计划",
+    "start": "开始第一次训练",
     "cta_replay": "重做训练计划",
     "fight_boss": "挑战 Boss",
     "kind_boss": "BOSS",

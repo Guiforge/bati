@@ -146,7 +146,7 @@
     "per_session": "≈ {{duration}} par séance",
     "load_error": "Échec du chargement du programme",
     "not_found": "Programme introuvable",
-    "start": "Commencer le programme",
+    "start": "Commencer la première séance",
     "start_error": "Impossible de lancer le programme",
     "leave": "Arrêter ce programme",
     "leave_title": "Arrêter ce programme ?",

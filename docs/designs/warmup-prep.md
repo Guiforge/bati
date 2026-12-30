@@ -49,7 +49,7 @@ L'app te dit tout **avant** que le chrono tourne, jamais pendant.
    10 s par défaut : un échauffement se fait téléphone posé. Le store de séance lit le réglage à
    chaque transition (`prepTimer()`), donc un changement en pleine séance vaut à l'attente suivante.
 2. **L'épée disparaît** au profit d'un écran de démarrage : la peinture de la quête (ou du boss) en
-   haut, le premier exercice, sa cible et sa description en dessous, puis 10 s ou GO.
+   haut, le premier exercice, sa cible et « Comment faire » en dessous (le texte est derrière, et le lire arrête le chrono), puis 10 s ou GO.
 3. **Les sons ne changent pas** : le même 3-2-1-go qu'un repos ou une série chronométrée, pour
    l'attente comme pour le mouvement. Pas de son pour « change de côté », seulement le texte et une
    vibration.

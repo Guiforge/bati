@@ -2,7 +2,7 @@
 title: Roadmap
 type: planning
 status: active
-updated: 2026-09-26
+updated: 2026-12-30
 related:
   [
     README.md,
@@ -91,6 +91,10 @@ left is a person in the Play Console, not a keyboard.
   Play Console and promoting by hand. Automating it is one more `supply` call with a `--track` and
   a rollout fraction — cheap, and deliberately not done: a gate nobody can forget to open is a
   gate that opens on a bad tag.
+
+- **P1 — After the calisthenics release (3.8.0, 2026-12-30).** Not checked before it shipped: a real
+  session with the free handstand's timer (is the beep heard upside down, is the recorded time
+  right), and a native read of the German, Spanish, Russian and Chinese.
 
 - **P1 — Screenshots must be regenerated after §2.** They must show the UI that ships, not the
   one before the device pass. Play caps them at **8 per device type** and rejects the ninth with
@@ -254,6 +258,15 @@ cost as much thought as the takes, and by the third pass they outnumbered the fe
 | 4.13 | Building tiers, and tiers per building | Medium | M | P2 | |
 | 4.15 | Villagers arrive from the journal (collection) | Medium | M | P2 | Pokémon Sleep |
 | 4.27 | Stretching, yoga and meditation sessions | Medium | M | P2 | |
+| 4.31 | Optional cool-down after a workout | Medium | M | P2 | a hero |
+| 4.32 | Weights: log the load lifted or carried (to think through first) | Med-high | M–L | P2 | heroes |
+| 4.33 | Follow a session by ear: one sound to start, another to finish | Med-high | S | P2 | a hero |
+| 4.34 | A library of heroes' quests, adventures and exercises (to think through first) | High | M–L | P2 | a hero |
+| 4.41 | Programmes towards a distance: 5, 10, 21, then 42 km (after 4.40's proof) | High | L | P2 | Guillaume |
+| 4.42 | The Trial (l'Épreuve): the goal itself, attempted, ends the programme | High | M–L | P2 | Guillaume |
+| 4.43 | A reminder that names the goal: "Balance without the wall, session 4 of 12" | Medium | S | P2 | Guillaume |
+| 4.44 | More goals: muscle-up, push-ups, pull-ups, yoga, getting stronger, keeping the rhythm | High | M each | P2 | Guillaume |
+| 4.45 | Adapt to the gear of the day: "a bar today?", and a weekly pull beside the balance programmes | High | M | P2 | Guillaume |
 | 4.14 | Two exercise poses left to paint | Low | S | P2 | |
 | 4.17 | Micro-animations, incl. resource gain | Low | S each | P3 | |
 | 4.25 | A result card that can be shared as an image | Low | S–M | P3 | Streak |
@@ -433,7 +446,7 @@ hole.
 
 ### 4.9 Animated demonstrations — the one feature every rival has and Bati doesn't
 
-*Madbarz* is video-backed on every movement; Freeletics too. Bati shows one still image. For a
+*Madbarz* is video-backed on every movement; Freeletics too. Bati shows still key poses. For a
 bodyweight app that is not decoration: the hero is alone, with nobody to say the hips are sagging,
 and a still cannot show a tempo the app itself prescribes.
 
@@ -444,6 +457,12 @@ decision comes first: an animated webp of 4–6 frames per movement, or a 2-fram
 both far cheaper than video. The still images were redrawn in 2.0.0 (`b4d2c9e1`, #47), with a
 `provenance.json` giving each one's model, reference, prompt and seed, so an animation starts from
 a known frame rather than from a second redraw.
+
+**Tried in November 2026, and still open.** 22 movements played as hard-cut flip-books, then were
+dropped before release for comic pages: 2 to 4 numbered key poses per exercise (`30726d9ab`,
+shipped in 2.15.0). The pages show the positions, not the movement or its tempo, and a hero has
+asked again for a low-frame-rate loop. Start from the exercises heroes find hardest to understand,
+not from the whole catalogue.
 
 ### 4.10 A skill as an oath — what turns a bag of workouts into a programme
 
@@ -714,6 +733,87 @@ muscle, so it feeds no village resource and no boss damage, and a session that m
 the screens that reward training reads as broken. Decide what it earns before building it; if the
 answer is "only the streak", that is a fine answer, but it has to be the answer on purpose.
 
+### 4.31 An optional cool-down after a workout
+
+Asked for by a hero in December 2026: a few stretches once the work is done, picked from the
+exercises of the session the way the warm-up is, and the hero chooses whether to do them.
+
+**A comfort ritual, sold as nothing more.** The evidence in
+[`workout-best-practices.md`](../content/workout-best-practices.md) has not moved: a cool-down does
+little for soreness or recovery and does not appear to prevent injuries, so no copy may claim it
+does. It is never required, and skipping it costs nothing: no lost XP, no broken flame, no reproach.
+
+The held stretches kept out of the warm-up pools (Pigeon Pose, Cobra Stretch, Standing Forward Fold)
+are the natural content. Like 4.27, it needs holds that flow into each other without a tap. To
+decide before building: whether it is offered before or after the victory screen, and whether it
+earns anything.
+
+### 4.32 Weights: log the load lifted or carried
+
+More and more heroes train with weights, the latest asking in December 2026 for farmer's carries,
+suitcase carries and walks in a weighted vest. Today an exercise can name its equipment (dumbbell,
+barbell, kettlebell) but nothing records how heavy it was, so going from 10 to 16 kg is invisible in
+the journal.
+
+**Think it through before building.** The open questions:
+
+- **Where the number is typed.** On the exercise, with the last load remembered, rather than on
+  every set: §7 closed per-set RIR for the taps it cost, and the same argument applies here.
+- **What it changes.** Journal and records only is the safe start. Paying XP or boss damage for a
+  typed number pays for something Bati cannot check, and would move the balance for everyone who
+  trains with no equipment.
+- **Carries.** An outing has a time or a distance and pays as a walk, with no muscle work; a
+  strength slot has muscles and no distance. A loaded carry is both.
+- **Units.** Kilograms and pounds, and whether a pair of dumbbells is one number or two.
+
+Bati stays a bodyweight app first: no 1RM and no plate calculator, as refused below.
+
+### 4.33 Follow a session by ear
+
+Asked for by a hero in November 2026, who trains without seeing the phone. Today the same "go" beep
+ends a timed exercise and ends the rest before it (`hooks/useCountdownCues.ts`), so the sound says
+that something changed, never what.
+
+The first step is small: one sound to start, another to finish. `useCountdownCues` already takes the
+cue to play at zero, as the side switch does, so it needs one more sample in `modules/bati-beeps`
+and each timed view naming its own. The sounds must be told apart over music, on a phone speaker.
+
+To decide after that: whether pause and resume get a sound, and whether a voice names the next
+exercise, which is the `expo-speech` route of 4.3.
+
+### 4.34 A library of what heroes create
+
+Asked for in December 2026: a place to download the quests, adventures and exercises other heroes
+made, and to offer your own. Today the Forge sends and opens a file, one person to another, so a
+hero who knows nobody with Bati has nothing to open.
+
+**The constraint is moderation.** Guillaume wants the library and does not want a moderation job,
+pictures above all. An open upload is also the server, the accounts and the duty that §5 is about.
+
+**The direction (Guillaume, 2026-12-12):**
+
+- **A form to submit.** A hero sends their creation through a form; nothing is published by itself.
+- **A dedicated public GitHub repository.** Guillaume reviews each submission and adds it there
+  himself. Anyone can browse it, and its history says what changed and when.
+- **The app reads that repository directly** and trusts it alone, so a hero finds and adds a
+  creation without leaving Bati. The files are the ones the Forge already imports, and they go
+  through the same import checks: trusting the source does not skip them.
+
+**Open: reviews.** Guillaume finds them important, and they are the hard part: a repository of files
+has nowhere for a hero to write one. Candidates, none chosen:
+
+- the same form, with the reviews Guillaume keeps written into the repository: no account, but
+  more to read by hand;
+- GitHub reactions or discussions: nothing to build, but a hero needs a GitHub account;
+- a rating sent from the app: the easiest for a hero, and it needs a server and a guard against
+  abuse.
+
+Also to decide: which form, and where its answers are stored; whether hero photos are accepted at
+all (text and the game's own art would remove the hardest part of moderation); who answers for an
+exercise that hurts someone; what a hero agrees to when their work is published; which languages a
+creation needs. Reading the repository is a new network call, so it needs a line in the privacy
+policy.
+
 ### 4.28 Today's step count
 
 A daily number beside the flame. Two routes, and the cheap one comes after 4.12: Health Connect's
@@ -732,6 +832,67 @@ feeds `getRestSuggestion()`: a short night makes the rest day it already propose
 lowers the level it proposes, which is the app coaching with data it did not have to ask for.
 Health data is also the most sensitive category the privacy policy would ever have to name; see
 the privacy note under 4.21 below.
+
+### 4.41 Programmes towards a distance: 5, 10, 21, 42 km
+
+Asked for by Guillaume in December 2026. The calisthenics series showed the shape: a goal, where the
+hero stands, a programme they accept, its sessions, the reminder and the oath. A runner wants the
+same, with a distance at the end.
+
+- **5 km first**, by walking and running, for someone who does not run yet. **10 km** opens on a
+  recorded 5 km. **21 km** after that.
+- **42 km last, and not promised.** The audits of 28 December advised against it: months of long
+  outings, and the one most likely to hurt someone. Guillaume keeps it on the list. It needs a
+  running coach's read before anything is written.
+- A step is a time or a distance actually covered, never a pace, and the weekly distance climbs by
+  10 % at most.
+
+**What comes first is 4.40's proof on a real phone**: these sessions are intervals, and they are
+worth nothing if the cues do not get through a pocket. To decide: which of them, if any, belong to
+Bati+ on Play (F-Droid and GitHub stay free).
+
+### 4.42 The Trial (l'Épreuve)
+
+A programme towards a skill ends today like any other. The Trial would be its end: the hero attempts
+the goal itself (30 seconds off the wall, a first pull-up, 5 km) and it is kept in the journal.
+Failing costs nothing and it can be tried again.
+
+It needs an honest timer first. A hold is counted until the phone is touched, so walking back to it
+adds seconds: a Trial is judged at the beep, target reached or not. Existing adventures and their
+bosses stay as they are, and nothing on the victory screen is locked.
+
+### 4.43 A reminder that names the goal
+
+The reminder already says "session 1 of On One Hand awaits". It could say what the hero is after:
+"Balance without the wall, session 4 of 12". To fix on the way: one variant says "you pick up where
+you left off" before the first session of a programme.
+
+### 4.44 More goals
+
+Same page and same steps as the calisthenics series, new content:
+
+- **Muscle-up**, then push-ups and pull-ups, each from what the hero already does.
+- **Yoga and suppleness**, once holds flow into each other without a tap (4.27).
+- **Getting stronger** and **keeping the rhythm**, for heroes with no figure in mind. These stand in
+  for "build muscle" and "lose weight": no kilos, and no promise about a body.
+
+A hero with two goals on the hands gets one session a day, never two: wrists need the rest.
+
+### 4.45 Adapt to the gear of the day
+
+The three balance programmes push almost every session and never ask for a real pull (audit
+2026-12-30). Guillaume wants balance first and his pull-ups kept.
+
+- **One question, for the day**: owning a bar is not having it tonight (travelling, no wish to take it
+  out). Asked before a session that uses it, yes or no, and "no" serves the table row this once. The
+  setting in Settings stays the default answer and is not changed by it.
+- **Any gear, any session**, not the bar alone: the session is rebuilt with what is at hand, on the same
+  path and at the hero's level, and goes back to the usual gear the next time.
+- **A weekly pull**, optional: 3 sets of 6 to 8 pull-ups, or table rows without a bar. A coach's
+  judgement; one session a week is enough to keep strength in the studies found.
+- Writing "Pull-ups" into the programmes was dropped: their page would say "pull-up bar" and ask the kit
+  question to everyone.
+- Later, the oath: sworn on pull-ups, it offers them once the programme's session is done.
 
 ### 4.30 Village refonte: a reason to open it
 

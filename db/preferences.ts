@@ -1,5 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 import { getLocales } from "expo-localization";
+import { knownFrom, milestoneId } from "@/constants/goals";
 import { MAP_STYLE_IDS, type MapStyleId } from "@/constants/mapStyle";
 import { type OutingDisplay, parseOutingDisplay } from "@/constants/outingDisplay";
 import { SOUND_PACK_IDS, type SoundPackId } from "@/constants/soundPacks";
@@ -374,6 +375,7 @@ export const preferences = {
 
   // How many milestones of each goal the hero said they can already do, by theme
   // (`constants/goals.ts`). A theme that is not there was never answered; 0 is "starting out".
+  // Stored as the milestone's id, not as this count (`milestoneId`).
   async getGoalStarts(): Promise<Record<string, number>> {
     const raw = await getPreference("goalStarts");
     if (!raw) return {};
@@ -381,7 +383,10 @@ export const preferences = {
       const parsed: unknown = JSON.parse(raw);
       if (typeof parsed !== "object" || parsed === null) return {};
       return Object.fromEntries(
-        Object.entries(parsed).filter(([, n]) => Number.isInteger(n) && n >= 0),
+        Object.entries(parsed).flatMap(([theme, id]) => {
+          const known = knownFrom(theme, id);
+          return known === null ? [] : [[theme, known]];
+        }),
       );
     } catch {
       return {};
@@ -389,8 +394,9 @@ export const preferences = {
   },
 
   async setGoalStart(theme: string, known: number): Promise<void> {
-    const starts = await preferences.getGoalStarts();
-    await setPreference("goalStarts", JSON.stringify({ ...starts, [theme]: known }));
+    const starts = { ...(await preferences.getGoalStarts()), [theme]: known };
+    const ids = Object.entries(starts).map(([goal, n]) => [goal, milestoneId(goal, n)]);
+    await setPreference("goalStarts", JSON.stringify(Object.fromEntries(ids)));
     // Quests are cached with the rungs and doses they serve.
     clearCached("quest:");
   },

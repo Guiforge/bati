@@ -11,7 +11,7 @@ related:
     ../screens/exercise-details.md,
     ../raw/bodyweight-app-research.md,
   ]
-sources: [db/exercises.ts, db/paths.ts, components/common/PathStrip.tsx]
+sources: [db/exercises.ts, db/paths.ts]
 ---
 
 # Paths
@@ -207,7 +207,8 @@ slot of a programme, and was then asked for five seconds, the quest's band.
   a chapter.
 - **A hero who overstates it** misses the first session, and the target comes down to what they held.
 
-It is one preference, `goalStarts`, a map from theme to the number of milestones known.
+It is one preference, `goalStarts`, a map from theme to the hardest milestone known, stored by name
+(`Free Handstand:30`, `milestoneId`): a milestone added later in the middle of a goal moves nobody.
 
 ### "Too easy?"
 
@@ -245,7 +246,7 @@ own. And an oath sworn on a jump still finds its quest: that is the hero's choic
 
 | Surface | What it says |
 | --- | --- |
-| [Exercise details](../screens/exercise-details.md) | The whole path: name, bar, the rung you stand on, the next rung. Both are tappable. |
+| [Exercise details](../screens/exercise-details.md) | The whole path: name, the rung you stand on, the next rung. Both are tappable. |
 | **Home — the oath card** | When the sworn movement sits on a path, the strip *replaces* the gold bar. |
 | Journal — quest log, "What it moved" | The rung the session's movements are climbing, and how many clean sessions are left. Once earned, a fork names every movement it opens. |
 | Victory, "Tonight" list (`TonightList`) | Rungs this session just crossed: one row per rung, the first successor illustrated, the rest of a fork named on a line. |
@@ -291,7 +292,8 @@ The fifteen paths share their lower rungs, so they form **six trees**, one per s
 (Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
 paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
 start at the foot and the summit at the top. Journal > Stats ends on a link to it
-("Next moves"). The trees stay sorted by movement, not by discipline: the ladder holds no yoga pose, and
+("Your paths", the screen's own name since 2026-12-29: "Next moves" hid it). A goal with milestones
+links to its tree under the question ("See the path", `GOAL_TREE`). The trees stay sorted by movement, not by discipline: the ladder holds no yoga pose, and
 the calisthenics moves are steps of the same trees (decided 2026-12-22).
 
 - **Edges and states come from the database.** `getPathTrees()` (`db/exercises.ts`) reads each

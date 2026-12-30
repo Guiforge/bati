@@ -64,7 +64,7 @@ place you live.
 ## What happens next
 
 Tapping a row opens **[Exercise Details](exercise-details.md)**, which carries the whole named
-path (`PathCard`, drawn with the shared `PathStrip`) and the next rung (`NextStepCard`), both
+path (`PathCard`) and the next rung (`NextStepCard`), both
 tappable. The catalogue never starts a session.
 
 ## Implementation note

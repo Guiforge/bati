@@ -1,3 +1,4 @@
+import type { PathPlaceKey } from "@/constants/pathMap";
 import type { QuestTargetType } from "@/db/schema";
 
 export type GoalMilestone = {
@@ -19,7 +20,7 @@ export type GoalMilestone = {
  * without them shows its chapters as cards. Two milestones may name one movement, longer each time.
  */
 export const GOAL_STEPS: Readonly<Record<string, readonly GoalMilestone[]>> = {
-  calisthenics: [
+  handstand: [
     {
       movement: "Wall Handstand",
       label: "wall",
@@ -62,6 +63,29 @@ export const GOAL_STEPS: Readonly<Record<string, readonly GoalMilestone[]>> = {
     },
   ],
 };
+
+/**
+ * What a hero said they can do, as it is stored: the milestone itself, never its rank, so one added
+ * later in the middle moves nobody. Empty for "starting out".
+ */
+export function milestoneId(theme: string, known: number): string {
+  const step = GOAL_STEPS[theme]?.[known - 1];
+  return step ? `${step.movement}:${step.value}` : "";
+}
+
+/** How many milestones that is today. A value since removed reads as the one under it. Null: not an answer. */
+export function knownFrom(theme: string, id: unknown): number | null {
+  if (typeof id !== "string") return null;
+  if (id === "") return 0;
+  const [movement, value] = id.split(":");
+  const at = (GOAL_STEPS[theme] ?? []).findLastIndex(
+    (s) => s.movement === movement && s.value <= Number(value),
+  );
+  return at === -1 ? null : at + 1;
+}
+
+/** The path tree a goal's milestones stand on: what to work before the first of them. */
+export const GOAL_TREE: Readonly<Record<string, PathPlaceKey>> = { handstand: "push" };
 
 /** The holds a goal is made of: their target follows the hero's record (`liftedHold`). */
 export const GOAL_HOLDS: ReadonlySet<string> = new Set(

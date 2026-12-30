@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions } from "react-native";
+import { BackHandler, Pressable, ScrollView, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { H1, H2, XStack, YStack } from "tamagui";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
@@ -49,7 +49,6 @@ export function RestView() {
   const insets = useSafeAreaInsets();
   // From 120 % the 112 dp clock and the 28 dp gaps left the set review half under the skip button
   // (persona audit 09): tighter column, smaller clock, so the review is whole above the fold.
-  const large = useWindowDimensions().fontScale >= 1.2;
   const language = useSettingsStore((s) => s.language);
   const { selection, mediumImpact } = useHaptics();
   const reducedMotion = useReducedMotion();
@@ -132,6 +131,13 @@ export function RestView() {
   const isRoundRest = currentExerciseIndex === 0 && currentRoundIndex > 0;
   const nextEx = quest.exercises[currentExerciseIndex];
   const nextExName = nextEx ? localizedName(nextEx.exercise, language) : "";
+  const position = `${t("session.round_label", {
+    count: currentRoundIndex + 1,
+    total: quest.rounds,
+  })} · ${t("session.exercise_label", {
+    count: currentExerciseIndex + 1,
+    total: quest.exercises.length,
+  })}`;
 
   const lastResult = results[results.length - 1];
   // The set being corrected is the one just finished, not the up-next card's movement.
@@ -282,11 +288,13 @@ export function RestView() {
           contentContainerStyle={{
             flexGrow: 1,
             justifyContent: "flex-start",
-            paddingTop: large ? 8 : 24,
+            paddingTop: 8,
             // Room under the villager's bubble: it ended flush with the scroll's edge, which
             // clipped its bottom corner square.
-            paddingBottom: 16,
-            gap: large ? 16 : 28,
+            paddingBottom: 8,
+            // Tight enough for a villager's bubble under the cards: looser, a bubble made a screen that
+            // had nothing more to show slide under the finger.
+            gap: 16,
           }}
         >
           {/* Timer. Not on the final rest: nothing is coming, so there is nothing to count to. */}
@@ -295,7 +303,9 @@ export function RestView() {
               <H1
                 testID="rest-timer"
                 maxFontSizeMultiplier={FONT_CAPS.display}
-                fontSize={large ? 88 : 112}
+                fontSize={88}
+                // The font's own line is half as tall again: empty bands above and below the figures.
+                lineHeight="88px"
                 fontWeight="700"
                 fontFamily="body"
                 fontVariant={["tabular-nums"]}
@@ -403,27 +413,6 @@ export function RestView() {
               </>
             ) : null}
 
-            {/* Where the hero is: the movement about to start, in the running screen's own words. At
-                a round rest the index is already the next round's first movement. */}
-            {isFinal ? null : (
-              <AppText
-                testID="rest-position"
-                variant="label"
-                color="textSecondary"
-                fontSize={12}
-                fontWeight="700"
-                letterSpacing={1}
-              >
-                {`${t("session.round_label", {
-                  count: currentRoundIndex + 1,
-                  total: quest.rounds,
-                })} · ${t("session.exercise_label", {
-                  count: currentExerciseIndex + 1,
-                  total: quest.exercises.length,
-                })}`}
-              </AppText>
-            )}
-
             {/* Up Next Card. Tappable: the rest is the one moment reading is free, and the movement
               the hero is about to do is the one worth reading about. Same modal the running
               screen opens from its artwork. */}
@@ -441,14 +430,24 @@ export function RestView() {
               transition={reducedMotion ? undefined : "bouncy"}
               onPress={handleShowHowTo}
               accessibilityRole="button"
-              accessibilityLabel={t("session.how_to_do_it")}
+              accessibilityLabel={`${position}. ${nextExName}. ${t("session.how_to_do_it")}`}
             >
               {/* The swap link sits on the label's row, inside the card: below it, in landscape, it
                   fell under the fold. Its own Pressable answers the press, not the card. */}
-              <XStack items="center" justify="space-between">
-                <AppText color="textSecondary" fontSize={12} fontWeight="700">
-                  {t("session.up_next")}
-                </AppText>
+              <XStack items="center" justify="space-between" gap="3">
+                {/* Where the hero is, in the running screen's own words. At a round rest the index is
+                    already the next round's first movement. */}
+                {isFinal ? null : (
+                  <AppText
+                    testID="rest-position"
+                    flex={1}
+                    color="textSecondary"
+                    fontSize={12}
+                    fontWeight="700"
+                  >
+                    {`${t("session.up_next")} · ${position}`}
+                  </AppText>
+                )}
                 {nextEx && !isOutdoors(nextEx.exercise.style) ? (
                   <Pressable
                     testID="rest-swap"

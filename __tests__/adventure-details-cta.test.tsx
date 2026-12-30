@@ -141,7 +141,7 @@ test("boss adventure CTA reads Start Adventure on step 1, not Fight Boss", async
     </TamaguiProvider>,
   );
 
-  expect(await findByText(/^Start Programme/)).toBeVisible();
+  expect(await findByText(/^Start the First Session/)).toBeVisible();
   expect(queryByText(/^Fight Boss/)).toBeNull();
 });
 
@@ -266,7 +266,7 @@ describe("a chapter of a series", () => {
     expect(await findByText("Open: your journal says you are at this level already.")).toBeTruthy();
     expect(queryByTestId("adventure-previous-chapter")).toBeNull();
     expect(queryByTestId("adventure-chapter-strong")).toBeNull();
-    expect(await findByText(/^Start Programme/)).toBeTruthy();
+    expect(await findByText(/^Start the First Session/)).toBeTruthy();
   });
 
   test("a finished chapter names the next one until it is begun", async () => {
@@ -311,7 +311,7 @@ test("a completed adventure offers a replay and wears its stars", async () => {
   // truthiness check. The CTA above sits outside that Card and never raced.
   await waitFor(() => expect(getByText("★★")).toBeVisible());
 
-  expect(queryByText(/^Start Programme/)).toBeNull();
+  expect(queryByText(/^Start the First Session/)).toBeNull();
   // The next session is elsewhere: no level on a road already walked.
   expect(queryByText("Medium")).toBeNull();
   db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map());
@@ -463,7 +463,7 @@ describe("leaving the playthrough", () => {
     await fireEvent.press(getByTestId("confirm-dialog-confirm"));
 
     await waitFor(() => expect(db().leaveAdventureRun).toHaveBeenCalledWith(1));
-    expect(await findByText(/^Start Programme/)).toBeTruthy();
+    expect(await findByText(/^Start the First Session/)).toBeTruthy();
     await waitFor(() => expect(queryByTestId("adventure-leave")).toBeNull());
   });
 
@@ -746,7 +746,7 @@ describe("back from an adventure opened from Home", () => {
     mockParams = { id: "1", from: "home" };
     const spy = jest.spyOn(BackHandler, "addEventListener");
     const { findByText } = await mount();
-    await findByText(/^Start Programme/);
+    await findByText(/^Start the First Session/);
 
     const handler = spy.mock.calls.find(([name]) => name === "hardwareBackPress")?.[1];
     spy.mockRestore();
@@ -780,7 +780,7 @@ describe("back from an adventure opened from Home", () => {
     mockPush.mockClear();
     const { findByText } = await mount();
 
-    await fireEvent.press(await findByText(/^Start Programme/));
+    await fireEvent.press(await findByText(/^Start the First Session/));
 
     await waitFor(() =>
       expect(mockPush).toHaveBeenCalledWith(
@@ -1066,7 +1066,7 @@ test("a goal's programme just accepted: start, the offer's words on the road, a 
         <AdventureDetailsScreen />
       </TamaguiProvider>,
     );
-    expect(await screen.findByText(/^Start Programme/)).toBeTruthy();
+    expect(await screen.findByText(/^Start the First Session/)).toBeTruthy();
     expect(screen.getByTestId("adventure-step-1-works")).toHaveTextContent("Strength");
     expect(screen.getByTestId("adventure-change-start")).toBeTruthy();
   } finally {

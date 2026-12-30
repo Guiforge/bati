@@ -250,7 +250,7 @@ describe("db/exercises — variation ladder", () => {
       logSet(plank, 45, 45);
 
       // Dead Bug was never trained, but it is behind the hero: its next step must not ask for three
-      // more Dead Bug sessions while the Plank screen says "You are here".
+      // more Dead Bug sessions while the Plank screen says it is the current one.
       const step = await exercisesApi().getNextProgression(idOf("Dead Bug"));
       expect(step?.next.enName).toBe("Plank");
       expect(step?.isEarned).toBe(true);

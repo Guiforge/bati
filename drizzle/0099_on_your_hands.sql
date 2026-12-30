@@ -9,7 +9,7 @@
 -- The frog stands on the core tree's second rung and not on Dead Bug, or a beginner would be served
 -- Dead Bug twice in one session. No session and no record moves with the Tuck Planche.
 --
--- The third quest of each chapter rests the wrists: one handstand, then legs and a pull.
+-- The third quest of each chapter rests the wrists: one handstand, then legs and the back.
 -- Both monsters are weak on legs, the one muscle that does not work in every session. Their health is
 -- what the last step alone can finish at the three levels (`content-invariants`).
 --
@@ -22,7 +22,7 @@
 INSERT INTO `exercises` (`enName`, `frName`, `deName`, `esName`, `ruName`, `zhName`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `creator`, `difficulty`, `equipment`, `style`, `pattern`, `measure`, `secondsPerRep`, `imagePath`, `prerequisiteExerciseId`, `createdAt`, `updatedAt`)
 SELECT 'Frog Stand', 'Grenouille', 'Froschstand', 'Postura de la rana', 'Стойка лягушки', '蛙立',
     'Put a cushion on the floor in front of your head. Crouch, hands flat at shoulder width, fingers spread, elbows bent, and rest your knees on the backs of your upper arms, just above the elbows. Look ahead and lean forward slowly until your feet leave the floor. Don''t jump into it. If you tip, put your feet back down. Stop if your wrists hurt.',
-    'Pose un coussin au sol devant ta tête. Accroupis-toi, mains à plat à largeur d''épaules, doigts écartés, coudes pliés, et pose les genoux sur l''arrière des bras, juste au-dessus des coudes. Regarde devant toi et penche-toi doucement jusqu''à ce que les pieds décollent. Ne saute pas. Si tu bascules, repose les pieds. Arrête si tes poignets font mal.',
+    'Pose un coussin au sol, là où ta tête arriverait si tu basculais. Accroupis-toi, mains à plat à largeur d''épaules, doigts écartés, coudes pliés, et pose les genoux sur l''arrière des bras, juste au-dessus des coudes. Regarde devant toi et penche-toi doucement jusqu''à ce que les pieds décollent. Ne saute pas. Si tu bascules, repose les pieds. Arrête si tes poignets font mal.',
     'Leg ein Kissen vor deinen Kopf auf den Boden. Geh in die Hocke, Hände schulterbreit flach, Finger gespreizt, Ellbogen gebeugt, und leg die Knie hinten auf die Oberarme, knapp über den Ellbogen. Schau nach vorn und lehn dich langsam vor, bis die Füße abheben. Spring nicht hinein. Wenn du kippst, setz die Füße wieder ab. Hör auf, wenn die Handgelenke wehtun.',
     'Pon un cojín en el suelo delante de la cabeza. En cuclillas, apoya las manos planas a la anchura de los hombros, con los dedos separados y los codos doblados, y coloca las rodillas sobre la parte de atrás de los brazos, justo encima de los codos. Mira al frente e inclínate despacio hasta que los pies se despeguen. No saltes. Si te vas hacia delante, baja los pies. Para si te duelen las muñecas.',
     'Положи подушку на пол перед головой. Присядь, ладони плоско на ширине плеч, пальцы расставлены, локти согнуты, и поставь колени на заднюю поверхность рук, чуть выше локтей. Смотри вперёд и медленно наклоняйся, пока стопы не оторвутся от пола. Не прыгай. Если заваливаешься, верни стопы на пол. Остановись, если болят запястья.',
@@ -110,6 +110,16 @@ UPDATE `exercises` SET
     `zhDescription` = '在头下方放一个垫子。靠墙倒立，屈肘慢慢下放，只降到你还能推起来的位置：刚开始几厘米就够。练久了，头会轻触垫子。手臂撑不住时，先放下一只脚，再放下另一只。脖子、手腕或肩膀疼就停下。',
     `updatedAt` = strftime('%s', 'now') * 1000
 WHERE `enName` = 'Handstand Push-Up' AND `creator` = 'Admin';
+--> statement-breakpoint
+-- The French name is a gymnast's word, and nothing in the app said what it stands for.
+UPDATE `exercises`
+SET `frDescription` = 'ATR veut dire « appui tendu renversé » : l''équilibre sur les mains. ' || `frDescription`,
+    `updatedAt` = strftime('%s', 'now') * 1000
+WHERE `enName` = 'Wall Handstand' AND `creator` = 'Admin';
+--> statement-breakpoint
+-- The locked arms carry it, as on the rungs on either side.
+INSERT INTO `exercise_muscles` (`exerciseId`, `muscle`)
+SELECT ex.`id`, 'arms' FROM `exercises` ex WHERE ex.`enName` = 'Tuck L-Sit' AND ex.`creator` = 'Admin';
 --> statement-breakpoint
 INSERT INTO `quests` (`enTitle`, `frTitle`, `deTitle`, `esTitle`, `ruTitle`, `zhTitle`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `author`, `rounds`, `restSeconds`, `archetype`, `imagePath`, `createdAt`, `updatedAt`)
 VALUES
@@ -206,12 +216,12 @@ WHERE qu.`enTitle` = 'The Mill Wall' AND qu.`author` = 'Admin';
 INSERT INTO `adventures` (`questId`, `enTitle`, `frTitle`, `deTitle`, `esTitle`, `ruTitle`, `zhTitle`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `author`, `sortOrder`, `kind`, `isActive`, `imagePath`, `bossImagePath`, `bossTotalHp`, `bossWeaknessMuscle`, `bossResistanceMuscle`, `createdAt`, `updatedAt`)
 SELECT qu.`id`,
     'Head Down', 'La tête en bas', 'Kopfüber', 'Cabeza abajo', 'Вниз головой', '头朝下',
-    'From the wall to the free handstand, and on to the planche. No equipment, but keep room around you. Keep a rest day between two sessions: The Evening Lanterns loosens you up on those days.',
-    'Du mur à l''ATR libre, puis vers la planche. Sans matériel, mais il te faut de la place autour de toi. Garde un jour de repos entre deux séances : « Les Lanternes du soir » t''assouplissent ces jours-là.',
-    'Von der Wand zum freien Handstand und weiter zur Planche. Ohne Geräte, aber du brauchst Platz um dich herum. Lass einen Ruhetag zwischen zwei Einheiten: „Die Abendlaternen“ machen dich an diesen Tagen beweglicher.',
-    'De la pared al pino libre, y luego hacia la planche. Sin material, pero necesitas espacio a tu alrededor. Deja un día de descanso entre dos sesiones: «Los faroles del anochecer» te ayudan a soltarte esos días.',
-    'От стены к свободной стойке на руках, а потом к планшу. Без инвентаря, но нужно место вокруг. Оставляй день отдыха между тренировками: в такие дни хороши «Вечерние фонари».',
-    '从靠墙倒立到自由倒立，再向俄式挺身前进。不需要器材，但四周要有空地。两次训练之间休息一天：休息日可以玩“傍晚的灯笼”放松身体。',
+    'From the wall to a handstand without it. No equipment, but keep room around you. Keep a rest day between two sessions: The Evening Lanterns loosens you up on those days.',
+    'Passe de l''équilibre contre un mur à l''équilibre sans le mur. Sans matériel, mais il te faut de la place autour de toi. Garde un jour de repos entre deux séances : « Les Lanternes du soir » t''assouplissent ces jours-là.',
+    'Von der Wand zum freien Handstand. Ohne Geräte, aber du brauchst Platz um dich herum. Lass einen Ruhetag zwischen zwei Einheiten: „Die Abendlaternen“ machen dich an diesen Tagen beweglicher.',
+    'De la pared al pino sin pared. Sin material, pero necesitas espacio a tu alrededor. Deja un día de descanso entre dos sesiones: «Los faroles del anochecer» te ayudan a soltarte esos días.',
+    'От стойки у стены к стойке без стены. Без инвентаря, но нужно место вокруг. Оставляй день отдыха между тренировками: в такие дни хороши «Вечерние фонари».',
+    '从靠墙倒立到不靠墙的倒立。不需要器材，但四周要有空地。两次训练之间休息一天：休息日可以玩“傍晚的灯笼”放松身体。',
     'Admin', 14, 'boss', 1,
     'assets/images/adventures/upside_down.jpg', 'assets/images/bosses/upside_marquis.jpg',
     650, 'legs', 'abs', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000

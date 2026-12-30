@@ -34,7 +34,14 @@ const quest = {
   title: "Q",
   exercises: [
     {
-      exercise: { id: 1, enName: "Pushups", frName: "Pompes", muscles: [], imagePath: "x" },
+      exercise: {
+        id: 1,
+        enName: "Pushups",
+        frName: "Pompes",
+        enDescription: "Eight lines.",
+        muscles: [],
+        imagePath: "x",
+      },
       target: { type: "reps", value: 10 },
     },
   ],
@@ -86,5 +93,19 @@ describe("CountdownView GO", () => {
     });
     await act(() => fireEvent.press(view.getByTestId("session-start-go")));
     expect(useSessionStore.getState().status).toBe("running");
+  });
+
+  it("keeps the long text behind a tap, and holds the clock while it is read", async () => {
+    useSessionStore.setState({ timerStartTimestamp: Date.now(), timerDuration: 10 });
+    const view = await mount();
+    expect(view.queryByText("Eight lines.")).toBeNull();
+
+    await act(() => fireEvent.press(view.getByTestId("prep-how-to")));
+    expect(view.getByText("Eight lines.")).toBeTruthy();
+    expect(useSessionStore.getState().status).toBe("paused");
+    await act(() => {
+      jest.advanceTimersByTime(60_000);
+    });
+    expect(useSessionStore.getState().status).toBe("paused");
   });
 });

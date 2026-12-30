@@ -1,4 +1,5 @@
 import { breakable, labelFont } from "../components/paths/pathGeometry";
+import { GOAL_STEPS, GOAL_TREE } from "../constants/goals";
 import { PATH_PICTURES } from "../constants/pathAssets";
 import { PATH_PLACES, PATH_POINTS } from "../constants/pathMap";
 import { clientMock, createTestDb } from "./helpers/testDb";
@@ -88,6 +89,15 @@ describe("db/exercises — getPathTrees", () => {
     expect(names.filter((n) => !(n in PATH_POINTS))).toEqual([]);
     expect(names.filter((n) => !(n in PATH_PICTURES))).toEqual([]);
     expect(trees.filter((tr) => !(tr.root.enName in PATH_PLACES))).toEqual([]);
+  });
+
+  test("a goal's link opens the tree its milestones stand on", async () => {
+    const { trees } = await api().getPathTrees();
+    for (const [theme, steps] of Object.entries(GOAL_STEPS)) {
+      const tree = trees.find((tr) => PATH_PLACES[tr.root.enName]?.key === GOAL_TREE[theme]);
+      const names = tree?.nodes.map((n) => n.exercise.enName);
+      expect(names).toEqual(expect.arrayContaining(steps.map((m) => m.movement)));
+    }
   });
 });
 

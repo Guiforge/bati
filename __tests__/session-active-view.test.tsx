@@ -30,6 +30,7 @@ jest.mock("@/db/preferences", () => ({
     getWarmupEnabled: jest.fn().mockResolvedValue(false),
     getOwnedEquipment: jest.fn().mockResolvedValue(null),
     getSetAsideExercises: jest.fn().mockResolvedValue([]),
+    getUpsideDownNoticeSeen: jest.fn().mockResolvedValue(true),
   },
 }));
 jest.mock("@/db", () => ({ preferences: {} }));
@@ -593,5 +594,61 @@ describe("a per-side hold", () => {
     expect(useSessionStore.getState().results[0]?.result.value).toBe(25);
     // One side of work is paid as one: no doubled XP or blow for a side never done.
     expect(useSessionStore.getState().results[0]?.pricing?.perSide).toBe(false);
+  });
+});
+
+describe("a hold upside down", () => {
+  const holdOf = (enName: string) =>
+    ({
+      ...quest,
+      exercises: [{ exercise: exercise(4, enName), target: { type: "time", value: 40 } }],
+    }) as unknown as Quest;
+  const wait = (seconds: number) => act(async () => jest.advanceTimersByTime(seconds * 1000));
+  const start = async (enName: string) => {
+    await mount(null, holdOf(enName));
+    await act(async () => useSessionStore.getState().finishCountdown());
+  };
+
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it("leaves five seconds to kick up, and counts none of them", async () => {
+    await start("Free Handstand");
+    expect(screen.getByTestId("session-kick-up-count")).toHaveTextContent("5");
+    expect(screen.getByText("Kick up")).toBeTruthy();
+    await wait(2);
+    // Nothing is held: a tap here used to log a second.
+    await fireEvent.press(screen.getByTestId("session-complete-exercise"));
+    expect(useSessionStore.getState().results).toEqual([]);
+
+    await wait(3);
+    expect(screen.queryByTestId("session-kick-up-count")).toBeNull();
+    expect(screen.getByText("0:40")).toBeTruthy();
+    await wait(12);
+    await fireEvent.press(screen.getByTestId("session-complete-exercise"));
+    expect(useSessionStore.getState().results[0]?.result.value).toBe(12);
+  });
+
+  it("gives them again after a pause with nothing held, and keeps a hold under way", async () => {
+    await start("Free Handstand");
+    const { pauseSession, resumeSession } = useSessionStore.getState();
+    await wait(3);
+    await act(async () => pauseSession());
+    await wait(60);
+    await act(async () => resumeSession());
+    expect(screen.getByTestId("session-kick-up-count")).toHaveTextContent("5");
+
+    await wait(5 + 20);
+    await act(async () => pauseSession());
+    await wait(60);
+    await act(async () => resumeSession());
+    expect(screen.queryByTestId("session-kick-up-count")).toBeNull();
+    expect(screen.getByText("0:20")).toBeTruthy();
+  });
+
+  it("starts any other hold at once", async () => {
+    await start("Plank");
+    expect(screen.queryByTestId("session-kick-up-count")).toBeNull();
+    expect(screen.getByText("0:40")).toBeTruthy();
   });
 });

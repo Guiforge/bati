@@ -133,13 +133,13 @@ describe.each([
   });
 
   it("keeps the guides already met", async () => {
-    prefs.getGuidesSeen.mockResolvedValue(["guide_quests"]);
+    prefs.getGuidesSeen.mockResolvedValue(["guide_adventures"]);
     getStreakInfo.mockResolvedValue({ lastWorkoutDate: null });
 
     const { findByTestId } = await render(wrap(<Home />));
     await findByTestId("villager-line-block");
     await settle();
 
-    expect(prefs.setGuidesSeen).toHaveBeenCalledWith(["guide_quests", "guide_home"]);
+    expect(prefs.setGuidesSeen).toHaveBeenCalledWith(["guide_adventures", "guide_home"]);
   });
 });

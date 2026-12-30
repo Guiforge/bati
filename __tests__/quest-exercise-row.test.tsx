@@ -196,5 +196,5 @@ test("a set-aside exercise served anyway says so, and offers Replace", async () 
 test("in the hero's own quest the caption says the quest keeps it", async () => {
   await renderRow({ setAsideServed: "own_quest" });
 
-  expect(screen.getByText("Set aside, your quest keeps it as you wrote it")).toBeTruthy();
+  expect(screen.getByText("Set aside, your session keeps it as you wrote it")).toBeTruthy();
 });

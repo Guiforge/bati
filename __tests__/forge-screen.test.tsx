@@ -142,7 +142,7 @@ describe("Forge page", () => {
     // One thing made is enough to send: the share button opens the list to tick from.
     await fireEvent.press(screen.getByTestId("forge-share"));
     expect(mockRouter.push).toHaveBeenCalledWith("/pack-share");
-    expect(screen.getByText("You haven't written an adventure yet.")).toBeTruthy();
+    expect(screen.getByText("You haven't written a programme yet.")).toBeTruthy();
     expect(screen.getByText("You haven't made an exercise yet.")).toBeTruthy();
     expect(screen.getByText("You haven't made a boss yet.")).toBeTruthy();
   });

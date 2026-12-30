@@ -13,6 +13,9 @@
  * "xpRepair" (XP given back, `db/xpRepair.ts`) is shown once in a hero's life and explains a number
  * that just moved, so it speaks before the notes of the version that moved it.
  *
+ * "programme" (what a programme is, `src/programmeOffer.ts`) comes after the
+ * backup and the reminder: left unanswered, it must hide neither. Gone for good once answered.
+ *
  * A-01 "recul" inserts between "sync" and "lightWeek" ("semaine légère", E-03, is in).
  */
 export const NOTICE_ORDER = [
@@ -26,6 +29,7 @@ export const NOTICE_ORDER = [
   "update",
   "protect",
   "reminder",
+  "programme",
   "widget",
   "zone",
   "passwordCheck",

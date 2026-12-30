@@ -56,4 +56,5 @@ export const EXEMPT_KEYS = new Set<string>([
 ]);
 // An achievement's description states a one-off goal ("Complete 10 workouts"), a total over the
 // hero's whole history shown on the trophy, never what is left to do today.
-export const ACHIEVEMENT_GOAL = /^db\/achievements\.ts: Complete \d+ workouts$/;
+export const ACHIEVEMENT_GOAL =
+  /^db\/achievements\.ts: Complete \d+ (?:workouts|different sessions)$/;

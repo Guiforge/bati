@@ -42,6 +42,7 @@ import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { useOptionalToast } from "@/components/common/Toast";
+import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { OathStrip } from "@/components/home/OathStrip";
 import { SettingsButton, VillageHud } from "@/components/home/VillageHud";
 import { Banners } from "@/components/village/Banners";
@@ -109,6 +110,7 @@ import {
   type VillageQualityLevel,
 } from "@/db/preferences";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
+import { getWeeklyQuota } from "@/db/streaks";
 import { formatCount } from "@/db/targets";
 import { getXpForLevel } from "@/db/userLevel";
 import {
@@ -882,6 +884,7 @@ export function VillageScene({
   const layout = dispositionIso(aire.w, aire.h, home ? 0 : undefined);
   const landscape = iso && layout.paysage;
 
+  const { ask, dialog } = useConfirmDialog();
   const openCrestWhy = () => {
     haptics.selection();
     setCrestView("why");
@@ -1332,8 +1335,23 @@ export function VillageScene({
   const levelStart = getXpForLevel(scene.level);
   // The home's own layers: a scrim under the strip, the embers, the strip, the villager over the dock.
   const cameoTop = insets.top + HUD_HEIGHT + 8;
+  // The word and the number say nothing to a new hero: what the flame is, for who asks.
+  const explainFlame = () => {
+    haptics.selection();
+    getWeeklyQuota()
+      .then((quota) =>
+        ask({
+          title: flameLine,
+          // The hero's own bar, in the words the reminders use.
+          body: `${t("village.flame_why")}\n\n${t("reminders.flame_gap", { count: quota })}`,
+          confirmLabel: t("onboarding.tour_rule_cta"),
+        }),
+      )
+      .catch((error: unknown) => reportError("village.flameWhy", error));
+  };
   const homeLayers = home ? (
     <>
+      {dialog}
       <LinearGradient
         pointerEvents="none"
         colors={[rawColors.bgOverlaySoft, "transparent"]}
@@ -1356,7 +1374,7 @@ export function VillageScene({
           }
           flame={
             home.disclosed?.level && chip.kind === "lit"
-              ? { days: formatCount(language, chip.count), label: flameLine }
+              ? { days: formatCount(language, chip.count), label: flameLine, onPress: explainFlame }
               : null
           }
           crest={

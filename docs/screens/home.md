@@ -3,7 +3,7 @@ title: Home
 type: screen
 route: /
 status: active
-updated: 2026-12-23
+updated: 2026-12-30
 related: [onboarding.md, village.md, quests.md, adventures.md, journal.md, ../gameplay/coach-planning.md]
 sources:
   [
@@ -38,7 +38,7 @@ Home now says one thing (this is your village) and offers one gesture (pick a se
 
 | Tab | Route | What it holds |
 | --- | --- | --- |
-| Train | `/adventures`, `/quests` | Both galleries, behind one switch at their head (`TrainSwitch`: Programmes, Sessions). It opens on the programmes, which carry a goal |
+| Train | `/adventures`, `/quests` | Both galleries, behind one switch at their head (`TrainSwitch`: Programmes, "Vers un but"; Sessions, "À l'unité"). It opens on the programmes, which carry a goal |
 | **Village**, in the middle | `/` | This page |
 | Journal | `/journal` | What was done |
 
@@ -49,7 +49,7 @@ returns to the village (`backBehavior="initialRoute"`).
 
 | Block | Component | Answers |
 | --- | --- | --- |
-| Status strip, over the map | `VillageHud` | avatar → settings; village name, level and XP bar → the village's drawer; the flame, only when lit; the crest |
+| Status strip, over the map | `VillageHud` | avatar → settings; village name, level and XP bar → the village's drawer; the flame, only when lit, says what it is when touched; the crest |
 | The map | `VillageScene` | what my training built; a tap on a building opens its panel |
 | Notice | `NoticeSlot` | *conditional*: one at a time, the first of `NOTICE_ORDER` |
 | Rest note | `RestNote` | *conditional*: one quiet line, never a gate |

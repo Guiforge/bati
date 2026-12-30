@@ -471,7 +471,9 @@ describe("VictoryView village navigation", () => {
     const { view, release } = await mountWithPendingSave(null, 12 * 60, grew);
     await release();
 
-    await fireEvent.press(view.getByTestId("victory-moment-village"));
+    // The building has its own tile.
+    expect(view.getByTestId("victory-grown-forge")).toBeTruthy();
+    await fireEvent.press(view.getByTestId("victory-see-village"));
 
     expect(mockQuitSession).not.toHaveBeenCalled();
     // The levels travel with the codes: the village plays the rise from one rung to the next.

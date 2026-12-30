@@ -3,7 +3,7 @@ title: Onboarding
 type: screen
 route: /onboarding
 status: active
-updated: 2026-12-23
+updated: 2026-12-30
 related: [home.md, ../design/audits/2026-10-11-onboarding.md]
 sources: [app/onboarding/index.tsx, app/onboarding/presentation.tsx, components/onboarding/VillageTour.tsx, components/settings/CloudRestoreLink.tsx, constants/onboarding.ts, stores/user.ts]
 ---
@@ -23,10 +23,14 @@ describing it: features wait for the day they are useful.
 | 1 | `/onboarding/presentation` | One sentence, one button, and "Retrouver mon héros" | Forward, or restore |
 | 2 | `/`, `VillageTour` | "Voici ton village": its name, 3 to 20 characters, already drawn from `VILLAGE_NAMES` | Forward |
 | 3 | `/`, `VillageTour` | The rule: each session builds the village. Push-ups *build* the Forge: on day one it is not there yet | Forward |
-| 4 | `/`, `VillageTour` | Whether the hero already trains, with one safety line that opens the safety page | An answer, or "Passer" |
+| 4 | `/`, `VillageTour` | Whether the hero already trains and what the answer is for, with one safety line that opens the safety page | An answer |
+| 5 | `/`, `VillageTour`, `FirstSession` | What a session is, on a real one: its card, picked with the answer just given, and the button that starts it | The session starts, or "Passer" to the village |
 
-Then the sessions slide in at the foot of the village, and the Sage's guide (`guide_home`) points
-at them. The first quest is the recommended card.
+Every step of the tour shows four dots, how long this is, and "Passer", which goes to the last question (it holds the safety line and saves the
+name), then out: no level is written.
+
+A hero who skips finds the sessions at the foot of the village, and the Sage's guide (`guide_home`)
+points at them, only while no session is done. The first quest is the recommended card.
 
 **Nothing is locked.** The tab bar is there during the tour: a hero who leaves for another tab
 finds the Sage where they left him.
@@ -67,7 +71,12 @@ phone without one has only these two ways.
 ## What comes after, and when
 
 - After the first session: the level and XP in the strip, the village's drawer, the last-session
-  card, the programmes' door, the village guide.
+  card, the programmes' door, the village guide, and one card that says what a programme is
+  (`ProgrammeCard`, `src/programmeOffer.ts`): once, until it is followed or closed, never past five
+  sessions nor to a hero who began a programme.
+- Session or programme is never a lesson: the head of the Train tab says what each is, side by side
+  (`TrainSwitch`). A guide on the village waits for a touch, it no longer leaves by the clock.
+- The flame is explained to who touches it (`village.flame_why`).
 - The reminder offer appears once a first session exists. Android's notification permission is
   asked from Settings, never during onboarding.
 - Location is asked when a first outing starts.

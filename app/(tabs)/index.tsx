@@ -64,7 +64,8 @@ function VillageHome() {
   // No cue on a window with no room for the figure: a guide marked seen and never drawn is a
   // tutorial burnt unread. None during the tour either, the Sage is already speaking.
   const canShow = !tour && villageCameoBand(width, height, insets.top) !== null;
-  useScreenGuide("guide_home", { enabled: canShow });
+  // "Your first session is ready": only while that is true, the tour may have started it already.
+  useScreenGuide("guide_home", { enabled: canShow && disclosed?.level === false });
   // "You built it by training" waits until that is true, and never talks over the first guide.
   useScreenGuide("guide_village", { enabled: canShow && disclosed?.level === true });
   useAmbientVisit("village_visit", { enabled: canShow && disclosed?.level === true });

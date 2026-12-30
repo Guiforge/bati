@@ -4,6 +4,7 @@ import { BreakOfferCard } from "@/components/home/BreakOfferCard";
 import { LightWeekCard } from "@/components/home/LightWeekCard";
 import { type NoticeKind, pickNotice } from "@/components/home/noticeOrder";
 import { PasswordCheckCard } from "@/components/home/PasswordCheckCard";
+import { ProgrammeCard } from "@/components/home/ProgrammeCard";
 import { ProtectCard } from "@/components/home/ProtectCard";
 import { ReminderCard } from "@/components/home/ReminderCard";
 import { RhythmLine } from "@/components/home/RhythmLine";
@@ -22,6 +23,7 @@ import { useSessionRecovery } from "@/hooks/useSessionRecovery";
 import { breakOfferDue } from "@/src/breakOffer";
 import { lastMerge, lostSync, p2pApart, syncHealth } from "@/src/deviceSync";
 import { passwordCheckDue } from "@/src/passwordReminders";
+import { programmeOfferDue } from "@/src/programmeOffer";
 import { protectCardVisible } from "@/src/protectHero";
 import { reminderCardKind } from "@/src/reminders";
 import { reportError } from "@/src/reportError";
@@ -89,6 +91,7 @@ function Slot({ onLightWeekAnswered, recoveryOnly = false }: SlotProps) {
         breakOfferDue(),
         getZone(),
         widgetOfferDue(),
+        programmeOfferDue(),
       ])
         .then(
           ([
@@ -108,6 +111,7 @@ function Slot({ onLightWeekAnswered, recoveryOnly = false }: SlotProps) {
             breakOffer,
             sparedZone,
             widget,
+            programme,
           ]) => {
             if (cancelled) return;
             const sync = syncNoticeKind({
@@ -129,6 +133,7 @@ function Slot({ onLightWeekAnswered, recoveryOnly = false }: SlotProps) {
               ["update", update !== null],
               ["protect", protect],
               ["reminder", reminder !== null],
+              ["programme", programme],
               ["widget", widget],
               ["zone", sparedZone !== null],
               ["passwordCheck", password],
@@ -177,6 +182,8 @@ function Slot({ onLightWeekAnswered, recoveryOnly = false }: SlotProps) {
       return <WhatsNewCard />;
     case "update":
       return <UpdateCard />;
+    case "programme":
+      return <ProgrammeCard />;
     case "protect":
       return <ProtectCard />;
     case "reminder":

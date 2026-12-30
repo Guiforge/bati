@@ -522,7 +522,7 @@ describe("TonightList", () => {
   test("a hero's own boss says it pays its sessions and no Triumph XP", async () => {
     const triumph = await show(rankFeasts({ boss: { name: "Golem", own: true }, result: base }));
     expect(triumph.getByText("Triomphe. Il a craqué sous tes coups.")).toBeTruthy();
-    expect(triumph.getByText(/^Une aventure écrite par toi ne rapporte que l'XP/)).toBeTruthy();
+    expect(triumph.getByText(/^Un programme écrit par toi ne rapporte que l'XP/)).toBeTruthy();
     expect(triumph.queryByText(/\+100/)).toBeNull();
     await triumph.unmount();
 
@@ -530,7 +530,7 @@ describe("TonightList", () => {
       rankFeasts({ boss: { name: "Golem", finalBlow: true, own: true }, result: base }),
     );
     expect(blow.getByText("Ton dernier coup a porté. Il a craqué.")).toBeTruthy();
-    expect(blow.getByText(/^Une aventure écrite par toi ne rapporte que l'XP/)).toBeTruthy();
+    expect(blow.getByText(/^Un programme écrit par toi ne rapporte que l'XP/)).toBeTruthy();
   });
 
   test("a game boss's Triumph still shows its +100 XP and no such line", async () => {
@@ -538,7 +538,7 @@ describe("TonightList", () => {
       rankFeasts({ boss: { name: "Golem" }, result: base }),
     );
     expect(getByText(/\+100/)).toBeTruthy();
-    expect(queryByText(/Une aventure écrite par toi/)).toBeNull();
+    expect(queryByText(/Un programme écrit par toi/)).toBeNull();
   });
 
   test("a rung card keeps the other doors the step leads to", async () => {

@@ -667,7 +667,7 @@ describe("an expedition on the quest screen", () => {
     const view = await mountQuest(twoSlotOutingQuest());
     // Two slots, so the panel does not open by itself — the config it holds is no longer a
     // single control the hero came here to set.
-    await fireEvent.press(view.getByLabelText("Adjust this quest"));
+    await fireEvent.press(view.getByLabelText("Adjust this session"));
     // 900 s + 600 s: `outingGoal` sums the outdoor timed slots, so that sum is the goal.
     expect(view.getByText("25 min")).toBeTruthy();
 
@@ -681,7 +681,7 @@ describe("an expedition on the quest screen", () => {
 
   test("a duration on a two-leg outing still adds up to the one the hero picked", async () => {
     const view = await mountQuest(twoSlotOutingQuest());
-    await fireEvent.press(view.getByLabelText("Adjust this quest"));
+    await fireEvent.press(view.getByLabelText("Adjust this session"));
     await fireEvent.press(view.getByText("Set up the outing"));
     await fireEvent.press(view.getByText("60 min"));
 
@@ -698,7 +698,7 @@ describe("an ordinary workout keeps every control", () => {
 
     expect(view.getByText("Rest 30s")).toBeTruthy();
 
-    await fireEvent.press(view.getByLabelText("Adjust this quest"));
+    await fireEvent.press(view.getByLabelText("Adjust this session"));
 
     expect(view.getByText("Rest")).toBeTruthy();
     expect(view.getByText("Round rest")).toBeTruthy();
@@ -761,7 +761,7 @@ describe("an ordinary workout keeps every control", () => {
    */
   test("a hold still moves five seconds at a time", async () => {
     const view = await mountQuest(workoutQuest());
-    await fireEvent.press(view.getByLabelText("Adjust this quest"));
+    await fireEvent.press(view.getByLabelText("Adjust this session"));
 
     await fireEvent.press(view.getByLabelText("Increase Plank"));
 

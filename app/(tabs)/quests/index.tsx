@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Platform, Pressable, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
-import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
+import { useAmbientVisit } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
@@ -513,7 +513,6 @@ function StatusMessage({
 const ANDROID_MIN_BOTTOM_INSET = 24;
 
 export default function QuestsGallery() {
-  useScreenGuide("guide_quests");
   useAmbientVisit("menu_visit", { owner: "quests" });
 
   const router = useRouter();

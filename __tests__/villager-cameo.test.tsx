@@ -173,6 +173,22 @@ describe("the Village's floating villager", () => {
     expect(preferences.setGuidesSeen).toHaveBeenCalledWith(["guide_village"]);
   });
 
+  // Read once in a hero's life: a clock that ran out was a guide lost to a slow reader.
+  it("keeps a guide until a touch, however long that takes", async () => {
+    const { getByTestId, queryByTestId } = await renderVillage();
+    await act(() => {
+      speakGuide(en.villagers.farmer.guide_village[0] as string);
+    });
+    await act(() => {
+      jest.advanceTimersByTime(10 * 60_000);
+    });
+    expect(getByTestId("villager-cameo")).toBeTruthy();
+    await act(() => {
+      fireEvent(getByTestId("villager-zone"), "pressIn");
+    });
+    expect(queryByTestId("villager-cameo")).toBeNull();
+  });
+
   it("speaks in a parchment bubble with dark ink", async () => {
     const { getByTestId, getByText } = await renderVillage();
     await act(() => {

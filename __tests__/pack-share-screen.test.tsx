@@ -198,7 +198,9 @@ test("a hero who has made nothing is told so, with no list and no button", async
   await mount();
 
   expect(
-    await screen.findByText("You have not made anything yet. Come back after your first quest."),
+    await screen.findByText(
+      "You have not made anything yet. Write a session or a programme first.",
+    ),
   ).toBeTruthy();
   expect(screen.queryByTestId("pack-share-confirm")).toBeNull();
 });

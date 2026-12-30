@@ -80,7 +80,7 @@ describe("ProgressionChart", () => {
 
   it("titles itself in the heading face, in sentence case", async () => {
     const view = await mount();
-    const title = await view.findByText("Your progress on this quest");
+    const title = await view.findByText("Your progress on this session");
     expect(StyleSheet.flatten(title.props.style).fontFamily).toBe(
       config.fonts.heading.face[700].normal,
     );

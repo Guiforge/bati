@@ -41,6 +41,7 @@ const mockReads = {
   rhythm: false,
   breakOffer: false,
   widget: false,
+  programme: false,
   xpGift: 0,
 };
 jest.mock("@/src/deviceSync", () => ({
@@ -63,6 +64,7 @@ jest.mock("@/db/lightWeek", () => ({
 jest.mock("@/db/pause", () => ({ getActivePause: async () => null, getZone: async () => null }));
 jest.mock("@/db/xpRepair", () => ({ getXpRepairGift: async () => mockReads.xpGift }));
 jest.mock("@/src/breakOffer", () => ({ breakOfferDue: async () => mockReads.breakOffer }));
+jest.mock("@/src/programmeOffer", () => ({ programmeOfferDue: async () => mockReads.programme }));
 jest.mock("@/src/widgetOffer", () => ({ widgetOfferDue: async () => mockReads.widget }));
 jest.mock("@/src/passwordReminders", () => ({ passwordCheckDue: async () => mockReads.password }));
 
@@ -81,6 +83,9 @@ jest.mock("@/components/home/SyncCard", () => ({ SyncCard: stub("home-sync-lost"
 jest.mock("@/components/home/WhatsNewCard", () => ({ WhatsNewCard: stub("home-whats-new-open") }));
 jest.mock("@/components/home/XpRepairCard", () => ({ XpRepairCard: stub("home-xp-repair") }));
 jest.mock("@/components/home/UpdateCard", () => ({ UpdateCard: stub("home-update-dismiss") }));
+jest.mock("@/components/home/ProgrammeCard", () => ({
+  ProgrammeCard: stub("home-programme-offer"),
+}));
 jest.mock("@/components/home/ProtectCard", () => ({ ProtectCard: stub("home-protect") }));
 jest.mock("@/components/home/ReminderCard", () => ({ ReminderCard: stub("home-reminder-offer") }));
 jest.mock("@/components/home/WidgetCard", () => ({ WidgetCard: stub("home-widget-offer") }));
@@ -100,6 +105,7 @@ const ALL = [
   "home-xp-repair",
   "home-whats-new-open",
   "home-update-dismiss",
+  "home-programme-offer",
   "home-protect",
   "home-reminder-offer",
   "home-widget-offer",
@@ -128,6 +134,7 @@ beforeEach(() => {
     rhythm: false,
     breakOffer: false,
     widget: true,
+    programme: false,
     xpGift: 0,
   });
   useSettingsStore.setState({ updateCheckEnabled: true });

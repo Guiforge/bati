@@ -16,6 +16,7 @@ jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock("@/components/common/FlameFlicker", () => ({ FlameFlicker: () => null }));
 
 const onOpenVillage = jest.fn();
+const onFlame = jest.fn();
 
 function mount(level: { value: number; title: string; progress: number } | null) {
   return render(
@@ -29,7 +30,7 @@ function mount(level: { value: number; title: string; progress: number } | null)
         <VillageHud
           name="Rochebrune"
           level={level}
-          flame={level ? { days: "3", label: "3 days in a row" } : null}
+          flame={level ? { days: "3", label: "3 days in a row", onPress: onFlame } : null}
           crest={null}
           onOpenVillage={onOpenVillage}
           villageLabel="Rochebrune. Your village"
@@ -63,4 +64,10 @@ test("no level and no flame until the hero has one", async () => {
   const trained = await mount({ value: 12, title: "Level 12", progress: 40 });
   expect(trained.getByTestId("village-hud-level")).toHaveTextContent("Level 12");
   expect(trained.getByLabelText("3 days in a row")).toBeTruthy();
+});
+
+test("the flame says what it is when touched", async () => {
+  const view = await mount({ value: 2, title: "Level 2", progress: 10 });
+  await fireEvent.press(view.getByLabelText("3 days in a row"));
+  expect(onFlame).toHaveBeenCalledTimes(1);
 });

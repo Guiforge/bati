@@ -558,14 +558,14 @@ describe("an adventure the hero wrote", () => {
     db().getAdventureDetails.mockResolvedValueOnce(details("hero"));
     const own = await renderScreen();
     expect(
-      await own.findByText("A session has lost its quest. Edit the programme to play it again."),
+      await own.findByText("One of its sessions is gone. Edit the programme to play it again."),
     ).toBeTruthy();
     expect(own.queryByTestId("adventure-start")).toBeNull();
     await own.unmount();
 
     db().getAdventureDetails.mockResolvedValueOnce(details("Admin"));
     const game = await renderScreen();
-    expect(await game.findByText("A session has lost its quest.")).toBeTruthy();
+    expect(await game.findByText("One of its sessions is gone.")).toBeTruthy();
     expect(game.queryByTestId("adventure-start")).toBeNull();
     await game.unmount();
 
@@ -575,7 +575,7 @@ describe("an adventure the hero wrote", () => {
     counts.mockResolvedValueOnce(new Map([[1, 1]]));
     db().getAdventureDetails.mockResolvedValueOnce(details("Admin"));
     const past = await renderScreen();
-    expect(await past.findByText("A session has lost its quest.")).toBeTruthy();
+    expect(await past.findByText("One of its sessions is gone.")).toBeTruthy();
     expect(past.getByTestId("adventure-choose-next")).toBeTruthy();
   });
 
@@ -636,10 +636,10 @@ describe("sharing an adventure the hero wrote", () => {
     const screen = await open();
     await fireEvent.press(screen.getByTestId("adventure-share"));
 
-    expect(await screen.findByText("Share this adventure")).toBeTruthy();
+    expect(await screen.findByText("Share this programme")).toBeTruthy();
     expect(
       screen.getByText(
-        "The file holds 2 photos. 1 session stays out of the file: its quest is gone, or one of its texts is too long. 1 photo cannot travel in the file and stays on your phone.",
+        "The file holds 2 photos. 1 session stays out of the file: it is gone, or one of its texts is too long. 1 photo cannot travel in the file and stays on your phone.",
       ),
     ).toBeTruthy();
     expect(file().shareAdventure).not.toHaveBeenCalled();
@@ -652,7 +652,7 @@ describe("sharing an adventure the hero wrote", () => {
     const screen = await open();
     await fireEvent.press(screen.getByTestId("adventure-share"));
     expect(
-      await screen.findByText("The file holds your adventure and its quests, with no photo."),
+      await screen.findByText("The file holds your programme and its sessions, with no photo."),
     ).toBeTruthy();
   });
 
@@ -671,10 +671,10 @@ describe("sharing an adventure the hero wrote", () => {
     await fireEvent.press(screen.getByTestId("adventure-share"));
     await waitFor(() =>
       expect(mockShowError).toHaveBeenCalledWith(
-        "Fewer than 2 sessions can travel in a file. Check their quests first.",
+        "Fewer than 2 sessions can travel in a file. Check them first.",
       ),
     );
-    expect(screen.queryByText("Share this adventure")).toBeNull();
+    expect(screen.queryByText("Share this programme")).toBeNull();
   });
 
   test("a file that cannot be written is reported and said", async () => {
@@ -687,7 +687,7 @@ describe("sharing an adventure the hero wrote", () => {
     );
     const { reportError } = require("@/src/reportError") as { reportError: jest.Mock };
     expect(reportError).toHaveBeenCalledWith("adventures.share", boom);
-    expect(screen.queryByText("Share this adventure")).toBeNull();
+    expect(screen.queryByText("Share this programme")).toBeNull();
   });
 
   test("the game's adventures have no share button", async () => {
